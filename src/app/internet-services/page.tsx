@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, CheckCircle2, MessageCircle, Phone, ShieldCheck, Sparkles, Wifi } from "lucide-react";
 import { JsonLd } from "@/components/JsonLd";
@@ -90,16 +91,27 @@ export default function InternetServicesPage() {
               </div>
             </div>
 
-            <div className="rounded-[24px] border border-slate-100 bg-slate-50 p-6">
-              <h2 className="text-xl font-bold text-slate-900">ماذا تشمل الخدمة؟</h2>
-              <ul className="mt-4 space-y-3">
-                {steps.map((step) => (
-                  <li key={step} className="flex items-start gap-2 text-slate-700">
-                    <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-emerald-600" />
-                    <span>{step}</span>
-                  </li>
-                ))}
-              </ul>
+            <div className="space-y-6">
+              <div className="rounded-[24px] border border-slate-100 bg-slate-50 p-6">
+                <h2 className="text-xl font-bold text-slate-900">ماذا تشمل الخدمة؟</h2>
+                <ul className="mt-4 space-y-3">
+                  {steps.map((step) => (
+                    <li key={step} className="flex items-start gap-2 text-slate-700">
+                      <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-emerald-600" />
+                      <span>{step}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="overflow-hidden rounded-[32px] border border-slate-200 bg-slate-50">
+                <Image
+                  src="/sattech/internet/internet-illusion1.jpg"
+                  alt="خدمات الإنترنت وتحسين التغطية"
+                  width={720}
+                  height={520}
+                  className="h-full w-full object-cover"
+                />
+              </div>
             </div>
           </div>
         </div>

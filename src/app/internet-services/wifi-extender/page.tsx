@@ -1,5 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, CheckCircle2, MessageCircle, Phone, Router, ShieldCheck, Wifi } from "lucide-react";
+import { ArrowLeft, CheckCircle2, MessageCircle, Phone, Router, Wifi } from "lucide-react";
 import { JsonLd } from "@/components/JsonLd";
 import { serviceJsonLd } from "@/lib/seo";
 
@@ -88,6 +89,16 @@ export default function WifiExtenderPage() {
               واتساب مباشر
             </a>
           </div>
+        </div>
+
+        <div className="overflow-hidden rounded-[32px] border border-slate-200 bg-slate-50">
+          <Image
+            src="/sattech/internet/wifi-extender-ax.jpg"
+            alt="خدمة تركيب مقوي Wi-Fi احترافي"
+            width={900}
+            height={520}
+            className="h-full w-full object-cover"
+          />
         </div>
 
         <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">

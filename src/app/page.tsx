@@ -256,7 +256,7 @@ export default async function HomePage() {
           </div>
           <div className="rounded-3xl overflow-hidden shadow-lg bg-emerald-50 p-4">
             <Image
-              src="/sattech/iptv/worldcup-fans.jpg"
+              src="/sattech/internet/internet-illusion1.jpg"
               alt="خدمات الإنترنت والWi‑Fi في الكويت"
               width={760}
               height={580}
@@ -266,13 +266,13 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* IPTV و مكتبة المحتوى */}
+      {/* مكتبة IPTV وترفيه منزلي */}
       <section className="py-16 px-6 bg-slate-50">
         <div className="max-w-6xl mx-auto grid gap-10 lg:grid-cols-2 items-center">
           <div>
             <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-6">مكتبة IPTV واسعة للقنوات والأفلام والمسلسلات</h2>
             <p className="text-gray-700 text-lg mb-6 leading-relaxed">
-              استمتع بأكبر مكتبة ترفيه في الكويت مع قنوات أفلام ومسلسلات عربية وعالمية، باقات رياضية، وأفلام حديثة بأعلى جودة. نقدم لك أفضل تجربة IPTV مع محتوى متجدد يومياً وخدمة ممتازة تدعم جميع الأجهزة.
+              استمتع بعرض شامل للترفيه في الكويت مع قنوات أفلام ومسلسلات عربية وعالمية، باقات رياضية، وأفلام حديثة بأعلى جودة. نقدّم لك تجربة بث مستقرة وسهلة، مع دعم فني مباشر لجميع الأجهزة.
             </p>
             <p className="text-gray-700 text-lg mb-6 leading-relaxed">
               سواء كنت تبحث عن تثبيت احترافي أو دعم سريع لحل مشكلة الإشارة، سنقدم لك خدمة واضحة ومباشرة مع ملاحظات عملية حول أفضل طريقة للاستفادة من الإنترنت في المنزل أو المكتب.

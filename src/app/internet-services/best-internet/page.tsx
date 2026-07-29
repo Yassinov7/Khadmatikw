@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, CheckCircle2, MessageCircle, Phone, Sparkles } from "lucide-react";
 import { JsonLd } from "@/components/JsonLd";
@@ -82,6 +83,16 @@ export default function BestInternetPage() {
               واتساب مباشر
             </a>
           </div>
+        </div>
+
+        <div className="overflow-hidden rounded-[32px] border border-slate-200 bg-slate-50">
+          <Image
+            src="/sattech/internet/internet-illusion2.jpg"
+            alt="استشارة أفضل باقة إنترنت"
+            width={900}
+            height={520}
+            className="h-full w-full object-cover"
+          />
         </div>
 
         <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
