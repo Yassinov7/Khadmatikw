@@ -65,6 +65,9 @@ const SERVICE_LINKS = [
   { label: "الكاميرات", href: "/camera-service" },
   { label: "الانتركم", href: "/intercom-service" },
   { label: "خدمات الإنترنت", href: "/internet-services" },
+  { label: "مقوي اشارة وايفاي", href: "/wifi-extender" },
+  { label: "مقوي سيرفيس", href: "/maqwi-service" },
+  { label: "افضل انترنت", href: "/best-internet" },
   { label: "من نحن؟", href: "/who-is-alrajaa" },
   { label: "الأسئلة الشائعة", href: "/faq" },
 ];
