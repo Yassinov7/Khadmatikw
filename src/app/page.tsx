@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Metadata } from "next";
 import { JsonLd } from "@/components/JsonLd";
 import { DEFAULT_OG_IMAGE, buildPageMetadata, localBusinessJsonLd, webPageJsonLd } from "@/lib/seo";
-import { Monitor, SatelliteDish, Camera, PenTool, Wrench, Shield, Clock, Headphones, Star, CheckCircle, Award, Users, Trophy } from "lucide-react";
+import { Monitor, SatelliteDish, Camera, PenTool, Wrench, Shield, Clock, Headphones, Star, CheckCircle, Award, Users } from "lucide-react";
 import { ContactCard } from "@/components/ContactCard";
 import { ProductCard } from "@/components/ProductCard";
 import BlogCard from "@/components/BlogCard";
@@ -74,47 +74,38 @@ const TESTIMONIALS = [
   {
     name: "سارة",
     title: "عميلة سعيدة",
-    text: "خدمة ممتازة وسريعة، تم تثبيت اشتراك IPTV بكفاءة عالية وأصبح لدينا بث مباريات كأس العالم بدون أي انقطاع.",
+    text: "الخدمة كانت ممتازة من أول زيارة، وتم تحسين الإشارة في المنزل بشكل واضح جدًا.",
     rating: 5,
   },
   {
     name: "خالد",
     title: "مستخدم مستمر",
-    text: "من أفضل الفرق في الكويت، تعامل مهني وأسعار مناسبة. دعمهم الفني كان متعاونًا جدًا خلال تثبيت الجهاز.",
+    text: "تعاملهم احترافي، والنتيجة كانت شبكة أكثر ثباتًا وسرعة أفضل من قبل.",
     rating: 5,
   },
   {
     name: "نوره",
     title: "عميلة عربية",
-    text: "اشتراك IPTV برلين يعمل بأداء رائع، والصورة واضحة جدًا. أنصح أي شخص يبحث عن بث كأس العالم بتجربتهم.",
+    text: "أحببت طريقة شرحهم للحل، وتوصية الجهاز المناسب كانت دقيقة ومفيدة جدًا.",
     rating: 5,
   },
 ];
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "ستلايت الرجاء | عروض كأس العالم IPTV الكويت | شاشات وستلايت | 50266068",
+  title: "ستلايت الرجاء | خدمات الإنترنت والWi‑Fi في الكويت | 50266068",
   description:
-    "عروض كأس العالم 2026 IPTV في الكويت. بث مباشر لجميع مباريات كأس العالم بجودة HD و4K. خدمات الشاشات والستلايت والكاميرات مع اشتراك برلين وسبايدر، مكتبة أفلام ومسلسلات كبيرة، واستشارة مجانية. خدمة ممتازة لكل عشاق الترفيه.",
+    "خدمات الإنترنت المنزلية والمكاتب في الكويت: مقوي Wi‑Fi، تركيب احترافي، اختيار أفضل باقات الإنترنت، ودعم فني مباشر مع حلول مناسبة للبيت والمكتب.",
   path: "/",
   keywords: [
-    "عروض كأس العالم IPTV",
-    "مشاهدة كأس العالم الكويت",
-    "كأس العالم 2026 IPTV",
-    "اشتراك IPTV كأس العالم",
-    "بث مباشر كأس العالم",
+    "خدمات الإنترنت الكويت",
+    "مقوي Wi‑Fi",
+    "أفضل باقات الإنترنت",
+    "تركيب شبكات",
+    "استشارة إنترنت",
     "خدمات الشاشات في الكويت",
     "تركيب ستلايت",
     "كاميرات مراقبة الكويت",
     "ستلايت الرجاء",
-    "برلين IPTV",
-    "سبايدر IPTV",
-    "مكتبة أفلام ومسلسلات",
-    "قنوات ومسلسلات",
-    "خدمة ممتازة",
-    "استشارة مجانية",
-    "IPTV مجاني",
-    "مشاهدة أفلام مجانية",
-    "مكتبة IPTV واسعة",
   ],
   ogImage: DEFAULT_OG_IMAGE,
 });
@@ -143,9 +134,9 @@ export default async function HomePage() {
             })),
           }),
           webPageJsonLd({
-            name: "ستلايت الرجاء | IPTV وكأس العالم في الكويت",
+            name: "ستلايت الرجاء | خدمات الإنترنت والWi‑Fi في الكويت",
             description:
-              "عروض كأس العالم IPTV في الكويت، خدمات الشاشات والستلايت والكاميرات مع تفعيل فوري ودعم فني 24/7.",
+              "خدمات الإنترنت المنزلية والمكاتب في الكويت مع مقوي Wi‑Fi وتركيب احترافي ودعم فني مباشر.",
             url: "https://satellitealrajaa.com/",
           }),
         ]}
@@ -158,41 +149,41 @@ export default async function HomePage() {
           <div className="relative px-6 py-10 md:px-12 md:py-14">
             <div className="flex flex-col items-center gap-6 text-center">
               <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold tracking-[0.18em] text-emerald-200">
-                IPTV كأس العالم 2026 | الكويت
+                خدمات الإنترنت | الكويت
               </span>
 
               <h1 className="max-w-4xl text-4xl sm:text-5xl md:text-6xl font-extrabold leading-tight">
-                ستلايت الرجاء — أفضل عروض IPTV وكأس العالم في الكويت
+                ستلايت الرجاء — حلول إنترنت احترافية للبيت والمكتب
               </h1>
 
               <p className="max-w-3xl text-base sm:text-lg text-slate-200 leading-relaxed">
-                اشتراك IPTV برلين وسبايدر مع تفعيل فوري، بث مباشر لمباريات كأس العالم 2026 بجودة HD و4K، وتركيب وصيانة الشاشات والستلايت والكاميرات في جميع مناطق الكويت.
+                نوفر لك تركيب مقوي Wi‑Fi، تحسين التغطية، اختيار أفضل باقات الإنترنت، ودعم فني مباشر حتى يصبح الاتصال أسرع وأوضح في كل مكان.
               </p>
 
               <div className="grid gap-3 sm:grid-cols-3 text-right w-full max-w-4xl">
                 <div className="rounded-3xl bg-white/10 border border-white/10 p-5 shadow-xl">
                   <p className="text-sm uppercase tracking-[0.18em] text-emerald-200">سريع</p>
-                  <p className="mt-3 font-semibold text-xl text-white">تفعيل خلال دقائق</p>
+                  <p className="mt-3 font-semibold text-xl text-white">تثبيت دون تعقيد</p>
                 </div>
                 <div className="rounded-3xl bg-white/10 border border-white/10 p-5 shadow-xl">
                   <p className="text-sm uppercase tracking-[0.18em] text-emerald-200">مضمون</p>
-                  <p className="mt-3 font-semibold text-xl text-white">دعم فني 24/7</p>
+                  <p className="mt-3 font-semibold text-xl text-white">دعم فني مباشر</p>
                 </div>
                 <div className="rounded-3xl bg-white/10 border border-white/10 p-5 shadow-xl">
-                  <p className="text-sm uppercase tracking-[0.18em] text-emerald-200">متكامل</p>
-                  <p className="mt-3 font-semibold text-xl text-white">كأس العالم + مكتبة أفلام</p>
+                  <p className="text-sm uppercase tracking-[0.18em] text-emerald-200">مخصص</p>
+                  <p className="mt-3 font-semibold text-xl text-white">حلول حسب مساحة المكان</p>
                 </div>
               </div>
 
               <div className="flex flex-col sm:flex-row gap-4 w-full justify-center">
                 <Link
-                  href="/football"
+                  href="/internet-services"
                   className="inline-flex w-full sm:w-auto items-center justify-center rounded-xl bg-yellow-400 px-8 py-4 text-lg font-bold text-emerald-900 shadow-lg transition hover:bg-yellow-300"
                 >
-                  عروض كأس العالم IPTV
+                  استكشف خدمات الإنترنت
                 </Link>
                 <a
-                  href="https://wa.me/96550266068?text=مرحبًا، أود الاستفسار عن عروض كأس العالم IPTV."
+                  href="https://wa.me/96550266068?text=مرحبًا، أود الاستفسار عن خدمات الإنترنت."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex w-full sm:w-auto items-center justify-center rounded-xl bg-white/10 px-8 py-4 text-lg font-bold text-white border border-white/20 hover:bg-white/20 transition"
@@ -208,37 +199,37 @@ export default async function HomePage() {
       <section className="w-full max-w-6xl mb-10 rounded-3xl overflow-hidden border border-emerald-100 bg-white shadow-xl">
         <div className="bg-emerald-800 px-6 py-8 text-center text-white">
           <div className="flex flex-col items-center gap-3">
-            <Trophy size={56} className="text-yellow-300" />
-            <h2 className="text-2xl sm:text-3xl font-extrabold">عروض كأس العالم 2026 IPTV في الكويت</h2>
+            <Shield size={56} className="text-yellow-300" />
+            <h2 className="text-2xl sm:text-3xl font-extrabold">حلول إنترنت مريحة للبيت والمكتب</h2>
             <p className="max-w-2xl text-sm sm:text-base opacity-90 leading-relaxed">
-              بث مباشر لجميع مباريات كأس العالم بجودة HD و4K. اشتراك برلين، سبايدر، والجني مع تفعيل فوري ودعم فني 24/7 خلال البطولة.
+              من تحسين الإشارة إلى اختيار الباقة المناسبة، نوفر لك خدمة واضحة ومباشرة تعطيك ثباتًا وسهولة في الاستخدام.
             </p>
           </div>
         </div>
         <div className="px-6 py-8 sm:px-10">
           <div className="grid gap-4 sm:grid-cols-3 mb-8">
             <div className="rounded-3xl border border-emerald-100 bg-emerald-50 p-5 text-right">
-              <p className="text-sm text-emerald-700">بث مباشر</p>
-              <p className="mt-3 font-semibold text-lg text-slate-900">جميع المباريات بدون انقطاع</p>
+              <p className="text-sm text-emerald-700">تركيب سريع</p>
+              <p className="mt-3 font-semibold text-lg text-slate-900">تنفيذ مباشر من أول زيارة</p>
             </div>
             <div className="rounded-3xl border border-emerald-100 bg-emerald-50 p-5 text-right">
-              <p className="text-sm text-emerald-700">جودة عالية</p>
-              <p className="mt-3 font-semibold text-lg text-slate-900">HD و 4K مع خوادم قوية</p>
+              <p className="text-sm text-emerald-700">تغطية أفضل</p>
+              <p className="mt-3 font-semibold text-lg text-slate-900">حلول تقلل ضعف الإشارة</p>
             </div>
             <div className="rounded-3xl border border-emerald-100 bg-emerald-50 p-5 text-right">
               <p className="text-sm text-emerald-700">دعم فني</p>
-              <p className="mt-3 font-semibold text-lg text-slate-900">مساندة فورية طوال البطولة</p>
+              <p className="mt-3 font-semibold text-lg text-slate-900">مساندة بعد التركيب عند الحاجة</p>
             </div>
           </div>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
-              href="/football"
+              href="/internet-services"
               className="inline-flex w-full sm:w-auto items-center justify-center rounded-xl bg-emerald-900 px-8 py-4 text-base font-bold text-white shadow-lg hover:bg-emerald-800 transition"
             >
-              شاهد الباقات الآن
+              اكتشف خدمات الإنترنت
             </Link>
             <a
-              href="https://wa.me/96550266068?text=مرحبًا، أود الاستفسار عن عروض كأس العالم IPTV."
+              href="https://wa.me/96550266068?text=مرحبًا، أود الاستفسار عن خدمات الإنترنت."
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex w-full sm:w-auto items-center justify-center rounded-xl border border-emerald-900 bg-white px-8 py-4 text-base font-bold text-emerald-900 hover:bg-emerald-50 transition"
@@ -252,30 +243,21 @@ export default async function HomePage() {
       <section className="py-16 px-6 bg-white rounded-3xl shadow-xl max-w-6xl w-full mx-auto">
         <div className="grid gap-10 lg:grid-cols-2 items-center">
           <div className="prose text-gray-700 leading-relaxed text-lg">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">عروض كأس العالم 2026 في الصفحة الرئيسية — تجربة IPTV لا تُقارن</h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">خدمات الإنترنت والاتصال المتين — ما يهمك في البيت والمكتب</h2>
             <p>
-              في ستلايت الرجاء، نضع بين يديك عالمًا متكاملاً من الترفيه والمباريات مع عروض كأس العالم 2026 المخصصة لمشاهدي الكويت. هذا الموسم، نقدم باقات IPTV حصرية ترتبط مباشرة بمباريات كأس العالم، لتشاهد كل مباراة كما لو كنت في الاستاد. اشتراك برلين IPTV يفتح لك أبوب القنوات الأوروبية العالمية، بينما اشتراك سبايدر IPTV يمنحك تغطية عربية كاملة لكل المباريات والتحليلات الرياضية والبرامج الحصرية. مع عرض كأس العالم، نوفر لك تفعيل سريع، دعم فني مباشر، وأسعار خاصة لفترة البطولة، مما يجعل مشاهدة مباريات كأس العالم من المنزل تجربة سلسة وممتعة.
+              في ستلايت الرجاء، نركّز على حلول إنترنت عملية ومريحة تناسب المنزل أو المكتب، سواء كنت تبحث عن مقوي Wi‑Fi، تحسين الإشارة، أو اقتراح باقة مناسبة لعدد المستخدمين والسرعة المطلوبة.
             </p>
             <p>
-              لقد صممنا عروضنا لتناسب جميع الاحتياجات: إذا كنت من عشاق المباريات الأوروبية وتريد البث بجودة HD فائقة، فإن اشتراك برلين IPTV هو الخيار المثالي. أما إذا كنت تبحث عن القنوات العربية الرئيسية مثل beIN Sports وMBC للأحداث الرياضية، فاشتراك سبايدر IPTV يقدم لك هذه القنوات ضمن باقات مرنة وبسعر منافس. كما نقدم خيارات مخصصة تشمل رسيفر الجني و فلاش 4K وعلى رأسها باقات خاصة لعرض كأس العالم بدقة 4K، لتستمتع بالصورة الحقيقية والتفاصيل الدقيقة في كل مباراة.
+              نبدأ من الفحص السريع ثم نرتّب الحل الأنسب لك بما يحقق ثبات الاتصال وسهولة الاستخدام من أول يوم. يتعامل فريقنا مع مشاكل الإشارة والبطء بطريقة عملية دون تعقيد أو تهويل.
             </p>
             <p>
-              الفارق الذي نقدمه لا يقتصر على نوعية القنوات فحسب، بل على التجربة الكاملة أيضًا. فكر في باقة IPTV مع دعم فني متواصل على مدار الساعة، تفعيل خلال دقائق، وخدمة عملاء قادرة على إعداد الجهاز وشرح التشغيل خطوة بخطوة. لدى ستلايت الرجاء، نقوم بتجهيز قائمة مشاهدة جاهزة لمباريات كأس العالم، ونضاف إليها مكتبة أفلام ومسلسلات عربية وعالمية حتى تستمر متعتك بعد انتهاء المباريات. هذه العروض تساعد العائلة على متابعة البطولة كاملة دون الحاجة للبحث عن القنوات أو تغيير الإعدادات في كل مرة.
-            </p>
-            <p>
-              نقدم لك عروض كأس العالم التي تغطي جميع مناطق الكويت دون استثناء: مدينة الكويت، حولي، الفروانية، الأحمدي، الجهراء، مبارك الكبير، والعديد من المناطق الأخرى. يمكنك اختيار الباقة المناسبة لك سواء كنت ترغب ببث مباشر لمباراة واحدة، أو باقة كاملة للمنافسة بأكملها، أو حتى باقة متكاملة تشمل قنوات أفلام ومسلسلات. كل هذه الخيارات متاحة بأسعار تنافسية ودون التزام طويل الأمد، مع إمكانية تجربة الخدمة أولاً قبل اختيار الاشتراك النهائي.
-            </p>
-            <p>
-              إن العروض الخاصة بكأس العالم تمنحك فرصة الحصول على باقة برلين أو سبايدر مع خصم إضافي، بالإضافة إلى باقات متكاملة تجمع بين اشتراك IPTV وجهاز رسيفر الجني أو فلاش 4K. هذا يجعل تجربتك أفضل من أي وقت مضى، فبطولة كأس العالم تحتاج إلى خدمة بث قوية ومستقرة، ونحن نضمن لك ذلك بفضل سيرفراتنا المحسنة والشبكات السريعة. إذا كنت تود مشاهدة المباريات بجودة UHD ومواصلة الترفيه بعد المباراة، فإن هذه الباقات تضع كل ذلك تحت تصرفك.
-            </p>
-            <p>
-              اختبر بنفسك لماذا أصبح ستلايت الرجاء الخيار الأول لعشاق IPTV في الكويت، وخاصة محبي كأس العالم. تواصل معنا الآن عبر الواتساب أو الهاتف للحصول على استشارة مجانية، عرض خاص، وتفعيل فوري. سواء كنت تبحث عن بث مباشر للأحداث الرياضية، باقات أفلام ومسلسلات غنية، أو جهاز استقبال متكامل، ستجد لدينا الحل الأمثل. استمتع بمشاهدة كأس العالم 2026 بأفضل جودة وراحة من المنزل مع عروض IPTV الأكثر قوة في الكويت.
+              إذا كان المكان كبيرًا أو فيه غرف كثيرة، سنقترح الحل الأفضل لتقليل المناطق الميتة وتحسين الأداء في كل زاوية. كما نوفر لك دعمًا مباشرًا بعد التركيب في حال احتجت إلى أي تعديل أو متابعة.
             </p>
           </div>
           <div className="rounded-3xl overflow-hidden shadow-lg bg-emerald-50 p-4">
             <Image
               src="/sattech/iptv/worldcup-fans.jpg"
-              alt="اشتراكات IPTV في الكويت مع ستلايت الرجاء"
+              alt="خدمات الإنترنت والWi‑Fi في الكويت"
               width={760}
               height={580}
               className="w-full h-full object-cover rounded-3xl"
@@ -293,7 +275,7 @@ export default async function HomePage() {
               استمتع بأكبر مكتبة ترفيه في الكويت مع قنوات أفلام ومسلسلات عربية وعالمية، باقات رياضية، وأفلام حديثة بأعلى جودة. نقدم لك أفضل تجربة IPTV مع محتوى متجدد يومياً وخدمة ممتازة تدعم جميع الأجهزة.
             </p>
             <p className="text-gray-700 text-lg mb-6 leading-relaxed">
-              سواء كنت تبحث عن مشاهدة كأس العالم، أفلام مميزة، أو مسلسلات عربية شهيرة، ستجد لدينا مكتبة ضخمة تحتوي على المحتوى الذي تحبه. استشارة مجانية قبل البدء وخدمة عملاء سريعة للرد على جميع استفساراتك.
+              سواء كنت تبحث عن تثبيت احترافي أو دعم سريع لحل مشكلة الإشارة، سنقدم لك خدمة واضحة ومباشرة مع ملاحظات عملية حول أفضل طريقة للاستفادة من الإنترنت في المنزل أو المكتب.
             </p>
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="bg-white rounded-3xl p-5 shadow-sm border border-gray-100">
@@ -323,7 +305,7 @@ export default async function HomePage() {
         <div className="text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">جرب IPTV مجاناً مع عرض تجريبي</h2>
           <p className="text-gray-600 text-lg mb-6 max-w-3xl mx-auto leading-relaxed">
-            احصل على تجربة IPTV مجانية أو عرض تجريبي لفترة محدودة قبل اختيار الباقة المناسبة لك. نقدم خدمة ممتازة وتجربة مشاهدة مميزة عبر قنوات أفلام ومسلسلات، قنوات رياضية، وبث مباشر لكأس العالم.
+            احصل على استشارة مجانية قبل اختيار الحل المناسب، مع توضيح أفضل خيار لسرعة الإنترنت، التغطية، وسهولة الاستخدام داخل المنزل أو المكتب.
           </p>
           <div className="grid gap-4 sm:grid-cols-3">
             <div className="bg-white rounded-3xl p-6 shadow-sm border border-gray-200">
@@ -528,7 +510,7 @@ export default async function HomePage() {
         تصفح صفحات الموقع:
         <Link href="/products" className="text-primary hover:underline font-medium mx-1">الخدمات</Link>|
         <Link href="/offers" className="text-red-500 hover:underline font-medium mx-1">العروض</Link>|
-        <Link href="/football" className="text-emerald-700 hover:underline font-bold mx-1">كأس العالم IPTV</Link>|
+        <Link href="/internet-services" className="text-emerald-700 hover:underline font-bold mx-1">خدمات الإنترنت</Link>|
         <Link href="/blog" className="text-secondary hover:underline font-medium mx-1">المدونة</Link>|
         <Link href="/contact" className="text-primary hover:underline font-medium mx-1">التواصل</Link>|
         <Link href="/satellite-service" className="text-secondary hover:underline font-medium mx-1">فني ستلايت</Link>|

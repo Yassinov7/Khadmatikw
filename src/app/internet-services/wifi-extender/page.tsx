@@ -1,14 +1,16 @@
+import Link from "next/link";
+import { ArrowLeft, CheckCircle2, MessageCircle, Phone, Router, ShieldCheck, Wifi } from "lucide-react";
 import { JsonLd } from "@/components/JsonLd";
 import { serviceJsonLd } from "@/lib/seo";
 
 export const metadata = {
-  title: "مقوي واي-فاي — تركيب، تحسين وتغطية أفضل",
-  description: "تركيب وصيانة مقويات الواي-فاي: حلول لتقليل المناطق الميتة، تحسين السرعة، وضبط الشبكة من قبل فنيين معتمدين.",
+  title: "مقوي Wi‑Fi | تركيب احترافي وتحسين التغطية",
+  description: "حلول مقوي Wi‑Fi للمنازل والمكاتب في الكويت: تحسين الإشارة، تقليل المناطق الميتة، وضبط الشبكة بطريقة احترافية.",
 };
 
 export default function WifiExtenderPage() {
   const service = serviceJsonLd({
-    name: "مقوي واي-فاي (WiFi Extender)",
+    name: "مقوي Wi‑Fi",
     description: "تركيب مقويات الواي-فاي لزيادة التغطية وتحسين إشارة الإنترنت داخل المنزل أو المكتب.",
     path: "/internet-services/wifi-extender",
     serviceType: "WiFi Extender",
@@ -21,19 +23,19 @@ export default function WifiExtenderPage() {
       {
         "@type": "Question",
         "name": "ما هو مقوي الواي-فاي ومتى أحتاجه؟",
-        "acceptedAnswer": { "@type": "Answer", "text": "مقوي الواي-فاي جهاز يعيد بث إشارة الراوتر لتوسيع التغطية. تحتاجه إذا كانت هناك أماكن في المنزل أو المكتب لا تصلها إشارة مستقرة." }
+        "acceptedAnswer": { "@type": "Answer", "text": "مقوي الواي-فاي يعيد بث الإشارة لتوسيع التغطية. تحتاجه إذا كانت هناك غرف أو زوايا لا تصلها الإشارة بوضوح." },
       },
       {
         "@type": "Question",
         "name": "هل سيؤثر المقوي على سرعة الإنترنت؟",
-        "acceptedAnswer": { "@type": "Answer", "text": "المقوي يحسّن التغطية؛ ولكن السرعة القصوى تعتمد على باقة الإنترنت والراوتر. نوصي بنظام OneMesh أو نقاط وصول متماثلة للمساحات الكبيرة." }
+        "acceptedAnswer": { "@type": "Answer", "text": "المقوي يحسن التغطية، لكن السرعة القصوى تبقى مرتبطة بالباقة والراوتر. نختار الجهاز بما يناسب المساحة والاستخدام." },
       },
       {
         "@type": "Question",
         "name": "كم يستغرق التركيب؟",
-        "acceptedAnswer": { "@type": "Answer", "text": "عادةً التركيب والفحص لا يتجاوزان ساعة واحدة للمنازل العادية. في الحالات المعقدة قد يحتاج الفني لزيارة إضافية." }
-      }
-    ]
+        "acceptedAnswer": { "@type": "Answer", "text": "عادةً يستغرق الفحص والتركيب من 30 إلى 90 دقيقة حسب تعقيد المكان." },
+      },
+    ],
   };
 
   const offers = {
@@ -41,51 +43,110 @@ export default function WifiExtenderPage() {
     "@type": "OfferCatalog",
     "name": "حزم تركيب مقوي الواي-فاي",
     "itemListElement": [
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "حزمة Basic", "description": "فحص الموقع وتركيب مقوي لجهاز واحد مع اختبار الأداء." } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "حزمة Pro", "description": "اختيار جهاز أعلى أداء، تركيب حتى نقطتين، وإعداد متقدم للراوتر." } },
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "حزمة Business", "description": "حلول تغطية مدمجة، نقاط وصول متعددة، وضمان ودعم فني مستمر." } }
-    ]
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "حزمة أساسية", "description": "فحص الموقع وتركيب مقوي واحد مع اختبار الأداء." } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "حزمة متقدمة", "description": "تركيب نقطتين أو أكثر مع ضبط راوتر احترافي." } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "حزمة مكتب", "description": "حل تغطية متكامل للشركات الصغيرة والمكاتب المتعددة." } },
+    ],
   };
 
+  const benefits = [
+    "يوفر إشارة مستقرة في جميع أركان المنزل أو المكتب",
+    "يقلل فواصل الاتصال أثناء العمل أو البث",
+    "يرفع جودة الاستخدام للألعاب والعمل عن بُعد",
+  ];
+
+  const steps = [
+    "نحدد أماكن الضعف في الإشارة ونقيم المساحة",
+    "نختار الجهاز المناسب حسب عدد الأجهزة والسرعة",
+    "نثبت المقوي ونراجع الإشارة قبل التسليم",
+  ];
+
   return (
-    <main className="min-h-screen p-8">
+    <main className="min-h-screen bg-slate-50 text-slate-800">
       <JsonLd data={[service, faq, offers]} />
 
-      <h1 className="text-3xl font-bold mb-4">مقوي واي-فاي — حل عملي لضعف الإشارة</h1>
+      <section className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+        <div className="rounded-[32px] border border-emerald-100 bg-white p-6 shadow-sm sm:p-8 lg:p-10">
+          <div className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-sm font-semibold text-emerald-700">
+            <Wifi size={16} />
+            مقوي Wi‑Fi احترافي
+          </div>
+          <h1 className="mt-4 text-3xl font-black text-slate-900 sm:text-4xl">
+            حل عملي لضعف الإشارة داخل المنزل أو المكتب
+          </h1>
+          <p className="mt-4 max-w-3xl text-lg text-slate-600">
+            نحل مشكلة التغطية من خلال فحص الموقع، اختيار الجهاز المناسب، وتركيب احترافي يضمن اتصالاً أكثر ثباتًا في كل مكان.
+          </p>
 
-      <p className="mb-4">نعالج مشاكل التغطية داخل المنزل والمكاتب عبر فحص احترافي، اختيار الأجهزة المناسبة، وتركيب مُحترف يضمن توزيع إشارة أفضل وتقليل نقاط الانقطاع.</p>
-
-      <h2 className="text-2xl font-semibold mt-6 mb-2">لماذا تختار خدماتنا؟</h2>
-      <ul className="list-disc ml-6 mb-4">
-        <li>فنيون معتمدون ويستخدمون أجهزة موثوقة ومجربة.</li>
-        <li>فحص مجاني قبل التركيب لتحديد الحل الأمثل.</li>
-        <li>ضبط متقدم للراوتر وتقليل التداخل (قنوات، قدرات تشفير).</li>
-        <li>تجربة مستخدم محسّنة للألعاب والبث المباشر والعمل عن بُعد.</li>
-      </ul>
-
-      <h2 className="text-2xl font-semibold mt-6 mb-2">كيف نعمل؟</h2>
-      <ol className="list-decimal ml-6 mb-4">
-        <li>استفسار سريع عبر واتساب أو هاتف لتحديد الموعد.</li>
-        <li>زيارة الموقع وفحص التغطية والمساحة.</li>
-        <li>اقتراح الأجهزة والحزمة المناسبة مع تقدير زمني.</li>
-        <li>تركيب، ضبط، واختبار السرعات قبل التسليم.</li>
-      </ol>
-
-      <h2 className="text-2xl font-semibold mt-6 mb-2">حزمنا السريعة</h2>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="border p-4 rounded">
-          <h3 className="font-semibold">حزمة Basic</h3>
-          <p className="text-sm">فحص وتركيب مقوي لجهاز واحد + اختبار أداء.</p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href="tel:96550266068" className="inline-flex items-center justify-center gap-2 rounded-2xl bg-slate-900 px-5 py-3 font-semibold text-white">
+              <Phone size={18} />
+              احجز خدمة التركيب
+            </a>
+            <a href="https://wa.me/96550266068" target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-3 font-semibold text-emerald-700">
+              <MessageCircle size={18} />
+              واتساب مباشر
+            </a>
+          </div>
         </div>
-        <div className="border p-4 rounded">
-          <h3 className="font-semibold">حزمة Pro</h3>
-          <p className="text-sm">تركيب حتى نقطتين، ضبط متقدم للراوتر، وتوصية بجهاز أفضل.</p>
+
+        <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+          <div className="rounded-[24px] border border-slate-200 bg-white p-6 shadow-sm">
+            <h2 className="text-2xl font-bold text-slate-900">لماذا تختار هذه الخدمة؟</h2>
+            <div className="mt-5 space-y-4">
+              {benefits.map((benefit) => (
+                <div key={benefit} className="flex items-start gap-2 rounded-2xl bg-slate-50 p-4">
+                  <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-emerald-600" />
+                  <p className="text-sm leading-7 text-slate-700">{benefit}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-[24px] border border-slate-200 bg-white p-6 shadow-sm">
+            <div className="flex items-center gap-3 text-emerald-700">
+              <Router size={20} />
+              <h2 className="text-2xl font-bold text-slate-900">كيف نعمل؟</h2>
+            </div>
+            <ol className="mt-5 space-y-3">
+              {steps.map((step, index) => (
+                <li key={step} className="flex gap-3 text-sm leading-7 text-slate-700">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-100 font-semibold text-emerald-700">
+                    {index + 1}
+                  </span>
+                  <span>{step}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
-        <div className="border p-4 rounded">
-          <h3 className="font-semibold">حزمة Business</h3>
-          <p className="text-sm">حلول تغطية متقدمة مع نقاط وصول متعددة ودعم فني مستمر.</p>
+
+        <div className="rounded-[24px] border border-slate-200 bg-white p-6 shadow-sm">
+          <div className="flex items-center justify-between gap-4">
+            <div>
+              <h2 className="text-2xl font-bold text-slate-900">باقات التركيب</h2>
+              <p className="mt-2 text-sm text-slate-600">اختيار مناسب للمنازل الصغيرة والمكاتب المتوسطة.</p>
+            </div>
+            <Link href="/internet-services" className="inline-flex items-center gap-2 text-sm font-semibold text-emerald-700">
+              العودة للخدمات
+              <ArrowLeft size={16} />
+            </Link>
+          </div>
+
+          <div className="mt-6 grid gap-4 md:grid-cols-3">
+            {[
+              { title: "حزمة أساسية", text: "تركيب مقوي واحد مع فحص الإشارة وتوصية سريعة." },
+              { title: "حزمة متقدمة", text: "حل أكثر اكتمالاً مع نقطتين أو أكثر وضبط الراوتر." },
+              { title: "حزمة مكتب", text: "حل احترافي لمكاتب أو مساحات كبيرة تتطلب تقييساً ممتازاً." },
+            ].map((pkg) => (
+              <div key={pkg.title} className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+                <h3 className="font-semibold text-slate-900">{pkg.title}</h3>
+                <p className="mt-2 text-sm leading-7 text-slate-600">{pkg.text}</p>
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
+      </section>
     </main>
   );
 }

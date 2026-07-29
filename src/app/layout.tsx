@@ -3,14 +3,12 @@ import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { FloatingContact } from "@/components/FloatingContact";
-import { WorldCupOfferMarquee } from "@/components/WorldCupOfferMarquee";
 import { JsonLd } from "@/components/JsonLd";
 import {
   DEFAULT_OG_IMAGE,
   DEFAULT_ROBOTS,
   SITE_NAME,
   SITE_URL,
-  WORLD_CUP_KEYWORDS,
   organizationJsonLd,
   webSiteJsonLd,
 } from "@/lib/seo";
@@ -18,18 +16,18 @@ import {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "ستلايت الرجاء | عروض كأس العالم IPTV الكويت | 50266068",
+    default: "ستلايت الرجاء | خدمات الإنترنت والWi‑Fi في الكويت",
     template: "%s | ستلايت الرجاء",
   },
-  description: "عروض كأس العالم 2026 IPTV في الكويت. بث مباشر لجميع مباريات كأس العالم بجودة HD و4K. اشتراك برلين وسبايدر مع خصومات خاصة. خدمات الشاشات والستلايت والكاميرات.",
-  keywords: [...WORLD_CUP_KEYWORDS, "ستلايت الرجاء", "IPTV الكويت"],
+  description: "خدمات الإنترنت المنزلية والمكاتب في الكويت: مقوي Wi‑Fi، تركيب احترافي، اختيار أفضل باقات الإنترنت، ودعم فني مباشر.",
+  keywords: ["خدمات الإنترنت الكويت", "مقوي Wi‑Fi", "أفضل باقات الإنترنت", "تركيب شبكات", "ستلايت الرجاء"],
   alternates: {
     canonical: `${SITE_URL}/`,
   },
   robots: DEFAULT_ROBOTS,
   openGraph: {
-    title: "ستلايت الرجاء | عروض كأس العالم IPTV الكويت",
-    description: "عروض كأس العالم 2026 IPTV في الكويت. بث مباشر لجميع مباريات كأس العالم بجودة HD و4K مع اشتراك برلين وسبايدر.",
+    title: "ستلايت الرجاء | خدمات الإنترنت والWi‑Fi في الكويت",
+    description: "حلول إنترنت احترافية للمنازل والمكاتب مع مقوي Wi‑Fi وتركيب فني وخدمة دعم مستمرة.",
     url: SITE_URL,
     siteName: SITE_NAME,
     locale: "ar_KW",
@@ -45,8 +43,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "ستلايت الرجاء | عروض كأس العالم IPTV الكويت",
-    description: "أفضل عروض كأس العالم IPTV في الكويت مع بث مباشر وجودة HD و4K.",
+    title: "ستلايت الرجاء | خدمات الإنترنت والWi‑Fi في الكويت",
+    description: "خدمات الإنترنت الاحترافية في الكويت: تركيب، تحسين التغطية، واختيار الباقة المناسبة.",
     images: [DEFAULT_OG_IMAGE],
   },
 };
@@ -76,7 +74,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <JsonLd data={[organizationJsonLd(), webSiteJsonLd()]} />
         <header id="site-header" className="sticky top-0 z-[100] w-full shadow-sm">
           <Navbar />
-          <WorldCupOfferMarquee />
         </header>
         <main className="flex-1 container mx-auto px-4 sm:px-6 pb-20 md:pb-10 overflow-visible pt-4 sm:pt-6">
           {children}

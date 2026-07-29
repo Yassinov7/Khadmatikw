@@ -4,17 +4,15 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const MARQUEE_ITEMS = [
-  { type: "text" as const, content: "عروض كأس العالم 2026 IPTV" },
-  { type: "text" as const, content: "بث مباشر بجودة HD و 4K" },
-  { type: "link" as const, content: "اشتراك كأس العالم", href: "/football/world-cup", variant: "primary" },
-  { type: "text" as const, content: "خصومات خاصة على برلين وسبايدر" },
-  { type: "link" as const, content: "عروض IPTV", href: "/football/world-cup", variant: "primary" },
-  { type: "text" as const, content: "تفعيل فوري في الكويت" },
+  { type: "text" as const, content: "خدمات الإنترنت في الكويت" },
+  { type: "text" as const, content: "مقوي Wi‑Fi وتركيب احترافي" },
+  { type: "link" as const, content: "خدمات الإنترنت", href: "/internet-services", variant: "primary" },
+  { type: "text" as const, content: "أفضل باقات مناسبة لاحتياجك" },
   { type: "link" as const, content: "اتصال مباشر", href: "tel:96550266068", variant: "phone" },
   {
     type: "link" as const,
     content: "واتساب",
-    href: "https://wa.me/96550266068?text=مرحبًا، أود الاستفسار عن عروض كأس العالم IPTV.",
+    href: "https://wa.me/96550266068?text=مرحبًا، أود الاستفسار عن خدمات الإنترنت.",
     variant: "whatsapp",
   },
 ];
