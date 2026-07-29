@@ -43,7 +43,7 @@ export function Footer() {
 
   const mainLinks = [
     { label: "الرئيسية", href: "/", icon: Home },
-    { label: "عروض كأس العالم", href: "/football/world-cup", icon: Trophy },
+    { label: "عروض كأس العالم", href: "/football", icon: Trophy },
     { label: "الخدمات", href: "/products", icon: Layers },
     { label: "العروض", href: "/offers", icon: Tag },
     { label: "المدونة", href: "/blog", icon: Blinds },
@@ -54,6 +54,7 @@ export function Footer() {
     { label: "فني ستلايت", href: "/satellite-service", icon: Satellite },
     { label: "فني كاميرات", href: "/camera-service", icon: Camera },
     { label: "فني انتركم", href: "/intercom-service", icon: DiscAlbumIcon },
+    { label: "خدمات الإنترنت", href: "/internet-services", icon: Satellite },
     { label: "من نحن؟", href: "/who-is-alrajaa", icon: ShieldQuestion },
     { label: "اسئلة شائعة", href: "/faq", icon: FileQuestion },
   ];
@@ -73,7 +74,7 @@ export function Footer() {
   ];
 
   const footballLinks = [
-    { label: "كأس العالم", href: "/football/world-cup", icon: Trophy },
+    { label: "كأس العالم", href: "/football", icon: Trophy },
     { label: "دوري أبطال أوروبا", href: "/football/champions-league", icon: Activity },
     { label: "أبطال آسيا", href: "/football/afc-champions-league", icon: Activity },
     { label: "الدوري الإنجليزي", href: "/football/premier-league", icon: Activity },
@@ -96,7 +97,7 @@ export function Footer() {
   const socialLinks = [
     {
       icon: <Instagram size={20} />,
-      href: "https://www.instagram.com/alrajaa_berlin8k?igsh=ZDI3ZjY4azdueTN1",
+      href: "https://www.instagram.com/q8berlin8k?igsh=cGJwZmxsMGxrM2Zy",
       label: "إنستغرام",
     },
     {

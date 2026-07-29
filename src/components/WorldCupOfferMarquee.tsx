@@ -54,7 +54,9 @@ function MarqueeItem({ item }: { item: (typeof MARQUEE_ITEMS)[number] }) {
 
 export function WorldCupOfferMarquee() {
   const pathname = usePathname();
-  if (pathname.startsWith("/admin")) return null;
+  // Temporarily hide World Cup promotional marquee per content update request
+  // Return null to hide from all public pages (still visible in admin if needed)
+  if (!pathname.startsWith("/admin")) return null;
 
   const duplicated = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS];
 

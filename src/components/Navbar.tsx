@@ -33,7 +33,7 @@ const NAV_LINKS = [
 ];
 
 const FOOTBALL_LINKS = [
-  { label: "كأس العالم", href: "/football/world-cup" },
+  { label: "كأس العالم", href: "/football" },
   { label: "دوري أبطال أوروبا", href: "/football/champions-league" },
   { label: "أبطال آسيا", href: "/football/afc-champions-league" },
   { label: "الدوري الإنجليزي", href: "/football/premier-league" },
@@ -64,6 +64,7 @@ const SERVICE_LINKS = [
   { label: "الستلايت", href: "/satellite-service" },
   { label: "الكاميرات", href: "/camera-service" },
   { label: "الانتركم", href: "/intercom-service" },
+  { label: "خدمات الإنترنت", href: "/internet-services" },
   { label: "من نحن؟", href: "/who-is-alrajaa" },
   { label: "الأسئلة الشائعة", href: "/faq" },
 ];
@@ -306,7 +307,7 @@ export function Navbar() {
                 <p className="mt-2 text-sm text-slate-400 leading-relaxed">تابع أفضل باقات كأس العالم IPTV والاشتراكات الفنية في الكويت.</p>
                 <div className="mt-4 grid gap-3 sm:grid-cols-2">
                   <Link
-                    href="/football/world-cup"
+                    href="/football"
                     className="rounded-2xl bg-emerald-500 px-4 py-3 text-center text-sm font-semibold text-white transition hover:bg-emerald-400"
                     onClick={closeDrawerDeferred}
                   >

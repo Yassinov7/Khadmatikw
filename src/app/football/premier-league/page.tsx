@@ -207,7 +207,7 @@ export default function PremierLeaguePage() {
           <p className="text-gray-600">اكتشف صفحات الدوريات الأوروبية والخليجية</p>
         </div>
         <div className="flex flex-wrap gap-3 justify-center">
-          <Link href="/football/world-cup" className="px-5 py-2.5 bg-white rounded-full font-bold text-primary border-2 border-primary hover:bg-primary hover:text-white transition shadow-md">كأس العالم</Link>
+          <Link href="/football" className="px-5 py-2.5 bg-white rounded-full font-bold text-primary border-2 border-primary hover:bg-primary hover:text-white transition shadow-md">كأس العالم</Link>
           <Link href="/football/champions-league" className="px-5 py-2.5 bg-white rounded-full font-bold text-primary border-2 border-primary hover:bg-primary hover:text-white transition shadow-md">دوري أبطال أوروبا</Link>
           <Link href="/football/afc-champions-league" className="px-5 py-2.5 bg-white rounded-full font-bold text-primary border-2 border-primary hover:bg-primary hover:text-white transition shadow-md">أبطال آسيا</Link>
           <Link href="/football/la-liga" className="px-5 py-2.5 bg-white rounded-full font-bold text-primary border-2 border-primary hover:bg-primary hover:text-white transition shadow-md">الدوري الإسباني</Link>

@@ -13,7 +13,7 @@ export const iptvNavLinks = [
 
 // Football & leagues links
 export const footballNavLinks = [
-  { label: "كأس العالم", href: "/football/world-cup", icon: Trophy },
+  { label: "كأس العالم", href: "/football", icon: Trophy },
   { label: "دوري أبطال أوروبا", href: "/football/champions-league", icon: Trophy },
   { label: "أبطال آسيا", href: "/football/afc-champions-league", icon: Trophy },
   { label: "الدوري الإنجليزي", href: "/football/premier-league", icon: Trophy },

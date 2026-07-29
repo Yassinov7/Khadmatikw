@@ -186,7 +186,7 @@ export default async function HomePage() {
 
               <div className="flex flex-col sm:flex-row gap-4 w-full justify-center">
                 <Link
-                  href="/football/world-cup"
+                  href="/football"
                   className="inline-flex w-full sm:w-auto items-center justify-center rounded-xl bg-yellow-400 px-8 py-4 text-lg font-bold text-emerald-900 shadow-lg transition hover:bg-yellow-300"
                 >
                   عروض كأس العالم IPTV
@@ -232,7 +232,7 @@ export default async function HomePage() {
           </div>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
-              href="/football/world-cup"
+              href="/football"
               className="inline-flex w-full sm:w-auto items-center justify-center rounded-xl bg-emerald-900 px-8 py-4 text-base font-bold text-white shadow-lg hover:bg-emerald-800 transition"
             >
               شاهد الباقات الآن
@@ -528,7 +528,7 @@ export default async function HomePage() {
         تصفح صفحات الموقع:
         <Link href="/products" className="text-primary hover:underline font-medium mx-1">الخدمات</Link>|
         <Link href="/offers" className="text-red-500 hover:underline font-medium mx-1">العروض</Link>|
-        <Link href="/football/world-cup" className="text-emerald-700 hover:underline font-bold mx-1">كأس العالم IPTV</Link>|
+        <Link href="/football" className="text-emerald-700 hover:underline font-bold mx-1">كأس العالم IPTV</Link>|
         <Link href="/blog" className="text-secondary hover:underline font-medium mx-1">المدونة</Link>|
         <Link href="/contact" className="text-primary hover:underline font-medium mx-1">التواصل</Link>|
         <Link href="/satellite-service" className="text-secondary hover:underline font-medium mx-1">فني ستلايت</Link>|

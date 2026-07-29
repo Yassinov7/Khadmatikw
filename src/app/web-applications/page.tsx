@@ -125,15 +125,15 @@ export default function WebApplicationsPage() {
           <div className="flex flex-col sm:flex-row justify-center gap-4 mb-12">
             <a
               href="mailto:02m.yassine@gmail.com"
-              className="bg-white text-primary font-bold px-8 py-4 rounded-xl shadow-xl hover:bg-gray-100 transition-all duration-300 flex items-center justify-center gap-3 text-lg font-medium"
+              className="bg-white text-primary font-bold px-8 py-4 rounded-xl shadow-xl hover:bg-gray-100 transition-all duration-300 flex items-center justify-center gap-3 text-lg"
             >
               <Mail size={24} /> تواصل عبر البريد
             </a>
             <a
-              href="https://instagram.com/mhmmdyassine"
+              href="https://www.instagram.com/q8berlin8k?igsh=cGJwZmxsMGxrM2Zy"
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-bold px-8 py-4 rounded-xl shadow-xl hover:from-emerald-600 hover:to-teal-700 transition-all duration-300 flex items-center justify-center gap-3 text-lg font-medium"
+              className="bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-bold px-8 py-4 rounded-xl shadow-xl hover:from-emerald-600 hover:to-teal-700 transition-all duration-300 flex items-center justify-center gap-3 text-lg"
             >
               <Instagram size={24} /> تواصل عبر إنستغرام
             </a>
@@ -141,7 +141,7 @@ export default function WebApplicationsPage() {
               href="https://crafted-by-yassine.vercel.app"
               target="_blank"
               rel="noopener noreferrer"
-              className="border-2 bg-gray-200 border-gray-800 text-gray-800 font-bold px-8 py-4 rounded-xl shadow-lg hover:bg-gray-800 hover:text-white transition-all duration-300 flex items-center justify-center gap-3 text-lg font-medium"
+              className="border-2 bg-gray-200 border-gray-800 text-gray-800 font-bold px-8 py-4 rounded-xl shadow-lg hover:bg-gray-800 hover:text-white transition-all duration-300 flex items-center justify-center gap-3 text-lg"
             >
               <LinkIcon size={24} /> موقع المبرمج
             </a>
@@ -363,7 +363,7 @@ export default function WebApplicationsPage() {
           <div className="flex flex-col sm:flex-row justify-center gap-6 items-center">
             <a
               href="mailto:02m.yassine@gmail.com"
-              className="bg-gradient-to-r from-green-600 to-teal-700 text-white font-bold px-10 py-5 rounded-2xl shadow-2xl hover:from-green-700 hover:to-teal-800 transition-all duration-300 flex items-center justify-center gap-3 text-xl font-medium"
+              className="bg-gradient-to-r from-green-600 to-teal-700 text-white font-bold px-10 py-5 rounded-2xl shadow-2xl hover:from-green-700 hover:to-teal-800 transition-all duration-300 flex items-center justify-center gap-3 text-xl"
             >
               <Mail size={28} /> تواصل عبر البريد
             </a>
@@ -371,7 +371,7 @@ export default function WebApplicationsPage() {
               href="https://instagram.com/mhmmdyassine"
               target="_blank"
               rel="noopener noreferrer"
-              className="border-2 border-gray-800 text-gray-800 font-bold px-10 py-5 rounded-2xl shadow-lg hover:bg-gray-800 hover:text-white transition-all duration-300 flex items-center justify-center gap-3 text-xl font-medium"
+              className="border-2 border-gray-800 text-gray-800 font-bold px-10 py-5 rounded-2xl shadow-lg hover:bg-gray-800 hover:text-white transition-all duration-300 flex items-center justify-center gap-3 text-xl"
             >
               <Instagram size={28} /> تواصل عبر إنستغرام
             </a>

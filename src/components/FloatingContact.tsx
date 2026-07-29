@@ -9,7 +9,7 @@ export function FloatingContact() {
   return (
     <div className="fixed bottom-4 right-3 sm:bottom-6 sm:right-6 z-40 flex flex-col gap-2 sm:gap-3 safe-bottom safe-right">
       <Link
-        href="https://www.instagram.com/alrajaa_berlin8k?igsh=ZDI3ZjY4azdueTN1"
+        href="https://www.instagram.com/q8berlin8k?igsh=cGJwZmxsMGxrM2Zy"
         target="_blank"
         rel="noopener noreferrer"
         className={`${btnBase} bg-gradient-to-br from-purple-600 via-pink-500 to-orange-400 p-3 sm:p-4`}

@@ -8,7 +8,7 @@ export const PHONE_DISPLAY = "50266068";
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/logo.png`;
 
 export const SOCIAL_LINKS = {
-  instagram: "https://www.instagram.com/alrajaa_berlin8k?igsh=ZDI3ZjY4azdueTN1",
+  instagram: "https://www.instagram.com/q8berlin8k?igsh=cGJwZmxsMGxrM2Zy",
   facebook: "https://www.facebook.com/alrajaaberlin8k",
   whatsapp: "https://wa.me/96550266068",
 } as const;

@@ -90,7 +90,7 @@ export default function WebDevelopmentServicePage() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
               href="tel:963998246359"
-              className="bg-white text-primary font-bold px-8 py-4 rounded-xl shadow-lg hover:bg-gray-100 transition-all duration-300 transform hover:-translate-y-1 flex items-center justify-center gap-2 text-lg font-bold"
+              className="bg-white text-primary font-bold px-8 py-4 rounded-xl shadow-lg hover:bg-gray-100 transition-all duration-300 transform hover:-translate-y-1 flex items-center justify-center gap-2 text-lg"
             >
               <Phone size={20} /> اتصال مباشر
             </a>
@@ -98,7 +98,7 @@ export default function WebDevelopmentServicePage() {
               href="https://wa.me/963998246359?text=مرحبًا، أود الاستفسار عن خدمات تطوير وتصميم المواقع الإلكترونية."
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-gradient-to-r from-green-500 to-teal-600 text-white font-bold px-8 py-4 rounded-xl shadow-lg hover:from-green-600 hover:to-teal-700 transition-all duration-300 transform hover:-translate-y-1 flex items-center justify-center gap-2 text-lg font-bold"
+              className="bg-gradient-to-r from-green-500 to-teal-600 text-white font-bold px-8 py-4 rounded-xl shadow-lg hover:from-green-600 hover:to-teal-700 transition-all duration-300 transform hover:-translate-y-1 flex items-center justify-center gap-2 text-lg"
             >
               <MessageCircle size={20} /> واتساب مباشر
             </a>
@@ -326,7 +326,7 @@ export default function WebDevelopmentServicePage() {
             </div>
           </div>
           <a
-            href="/football/world-cup"
+            href="/football"
             className="mt-12 inline-block bg-yellow-400 text-emerald-900 px-8 py-4 rounded-xl font-bold text-lg shadow-2xl hover:bg-yellow-300 transition"
           >
             اكتشف عروض كأس العالم IPTV

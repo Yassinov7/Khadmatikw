@@ -129,7 +129,7 @@ export default function WebDesignPage() {
               <Mail size={24} /> تواصل عبر البريد
             </a>
             <a
-              href="https://instagram.com/mhmmdyassine"
+              href="https://www.instagram.com/q8berlin8k?igsh=cGJwZmxsMGxrM2Zy"
               target="_blank"
               rel="noopener noreferrer"
               className="bg-gradient-to-r from-green-500 to-emerald-600 text-white font-bold px-8 py-4 rounded-xl shadow-xl hover:from-green-600 hover:to-emerald-700 transition-all duration-300 flex items-center justify-center gap-3 text-lg"
