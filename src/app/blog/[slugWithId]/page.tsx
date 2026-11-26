@@ -48,7 +48,7 @@ export default async function BlogPostPage(props: { params: Promise<{ slugWithId
   const post = await getBlogPostById(id);
   if (!post) notFound();
   const path = articlePath(post.title, post.id);
-  if (slugWithId !== path.replace("/blog/", "")) permanentRedirect(path);
+  if (slugWithId !== path.replace("/blog/", "")) permanentRedirect(encodeURI(path));
   const url = absoluteUrl(path);
   const description = toPlainText(post.content).slice(0, 160);
   const titleText = post.title.toLowerCase();

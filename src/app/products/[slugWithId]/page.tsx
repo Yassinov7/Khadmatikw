@@ -51,7 +51,7 @@ export async function generateMetadata(
 export default async function ProductPage(props: { params: Promise<{ slugWithId: string }> }) {
   const { slugWithId } = await props.params;
   const legacyDestination = LEGACY_PRODUCT_REDIRECTS[slugWithId];
-  if (legacyDestination) permanentRedirect(legacyDestination);
+  if (legacyDestination) permanentRedirect(encodeURI(legacyDestination));
 
   const id = extractId(slugWithId);
   if (!id) notFound();
@@ -59,7 +59,7 @@ export default async function ProductPage(props: { params: Promise<{ slugWithId:
   const product = await getProductById(id);
   if (!product) notFound();
   const canonicalSlug = `${slugify(product.name)}-${product.id}`;
-  if (slugWithId !== canonicalSlug) permanentRedirect(`/products/${canonicalSlug}`);
+  if (slugWithId !== canonicalSlug) permanentRedirect(encodeURI(`/products/${canonicalSlug}`));
 
   // Fetch related products (same category or random if no category)
   let relatedProducts = [];

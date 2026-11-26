@@ -52,7 +52,7 @@ export default async function OfferPage(props: { params: Promise<{ slugWithId: s
     if (!offer) notFound();
     const canonicalSlug = `${slugify(offer.title)}-${offer.id}`;
     const isExpired = Boolean(offer.end_date && new Date(offer.end_date) < new Date());
-    if (slugWithId !== canonicalSlug) permanentRedirect(`/offers/${canonicalSlug}`);
+    if (slugWithId !== canonicalSlug) permanentRedirect(encodeURI(`/offers/${canonicalSlug}`));
 
     // Fetch related offers (same product category or random if no category)
     let relatedOffers = [];
