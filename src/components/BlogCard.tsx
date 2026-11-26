@@ -29,7 +29,7 @@ export function BlogCard({ post }: { post: Blog & { slug?: string } }) {
   const href = `/blog/${blogSlug}`;
 
   return (
-    <article className="card-modern rounded-[2rem] group overflow-hidden">
+    <article data-contact-placement="article-card" data-contact-service={`article:${post.id}`} className="card-modern rounded-[2rem] group overflow-hidden">
       <Link href={href} className="block relative">
         <div className="relative aspect-video overflow-hidden bg-slate-100">
           {!imageLoaded && <div className="absolute inset-0 bg-slate-200 animate-pulse" />}

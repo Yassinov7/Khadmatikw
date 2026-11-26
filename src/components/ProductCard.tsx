@@ -15,7 +15,7 @@ export function ProductCard({ product }: { product: Product }) {
     : null;
 
   return (
-    <article className="card-modern rounded-[2rem] group overflow-hidden">
+    <article data-contact-placement="product-card" data-contact-service={`product:${product.id}`} className="card-modern rounded-[2rem] group overflow-hidden">
       <Link
         href={`/products/${slugify(product.name)}-${product.id}`}
         className="block relative h-60 bg-slate-100 overflow-hidden"

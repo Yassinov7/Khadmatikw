@@ -3,6 +3,7 @@ import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { FloatingContact } from "@/components/FloatingContact";
+import { ContactAnalytics } from "@/components/ContactAnalytics";
 import { JsonLd } from "@/components/JsonLd";
 import {
   DEFAULT_OG_IMAGE,
@@ -53,6 +54,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="ar" dir="rtl">
       <head>
+        <script
+          id="google-tag-manager"
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`,
+          }}
+        />
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TLS3DCFL" />
         <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;700&display=swap" rel="stylesheet" />
         <meta name="viewport"
          content="width=device-width, initial-scale=1" />
@@ -72,6 +82,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="antialiased bg-background min-h-screen flex flex-col overflow-x-hidden"
         style={{ fontFamily: "'Noto Kufi Arabic', sans-serif" }}>
         <JsonLd data={[organizationJsonLd(), webSiteJsonLd()]} />
+        <ContactAnalytics />
         <header id="site-header" className="sticky top-0 z-[100] w-full shadow-sm">
           <Navbar />
         </header>

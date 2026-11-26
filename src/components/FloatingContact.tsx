@@ -7,7 +7,7 @@ const btnBase =
 
 export function FloatingContact() {
   return (
-    <div className="fixed bottom-4 right-3 sm:bottom-6 sm:right-6 z-40 flex flex-col gap-2 sm:gap-3 safe-bottom safe-right">
+    <div data-contact-placement="floating" className="fixed bottom-4 right-3 sm:bottom-6 sm:right-6 z-40 flex flex-col gap-2 sm:gap-3 safe-bottom safe-right">
       <Link
         href="https://www.instagram.com/q8berlin8k?igsh=cGJwZmxsMGxrM2Zy"
         target="_blank"

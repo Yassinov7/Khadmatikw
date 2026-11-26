@@ -1,0 +1,2284 @@
+{
+  "summary": {
+    "discoveredAt": "2026-11-26T13:25:09.591Z",
+    "fixedRoutes": 35,
+    "detailTemplates": 3,
+    "databaseCounts": {
+      "products": {
+        "records": 0,
+        "complete": false
+      },
+      "offers": {
+        "records": 0,
+        "complete": false
+      },
+      "blog": {
+        "records": 0,
+        "complete": false
+      }
+    },
+    "totalUrls": 123,
+    "checked": 123,
+    "needingRepair": 0,
+    "blocked": 123,
+    "issues": [
+      {
+        "source": "products",
+        "error": "TypeError: fetch failed"
+      },
+      {
+        "source": "offers",
+        "error": "TypeError: fetch failed"
+      },
+      {
+        "source": "blog_posts",
+        "error": "TypeError: fetch failed"
+      },
+      {
+        "source": "https://satellitealrajaa.com/sitemap.xml",
+        "error": "fetch failed"
+      },
+      {
+        "source": "https://www.satellitealrajaa.com/sitemap.xml",
+        "error": "fetch failed"
+      },
+      {
+        "source": "https://satellitealrajaa.com/robots.txt",
+        "error": "fetch failed"
+      },
+      {
+        "source": "https://www.satellitealrajaa.com/robots.txt",
+        "error": "fetch failed"
+      }
+    ],
+    "robots": []
+  },
+  "rows": [
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/",
+      "sources": [
+        "source route",
+        "Search Console"
+      ],
+      "incoming": [],
+      "clicks": 5,
+      "impressions": 1153,
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 1,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/",
+      "sources": [
+        "source route"
+      ],
+      "incoming": [],
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/who-is-alrajaa",
+      "sources": [
+        "source route",
+        "Search Console"
+      ],
+      "incoming": [],
+      "clicks": 0,
+      "impressions": 3,
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/who-is-alrajaa",
+      "sources": [
+        "source route"
+      ],
+      "incoming": [],
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/web-development-service",
+      "sources": [
+        "source route"
+      ],
+      "incoming": [],
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/web-development-service",
+      "sources": [
+        "source route"
+      ],
+      "incoming": [],
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/web-design",
+      "sources": [
+        "source route"
+      ],
+      "incoming": [],
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/web-design",
+      "sources": [
+        "source route"
+      ],
+      "incoming": [],
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/web-applications",
+      "sources": [
+        "source route"
+      ],
+      "incoming": [],
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/web-applications",
+      "sources": [
+        "source route"
+      ],
+      "incoming": [],
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/software-solutions",
+      "sources": [
+        "source route"
+      ],
+      "incoming": [],
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/software-solutions",
+      "sources": [
+        "source route"
+      ],
+      "incoming": [],
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/search",
+      "sources": [
+        "source route"
+      ],
+      "incoming": [],
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/search",
+      "sources": [
+        "source route"
+      ],
+      "incoming": [],
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/satellite-service",
+      "sources": [
+        "source route",
+        "Search Console"
+      ],
+      "incoming": [],
+      "clicks": 0,
+      "impressions": 7,
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 1,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/satellite-service",
+      "sources": [
+        "source route"
+      ],
+      "incoming": [],
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 1,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/products",
+      "sources": [
+        "source route",
+        "Search Console"
+      ],
+      "incoming": [],
+      "clicks": 1,
+      "impressions": 12,
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 1,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/products",
+      "sources": [
+        "source route"
+      ],
+      "incoming": [],
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/offers",
+      "sources": [
+        "source route"
+      ],
+      "incoming": [],
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/offers",
+      "sources": [
+        "source route"
+      ],
+      "incoming": [],
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/iptv/spider",
+      "sources": [
+        "source route"
+      ],
+      "incoming": [],
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Review item and inquire",
+      "priority": 1,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/iptv/spider",
+      "sources": [
+        "source route"
+      ],
+      "incoming": [],
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Review item and inquire",
+      "priority": 1,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/iptv/genie",
+      "sources": [
+        "source route"
+      ],
+      "incoming": [],
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Review item and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/iptv/genie",
+      "sources": [
+        "source route"
+      ],
+      "incoming": [],
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Review item and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/iptv/flash-4k",
+      "sources": [
+        "source route"
+      ],
+      "incoming": [],
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Review item and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/iptv/flash-4k",
+      "sources": [
+        "source route"
+      ],
+      "incoming": [],
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Review item and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/iptv/berlin",
+      "sources": [
+        "source route"
+      ],
+      "incoming": [],
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Review item and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/iptv/berlin",
+      "sources": [
+        "source route",
+        "Search Console"
+      ],
+      "incoming": [],
+      "clicks": 3,
+      "impressions": 40,
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Review item and inquire",
+      "priority": 1,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/internet-services",
+      "sources": [
+        "source route"
+      ],
+      "incoming": [],
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 1,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/internet-services",
+      "sources": [
+        "source route"
+      ],
+      "incoming": [],
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 1,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/internet-services/wifi-extender",
+      "sources": [
+        "source route"
+      ],
+      "incoming": [],
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 1,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/internet-services/wifi-extender",
+      "sources": [
+        "source route"
+      ],
+      "incoming": [],
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 1,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/internet-services/maqwi-service",
+      "sources": [
+        "source route"
+      ],
+      "incoming": [],
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 1,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/internet-services/maqwi-service",
+      "sources": [
+        "source route"
+      ],
+      "incoming": [],
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 1,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/internet-services/best-internet",
+      "sources": [
+        "source route"
+      ],
+      "incoming": [],
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 1,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/internet-services/best-internet",
+      "sources": [
+        "source route"
+      ],
+      "incoming": [],
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 1,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/intercom-service",
+      "sources": [
+        "source route",
+        "Search Console"
+      ],
+      "incoming": [],
+      "clicks": 0,
+      "impressions": 14,
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/intercom-service",
+      "sources": [
+        "source route"
+      ],
+      "incoming": [],
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/football/world-cup",
+      "sources": [
+        "source route",
+        "Search Console"
+      ],
+      "incoming": [],
+      "clicks": 0,
+      "impressions": 5,
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/football/world-cup",
+      "sources": [
+        "source route"
+      ],
+      "incoming": [],
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/football/uae-league",
+      "sources": [
+        "source route"
+      ],
+      "incoming": [],
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/football/uae-league",
+      "sources": [
+        "source route"
+      ],
+      "incoming": [],
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/football/serie-a",
+      "sources": [
+        "source route"
+      ],
+      "incoming": [],
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/football/serie-a",
+      "sources": [
+        "source route",
+        "Search Console"
+      ],
+      "incoming": [],
+      "clicks": 2,
+      "impressions": 41,
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 1,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/football/saudi-league",
+      "sources": [
+        "source route"
+      ],
+      "incoming": [],
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/football/saudi-league",
+      "sources": [
+        "source route",
+        "Search Console"
+      ],
+      "incoming": [],
+      "clicks": 1,
+      "impressions": 14,
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 1,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/football/qatar-league",
+      "sources": [
+        "source route",
+        "Search Console"
+      ],
+      "incoming": [],
+      "clicks": 25,
+      "impressions": 96,
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 1,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/football/qatar-league",
+      "sources": [
+        "source route"
+      ],
+      "incoming": [],
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/football/premier-league",
+      "sources": [
+        "source route"
+      ],
+      "incoming": [],
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/football/premier-league",
+      "sources": [
+        "source route",
+        "Search Console"
+      ],
+      "incoming": [],
+      "clicks": 1,
+      "impressions": 6,
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 1,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/football/la-liga",
+      "sources": [
+        "source route"
+      ],
+      "incoming": [],
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/football/la-liga",
+      "sources": [
+        "source route",
+        "Search Console"
+      ],
+      "incoming": [],
+      "clicks": 3,
+      "impressions": 22,
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 1,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/football/kuwait-league",
+      "sources": [
+        "source route"
+      ],
+      "incoming": [],
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/football/kuwait-league",
+      "sources": [
+        "source route",
+        "Search Console"
+      ],
+      "incoming": [],
+      "clicks": 15,
+      "impressions": 103,
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 1,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/football/champions-league",
+      "sources": [
+        "source route"
+      ],
+      "incoming": [],
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/football/champions-league",
+      "sources": [
+        "source route"
+      ],
+      "incoming": [],
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/football/bundesliga",
+      "sources": [
+        "source route"
+      ],
+      "incoming": [],
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/football/bundesliga",
+      "sources": [
+        "source route"
+      ],
+      "incoming": [],
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/football/afc-champions-league",
+      "sources": [
+        "source route"
+      ],
+      "incoming": [],
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/football/afc-champions-league",
+      "sources": [
+        "source route"
+      ],
+      "incoming": [],
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/faq",
+      "sources": [
+        "source route",
+        "Search Console"
+      ],
+      "incoming": [],
+      "clicks": 0,
+      "impressions": 6,
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/faq",
+      "sources": [
+        "source route"
+      ],
+      "incoming": [],
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/contact",
+      "sources": [
+        "source route",
+        "Search Console"
+      ],
+      "incoming": [],
+      "clicks": 0,
+      "impressions": 17,
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/contact",
+      "sources": [
+        "source route"
+      ],
+      "incoming": [],
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/camera-service",
+      "sources": [
+        "source route",
+        "Search Console"
+      ],
+      "incoming": [],
+      "clicks": 0,
+      "impressions": 3,
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/camera-service",
+      "sources": [
+        "source route"
+      ],
+      "incoming": [],
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/blog",
+      "sources": [
+        "source route",
+        "Search Console"
+      ],
+      "incoming": [],
+      "clicks": 0,
+      "impressions": 4,
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/blog",
+      "sources": [
+        "source route"
+      ],
+      "incoming": [],
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/additional-services",
+      "sources": [
+        "source route"
+      ],
+      "incoming": [],
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/additional-services",
+      "sources": [
+        "source route"
+      ],
+      "incoming": [],
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/products/%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83-%D8%AA%D8%B7%D8%A8%D9%8A%D9%82-%D9%86%D9%8A%D9%83%D8%B3%D8%A7-%D8%A8%D8%B1%D9%88-nexa-pro-%D9%84%D9%84%D8%A8%D8%AB-%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%B4%D8%B1-46",
+      "sources": [
+        "Search Console"
+      ],
+      "incoming": [],
+      "clicks": 22,
+      "impressions": 240,
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Review item and inquire",
+      "priority": 1,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/blog/%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83-%D8%B3%D8%A8%D8%A7%D9%8A%D8%AF%D8%B1-iptv-%D9%81%D9%8A-%D8%A7%D9%84%D9%83%D9%88%D9%8A%D8%AA-%D8%A7%D8%B3%D8%AA%D9%82%D8%B1%D8%A7%D8%B1-%D8%AA%D8%A7%D9%85-%D9%88%D9%85%D9%83%D8%AA%D8%A8%D9%87-%D8%A7%D9%81%D9%84%D8%A7%D9%85-%D8%B6%D8%AE%D9%85%D9%87-40",
+      "sources": [
+        "Search Console"
+      ],
+      "incoming": [],
+      "clicks": 0,
+      "impressions": 326,
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/blog/%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83-%D9%81%D8%A7%D9%85%D9%8A%D9%84%D9%8A-family-iptv-%D9%81%D9%8A-%D8%A7%D9%84%D9%83%D9%88%D9%8A%D8%AA-%D8%A8%D8%A7%D9%82%D9%87-%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D9%84%D9%87-%D8%A7%D9%84%D8%A7%D9%88%D9%84%D9%8A-41",
+      "sources": [
+        "Search Console"
+      ],
+      "incoming": [],
+      "clicks": 0,
+      "impressions": 34,
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/blog/%D8%AA%D8%B1%D8%AF%D8%AF%D8%A7%D8%AA-%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D8%AF%D9%88%D8%B1%D9%8A-%D8%A7%D9%84%D9%83%D9%88%D9%8A%D8%AA%D9%8A-%D9%84%D9%84%D9%85%D8%AD%D8%AA%D8%B1%D9%81%D9%8A%D9%86-2025-2026-30",
+      "sources": [
+        "Search Console"
+      ],
+      "incoming": [],
+      "clicks": 0,
+      "impressions": 37,
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/products/%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83-iptv-berlin-8k-21",
+      "sources": [
+        "Search Console"
+      ],
+      "incoming": [],
+      "clicks": 4,
+      "impressions": 58,
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Review item and inquire",
+      "priority": 1,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/products/%D8%A7%D9%81%D8%B6%D9%84-%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-iptv-%D9%81%D9%8A-%D8%AF%D9%88%D9%84%D9%87-%D8%A7%D9%84%D9%83%D9%88%D9%8A%D8%AA-%D8%A8%D8%B1%D9%84%D9%8A%D9%86-25",
+      "sources": [
+        "Search Console"
+      ],
+      "incoming": [],
+      "clicks": 6,
+      "impressions": 71,
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Review item and inquire",
+      "priority": 1,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/products/%D8%A7%D9%82%D9%88%D9%8A-%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%D8%A7%D8%AA-iptv-%D8%A8%D8%A7%D8%B9%D9%84%D9%8A-%D8%AC%D9%88%D8%AF%D9%87-%D9%81%D9%8A-%D8%A7%D9%84%D9%83%D9%88%D9%8A%D8%AA-34",
+      "sources": [
+        "Search Console"
+      ],
+      "incoming": [],
+      "clicks": 0,
+      "impressions": 14,
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Review item and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/blog/%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83-%D8%AA%D8%B7%D8%A8%D9%8A%D9%82-%D9%86%D9%8A%D9%83%D8%B3%D8%A7-%D8%A8%D8%B1%D9%88-nexa-pro-%D9%84%D9%84%D8%A8%D8%AB-%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%B4%D8%B1-46",
+      "sources": [
+        "Search Console"
+      ],
+      "incoming": [],
+      "clicks": 5,
+      "impressions": 63,
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 1,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/blog/%D8%B1%D8%B3%D9%8A%D9%81%D8%B1-%D8%A7%D9%84%D8%AC%D9%86%D9%8A-%D8%A7%D9%84%D8%A7%D8%B5%D9%84%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%83%D9%88%D9%8A%D8%AA-%D8%A8%D9%8A%D8%B9%D8%8C-%D8%A8%D8%B1%D9%85%D8%AC%D9%87-%D9%88%D8%AA%D9%88%D8%B5%D9%8A%D9%84-44",
+      "sources": [
+        "Search Console"
+      ],
+      "incoming": [],
+      "clicks": 0,
+      "impressions": 80,
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/products/%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83-%D9%81%D9%84%D8%A7%D8%B4-4k-flash-4k-%D9%81%D9%8A-%D8%A7%D9%84%D9%83%D9%88%D9%8A%D8%AA-%D8%B3%D8%B1%D8%B9%D9%87-%D9%88%D8%AA%D9%86%D9%88%D8%B9-%D9%84%D9%84%D9%85%D8%B4%D8%A7%D9%87%D8%AF%D9%87-42",
+      "sources": [
+        "Search Console"
+      ],
+      "incoming": [],
+      "clicks": 1,
+      "impressions": 100,
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Review item and inquire",
+      "priority": 1,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/products/%D8%B1%D8%B3%D9%8A%D9%81%D8%B1-%D8%A7%D9%84%D8%AC%D9%86%D9%8A-%D8%A7%D9%84%D8%A7%D8%B5%D9%84%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%83%D9%88%D9%8A%D8%AA-%D8%A8%D9%8A%D8%B9%D8%8C-%D8%A8%D8%B1%D9%85%D8%AC%D9%87-%D9%88%D8%AA%D9%88%D8%B5%D9%8A%D9%84-44",
+      "sources": [
+        "Search Console"
+      ],
+      "incoming": [],
+      "clicks": 1,
+      "impressions": 42,
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Review item and inquire",
+      "priority": 1,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/blog/%D8%AA%D8%B1%D8%AF%D8%AF-%D9%82%D9%86%D8%A7%D9%87-%D8%AB%D9%85%D8%A7%D9%86%D9%8A%D9%87-8-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D9%87-%D8%A7%D9%84%D9%86%D8%A7%D9%82%D9%84%D9%87-%D9%84%D9%84%D8%AF%D9%88%D8%B1%D9%8A-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A-roshn-%D9%85%D8%AC%D8%A7%D9%86%D9%8B%D8%A7-%D9%88%D9%85%D8%AE%D8%AA%D9%84%D9%81-%D8%A7%D9%84%D8%A8%D8%B7%D9%88%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D9%87-29",
+      "sources": [
+        "Search Console"
+      ],
+      "incoming": [],
+      "clicks": 0,
+      "impressions": 33,
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/blog/%D8%AF%D9%84%D9%8A%D9%84-%D8%AA%D9%86%D8%B8%D9%8A%D9%81-%D8%A7%D9%84%D8%B4%D8%A7%D8%B4%D8%A7%D8%AA-%D8%AF%D9%88%D9%86-%D8%A7%D8%AA%D9%84%D8%A7%D9%81%D9%87%D8%A7-5-%D8%AE%D8%B7%D9%88%D8%A7%D8%AA-%D8%A7%D9%85%D9%86%D9%87-%D9%88%D9%85%D8%AC%D8%B1%D8%A8%D9%87-22",
+      "sources": [
+        "Search Console"
+      ],
+      "incoming": [],
+      "clicks": 0,
+      "impressions": 1,
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/blog/%D9%85%D9%82%D8%A7%D8%B1%D9%86%D9%87-%D8%A8%D9%8A%D9%86-%D8%A7%D9%84%D8%B3%D8%AA%D9%84%D8%A7%D9%8A%D8%AA-%D9%88iptv-%D9%81%D9%8A-%D8%A7%D9%84%D9%83%D9%88%D9%8A%D8%AA-33",
+      "sources": [
+        "Search Console"
+      ],
+      "incoming": [],
+      "clicks": 0,
+      "impressions": 1,
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/products/%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83-%D8%A8%D8%B1%D9%84%D9%8A%D9%86-8k-%D8%A7%D9%84%D8%A7%D8%B5%D9%84%D9%8A-%D9%85%D9%83%D8%AA%D8%A8%D9%87-%D8%A7%D9%81%D9%84%D8%A7%D9%85-%D9%88%D9%82%D9%86%D9%88%D8%A7%D8%AA-%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D9%87-39",
+      "sources": [
+        "Search Console"
+      ],
+      "incoming": [],
+      "clicks": 7,
+      "impressions": 17,
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Review item and inquire",
+      "priority": 1,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/products/%D8%AA%D8%AC%D8%AF%D9%8A%D8%AF-%D9%88%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83-%D8%B3%D8%A8%D8%A7%D9%8A%D8%AF%D8%B1-%D8%A7%D9%84%D8%A7%D8%B5%D9%84%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%83%D9%88%D9%8A%D8%AA-%D8%AA%D9%81%D8%B9%D9%8A%D9%84-%D9%81%D9%88%D8%B1%D9%8A-45",
+      "sources": [
+        "Search Console"
+      ],
+      "incoming": [],
+      "clicks": 0,
+      "impressions": 42,
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Review item and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/products/%D8%B1%D9%8A%D8%B3%D9%8A%D9%81%D8%B1-nokia-android-box-20",
+      "sources": [
+        "Search Console"
+      ],
+      "incoming": [],
+      "clicks": 0,
+      "impressions": 1,
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Review item and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/blog/%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83-%D9%83%D9%88%D8%A8%D8%B1%D8%A7-cobra-iptv-%D9%81%D9%8A-%D8%A7%D9%84%D9%83%D9%88%D9%8A%D8%AA-%D8%A7%D9%84%D8%AC%D9%88%D8%AF%D9%87-%D9%88%D8%A7%D9%84%D8%B3%D8%B1%D8%B9%D9%87-%D9%81%D9%8A-%D8%B3%D9%8A%D8%B1%D9%81%D8%B1-%D9%88%D8%A7%D8%AD%D8%AF-42",
+      "sources": [
+        "Search Console"
+      ],
+      "incoming": [],
+      "clicks": 0,
+      "impressions": 19,
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/blog/%D9%85%D8%A7-%D9%87%D9%8A-spider-tv%D8%9F-%D9%88%D9%84%D9%85%D8%A7%D8%B0%D8%A7-%D8%A7%D8%B5%D8%A8%D8%AD%D8%AA-%D9%85%D9%86-%D8%A7%D9%82%D9%88%D9%8A-%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-iptv%D8%9F-26",
+      "sources": [
+        "Search Console"
+      ],
+      "incoming": [],
+      "clicks": 0,
+      "impressions": 26,
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/products/%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83-%D8%A8%D8%B1%D9%84%D9%8A%D9%86-8k-berlin-8k-%D9%81%D9%8A-%D8%A7%D9%84%D9%83%D9%88%D9%8A%D8%AA-%D8%AC%D9%88%D8%AF%D9%87-%D8%B3%D9%8A%D9%86%D9%85%D8%A7%D8%A6%D9%8A%D9%87-%D8%AA%D8%B1%D9%81%D9%8A%D9%87%D9%8A%D9%87-41",
+      "sources": [
+        "Search Console"
+      ],
+      "incoming": [],
+      "clicks": 0,
+      "impressions": 16,
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Review item and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/products/%D8%B1%D9%8A%D8%B3%D9%8A%D9%81%D8%B1-nokia-android-box-20",
+      "sources": [
+        "Search Console"
+      ],
+      "incoming": [],
+      "clicks": 0,
+      "impressions": 4,
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Review item and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/blog/%D8%A7%D9%81%D8%B6%D9%84-%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83-%D8%B3%D8%A8%D8%A7%D9%8A%D8%AF%D8%B1-%D9%81%D9%8A-%D8%A7%D9%84%D9%83%D9%88%D9%8A%D8%AA-%D8%AA%D9%81%D8%B9%D9%8A%D9%84-%D9%88%D8%AA%D8%AC%D8%AF%D9%8A%D8%AF-%D9%81%D9%88%D8%B1%D9%8A-45",
+      "sources": [
+        "Search Console"
+      ],
+      "incoming": [],
+      "clicks": 0,
+      "impressions": 3,
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/blog/%D9%86%D8%B5%D8%A7%D8%A6%D8%AD-%D9%84%D8%AA%D8%AD%D8%B3%D9%8A%D9%86-%D8%A7%D8%B4%D8%A7%D8%B1%D9%87-%D8%A7%D9%84%D8%B3%D8%AA%D9%84%D8%A7%D9%8A%D8%AA-34",
+      "sources": [
+        "Search Console"
+      ],
+      "incoming": [],
+      "clicks": 0,
+      "impressions": 3,
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/blog/%D8%A7%D9%81%D8%B6%D9%84-%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%D8%A7%D8%AA-iptv-%D9%81%D9%8A-%D8%A7%D9%84%D9%83%D9%88%D9%8A%D8%AA-2026-%D8%AF%D9%84%D9%8A%D9%84-%D8%B3%D9%8A%D8%B1%D9%81%D8%B1%D8%A7%D8%AA-zina-%D9%88-istar-%D8%A7%D9%84%D8%A7%D8%B5%D9%84%D9%8A-37",
+      "sources": [
+        "Search Console"
+      ],
+      "incoming": [],
+      "clicks": 0,
+      "impressions": 7,
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/products/%D8%B1%D9%8A%D8%B3%D9%8A%D9%81%D8%B1-%D9%88%D8%A7%D9%8A-%D9%81%D8%A7%D9%8A-%D8%B4%D8%A7%D9%88%D9%85%D9%8A-%D8%A7%D9%84%D8%A7%D9%81%D8%B6%D9%84-%D9%81%D9%8A-%D8%A7%D9%84%D9%83%D9%88%D9%8A%D8%AA-27",
+      "sources": [
+        "Search Console"
+      ],
+      "incoming": [],
+      "clicks": 0,
+      "impressions": 2,
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Review item and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/products/iptv-36",
+      "sources": [
+        "Search Console"
+      ],
+      "incoming": [],
+      "clicks": 0,
+      "impressions": 3,
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Review item and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/blog/%D8%A7%D9%81%D8%B6%D9%84-%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%D8%A7%D8%AA-android-%D9%84%D8%AA%D8%B4%D8%BA%D9%8A%D9%84-iptv-%D8%B9%D9%84%D9%8A-%D8%A7%D9%84%D8%B4%D8%A7%D8%B4%D8%A7%D8%AA-%D8%A7%D9%84%D8%B0%D9%83%D9%8A%D9%87-25",
+      "sources": [
+        "Search Console"
+      ],
+      "incoming": [],
+      "clicks": 1,
+      "impressions": 9,
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 1,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/blog/%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83-flash-4k-%D9%81%D9%8A-%D8%A7%D9%84%D9%83%D9%88%D9%8A%D8%AA-%D8%A7%D9%84%D8%B3%D8%B1%D8%B9%D9%87-%D9%88%D8%A7%D9%84%D9%88%D8%B6%D9%88%D8%AD-%D9%81%D9%8A-%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83-%D9%88%D8%A7%D8%AD%D8%AF-39",
+      "sources": [
+        "Search Console"
+      ],
+      "incoming": [],
+      "clicks": 0,
+      "impressions": 10,
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/products/%D9%86%D8%B8%D8%A7%D9%85-%D8%AA%D9%88%D8%B2%D9%8A%D8%B9-q8-sat-%D8%A7%D9%84%D9%85%D8%A7%D9%86%D9%8A-22",
+      "sources": [
+        "Search Console"
+      ],
+      "incoming": [],
+      "clicks": 0,
+      "impressions": 1,
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Review item and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/blog/%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83-%D8%A8%D8%B1%D9%84%D9%8A%D9%86-8k-%D9%81%D9%8A-%D8%A7%D9%84%D9%83%D9%88%D9%8A%D8%AA-%D8%AA%D8%AC%D8%B1%D8%A8%D9%87-%D8%A7%D9%84%D9%85%D8%B4%D8%A7%D9%87%D8%AF%D9%87-%D8%A7%D9%84%D8%A7%D9%82%D9%88%D9%8A-%D8%A8%D8%AF%D9%88%D9%86-%D8%AA%D9%82%D8%B7%D9%8A%D8%B9-38",
+      "sources": [
+        "Search Console"
+      ],
+      "incoming": [],
+      "clicks": 0,
+      "impressions": 3,
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Find information or a service and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/products/%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83-%D8%A8%D8%B1%D9%84%D9%8A%D9%86-50266068-38",
+      "sources": [
+        "Search Console"
+      ],
+      "incoming": [],
+      "clicks": 0,
+      "impressions": 1,
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "200 unless reviewed for removal",
+      "task": "Review item and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/iptv/world-cup",
+      "sources": [
+        "legacy redirect"
+      ],
+      "incoming": [],
+      "expectedDestination": "https://satellitealrajaa.com/football/world-cup",
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "permanent redirect to 200",
+      "task": "Review item and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/iptv/world-cup",
+      "sources": [
+        "legacy redirect"
+      ],
+      "incoming": [],
+      "expectedDestination": "https://www.satellitealrajaa.com/football/world-cup",
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "permanent redirect to 200",
+      "task": "Review item and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/iptv/premier-league",
+      "sources": [
+        "legacy redirect"
+      ],
+      "incoming": [],
+      "expectedDestination": "https://satellitealrajaa.com/football/premier-league",
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "permanent redirect to 200",
+      "task": "Review item and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/iptv/premier-league",
+      "sources": [
+        "legacy redirect"
+      ],
+      "incoming": [],
+      "expectedDestination": "https://www.satellitealrajaa.com/football/premier-league",
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "permanent redirect to 200",
+      "task": "Review item and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/iptv/la-liga",
+      "sources": [
+        "legacy redirect"
+      ],
+      "incoming": [],
+      "expectedDestination": "https://satellitealrajaa.com/football/la-liga",
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "permanent redirect to 200",
+      "task": "Review item and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/iptv/la-liga",
+      "sources": [
+        "legacy redirect"
+      ],
+      "incoming": [],
+      "expectedDestination": "https://www.satellitealrajaa.com/football/la-liga",
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "permanent redirect to 200",
+      "task": "Review item and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/iptv/serie-a",
+      "sources": [
+        "legacy redirect"
+      ],
+      "incoming": [],
+      "expectedDestination": "https://satellitealrajaa.com/football/serie-a",
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "permanent redirect to 200",
+      "task": "Review item and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/iptv/serie-a",
+      "sources": [
+        "legacy redirect"
+      ],
+      "incoming": [],
+      "expectedDestination": "https://www.satellitealrajaa.com/football/serie-a",
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "permanent redirect to 200",
+      "task": "Review item and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/iptv/bundesliga",
+      "sources": [
+        "legacy redirect"
+      ],
+      "incoming": [],
+      "expectedDestination": "https://satellitealrajaa.com/football/bundesliga",
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "permanent redirect to 200",
+      "task": "Review item and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/iptv/bundesliga",
+      "sources": [
+        "legacy redirect"
+      ],
+      "incoming": [],
+      "expectedDestination": "https://www.satellitealrajaa.com/football/bundesliga",
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "permanent redirect to 200",
+      "task": "Review item and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/iptv/kuwait-league",
+      "sources": [
+        "legacy redirect"
+      ],
+      "incoming": [],
+      "expectedDestination": "https://satellitealrajaa.com/football/kuwait-league",
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "permanent redirect to 200",
+      "task": "Review item and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/iptv/kuwait-league",
+      "sources": [
+        "legacy redirect"
+      ],
+      "incoming": [],
+      "expectedDestination": "https://www.satellitealrajaa.com/football/kuwait-league",
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "permanent redirect to 200",
+      "task": "Review item and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/iptv/saudi-league",
+      "sources": [
+        "legacy redirect"
+      ],
+      "incoming": [],
+      "expectedDestination": "https://satellitealrajaa.com/football/saudi-league",
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "permanent redirect to 200",
+      "task": "Review item and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/iptv/saudi-league",
+      "sources": [
+        "legacy redirect"
+      ],
+      "incoming": [],
+      "expectedDestination": "https://www.satellitealrajaa.com/football/saudi-league",
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "permanent redirect to 200",
+      "task": "Review item and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/iptv/uae-league",
+      "sources": [
+        "legacy redirect"
+      ],
+      "incoming": [],
+      "expectedDestination": "https://satellitealrajaa.com/football/uae-league",
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "permanent redirect to 200",
+      "task": "Review item and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/iptv/uae-league",
+      "sources": [
+        "legacy redirect"
+      ],
+      "incoming": [],
+      "expectedDestination": "https://www.satellitealrajaa.com/football/uae-league",
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "permanent redirect to 200",
+      "task": "Review item and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/iptv/qatar-league",
+      "sources": [
+        "legacy redirect"
+      ],
+      "incoming": [],
+      "expectedDestination": "https://satellitealrajaa.com/football/qatar-league",
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "permanent redirect to 200",
+      "task": "Review item and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/iptv/qatar-league",
+      "sources": [
+        "legacy redirect"
+      ],
+      "incoming": [],
+      "expectedDestination": "https://www.satellitealrajaa.com/football/qatar-league",
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "permanent redirect to 200",
+      "task": "Review item and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/iptv/champions-league",
+      "sources": [
+        "legacy redirect"
+      ],
+      "incoming": [],
+      "expectedDestination": "https://satellitealrajaa.com/football/champions-league",
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "permanent redirect to 200",
+      "task": "Review item and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/iptv/champions-league",
+      "sources": [
+        "legacy redirect"
+      ],
+      "incoming": [],
+      "expectedDestination": "https://www.satellitealrajaa.com/football/champions-league",
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "permanent redirect to 200",
+      "task": "Review item and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://satellitealrajaa.com/iptv/afc-champions-league",
+      "sources": [
+        "legacy redirect"
+      ],
+      "incoming": [],
+      "expectedDestination": "https://satellitealrajaa.com/football/afc-champions-league",
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "permanent redirect to 200",
+      "task": "Review item and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    },
+    {
+      "discoveredAt": "2026-11-26T13:25:09.591Z",
+      "url": "https://www.satellitealrajaa.com/iptv/afc-champions-league",
+      "sources": [
+        "legacy redirect"
+      ],
+      "incoming": [],
+      "expectedDestination": "https://www.satellitealrajaa.com/football/afc-champions-league",
+      "checked": true,
+      "error": "fetch failed (ENOTFOUND)",
+      "verification": "blocked",
+      "sitemapIncluded": false,
+      "expectedStatus": "permanent redirect to 200",
+      "task": "Review item and inquire",
+      "priority": 2,
+      "repair": "",
+      "interactionVerification": "pending"
+    }
+  ]
+}

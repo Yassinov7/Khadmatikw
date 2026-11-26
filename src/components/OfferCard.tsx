@@ -30,7 +30,7 @@ export function OfferCard({ offer }: { offer: Offer & { slug?: string } }) {
     };
 
     return (
-        <article className="card-modern rounded-[2rem] group overflow-hidden">
+        <article data-contact-placement="offer-card" data-contact-service={`offer:${offer.id}`} className="card-modern rounded-[2rem] group overflow-hidden">
             <div className="relative overflow-hidden">
                 <Link
                     href={`/offers/${offerSlug}`}
