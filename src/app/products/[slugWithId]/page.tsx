@@ -63,25 +63,34 @@ export default async function ProductPage(props: { params: Promise<{ slugWithId:
 
   // Fetch related products (same category or random if no category)
   let relatedProducts = [];
-  if (product.category_id) {
-    const { data } = await supabase
-      .from("products")
-      .select("*")
-      .neq("id", id)
-      .eq("category_id", product.category_id)
-      .limit(3);
-    relatedProducts = data || [];
-  }
+  try {
+    if (product.category_id) {
+      const { data, error } = await supabase
+        .from("products")
+        .select("*")
+        .neq("id", id)
+        .eq("category_id", product.category_id)
+        .limit(3);
+      if (error) throw error;
+      relatedProducts = data ?? [];
+    }
 
-  // If we don't have enough related products, fetch some random ones
-  if (relatedProducts.length < 3) {
-    const needed = 3 - relatedProducts.length;
-    const { data } = await supabase
-      .from("products")
-      .select("*")
-      .neq("id", id)
-      .limit(needed);
-    relatedProducts = [...relatedProducts, ...(data || [])];
+    // If there are not enough related items, fill the section from the catalog.
+    if (relatedProducts.length < 3) {
+      const needed = 3 - relatedProducts.length;
+      const { data, error } = await supabase
+        .from("products")
+        .select("*")
+        .neq("id", id)
+        .limit(needed);
+      if (error) throw error;
+      relatedProducts = [...relatedProducts, ...(data ?? [])];
+    }
+  } catch (error) {
+    // Recommendations are optional; a catalog query failure must not blank the
+    // primary product details or turn a valid detail URL into a 500.
+    console.error("Could not load related products", { productId: id, error });
+    relatedProducts = [];
   }
 
   const productUrl = absoluteUrl(`/products/${canonicalSlug}`);

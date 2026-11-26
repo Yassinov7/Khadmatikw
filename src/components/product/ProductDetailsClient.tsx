@@ -19,7 +19,10 @@ export default function ProductDetailsClient({ product, relatedProducts }: { pro
         {product.category?.name && <Link href="/products" className="mb-4 w-fit rounded-full bg-emerald-50 px-4 py-2 text-sm font-bold text-emerald-800">{product.category.name}</Link>}
         <h1 className="text-3xl font-black leading-tight text-slate-950 md:text-5xl">{product.name}</h1>
         {price !== undefined && <div className="mt-5 flex items-baseline gap-3"><span className="text-2xl font-black text-emerald-800">{price} د.ك</span>{product.on_sale && product.price && <del className="text-slate-400">{product.price} د.ك</del>}</div>}
-        {product.description && <div className="mt-6 whitespace-pre-line text-base leading-8 text-slate-600">{product.description}</div>}
+        <div className="mt-6 whitespace-pre-line text-base leading-8 text-slate-600">
+          {product.description?.trim() || "تواصل معنا لمعرفة تفاصيل هذا المنتج، مدى توفره، ومدى ملاءمته لجهازك قبل الطلب."}
+        </div>
+        {!product.description?.trim() && <p className="mt-3 text-sm leading-7 text-slate-500">أرسل اسم المنتج أو صورة الجهاز الذي تستخدمه، وسنساعدك في التأكد من التفاصيل المناسبة.</p>}
         <div className="mt-8 flex flex-wrap gap-3"><a href={`https://wa.me/${whatsapp}?text=${message}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 font-bold text-white"><MessageCircle size={18}/> اسأل عن التوفر والسعر</a><a href={`tel:${phone}`} className="inline-flex items-center gap-2 rounded-xl border border-slate-300 px-5 py-3 font-bold text-slate-900"><Phone size={18}/> اتصل بنا</a></div>
         <p className="mt-4 flex items-start gap-2 text-sm leading-6 text-slate-500"><Check size={16} className="mt-1 shrink-0 text-emerald-700"/>أكد السعر والتوفر والتوافق مع جهازك قبل تأكيد الطلب.</p>
       </div>
