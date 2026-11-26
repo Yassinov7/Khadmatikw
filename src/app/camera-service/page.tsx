@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, Camera, Check, MessageCircle, Phone, ScanEye, ShieldCheck, Wrench } from "lucide-react";
+import { ArrowLeft, Camera, MessageCircle, Phone, ScanEye, ShieldCheck, Wrench } from "lucide-react";
 import { PageSeoSchemas } from "@/components/PageSeoSchemas";
 
 const faqs = [
