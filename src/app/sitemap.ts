@@ -2,7 +2,9 @@ import type { MetadataRoute } from 'next';
 import { supabase } from '@/lib/supabase';
 import { slugify } from '@/utils/slugify';
 
-export const revalidate = 3600;
+// Product and article URLs come from Supabase; do not require database access
+// while the static build is generating route output.
+export const revalidate = 0;
 
 import { SITE_URL } from '@/lib/seo';
 

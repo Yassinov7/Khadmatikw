@@ -1,6 +1,6 @@
 // src/app/offers/[slugWithId]/page.tsx
 import { notFound, permanentRedirect } from "next/navigation";
-import { getAllOfferIds, getOfferById } from "@/lib/api";
+import { getOfferById } from "@/lib/api";
 import type { Metadata } from "next";
 import { slugify } from "@/utils/slugify";
 import OfferDetailsClient from "@/components/offer/OfferDetailsClient";
@@ -15,13 +15,6 @@ function extractId(slugWithId: string): number | null {
 }
 
 // إنشاء المسارات الساكنة
-export async function generateStaticParams() {
-    const offers = await getAllOfferIds();
-    return offers.map((o) => ({
-        slugWithId: `${slugify(o.title)}-${o.id}`,
-    }));
-}
-
 export async function generateMetadata(
     props: { params: Promise<{ slugWithId: string }> }
 ): Promise<Metadata> {

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, CalendarDays, Clock3, MessageCircle } from "lucide-react";
-import { getAllBlogPostIds, getBlogPostById } from "@/lib/api";
+import { getBlogPostById } from "@/lib/api";
 import { slugify } from "@/utils/slugify";
 import { JsonLd } from "@/components/JsonLd";
 import { absoluteUrl, articleJsonLd, breadcrumbJsonLd, buildPageMetadata, webPageJsonLd } from "@/lib/seo";
@@ -25,11 +25,6 @@ function toPlainText(html: string) {
 
 function formatDate(value: string) {
   return new Date(value).toLocaleDateString("ar-KW", { year: "numeric", month: "long", day: "numeric" });
-}
-
-export async function generateStaticParams() {
-  const posts = await getAllBlogPostIds();
-  return posts.filter((post) => post.id !== 40 && post.id !== 44).map((post) => ({ slugWithId: articlePath(post.title, post.id).replace("/blog/", "") }));
 }
 
 export async function generateMetadata(props: { params: Promise<{ slugWithId: string }> }): Promise<Metadata> {

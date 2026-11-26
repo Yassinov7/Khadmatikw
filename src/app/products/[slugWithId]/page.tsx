@@ -1,5 +1,5 @@
 import { notFound, permanentRedirect } from "next/navigation";
-import { getAllProductIds, getProductById } from "@/lib/api";
+import { getProductById } from "@/lib/api";
 import type { Metadata } from "next";
 import { slugify } from "@/utils/slugify";
 import ProductDetailsClient from "@/components/product/ProductDetailsClient";
@@ -47,13 +47,6 @@ export async function generateMetadata(
 }
 
 // توليد الروابط الثابتة
-export async function generateStaticParams() {
-  const products = await getAllProductIds();
-  return products.map((p) => ({
-    slugWithId: `${slugify(p.name)}-${p.id}`,
-  }));
-}
-
 // صفحة التفاصيل
 export default async function ProductPage(props: { params: Promise<{ slugWithId: string }> }) {
   const { slugWithId } = await props.params;
