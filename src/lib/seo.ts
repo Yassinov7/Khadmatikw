@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-export const SITE_URL = "https://satellitealrajaa.com";
+export const SITE_URL = "https://www.satellitealrajaa.com";
 export const SITE_NAME = "ستلايت الرجاء";
 export const SITE_NAME_EN = "Satellite Alrajaa";
 export const PHONE_E164 = "+96550266068";

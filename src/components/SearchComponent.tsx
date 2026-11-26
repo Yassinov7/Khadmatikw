@@ -43,6 +43,7 @@ export function SearchComponent() {
     const [isOpen, setIsOpen] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
     const searchRef = useRef<HTMLDivElement>(null);
+    const searchRequestRef = useRef(0);
     const router = useRouter();
 
     // Close search when clicking outside
@@ -62,7 +63,9 @@ export function SearchComponent() {
     // Handle search
     useEffect(() => {
         if (query.length < 2) {
+            searchRequestRef.current += 1;
             setResults([]);
+            setIsLoading(false);
             return;
         }
 
@@ -74,6 +77,7 @@ export function SearchComponent() {
     }, [query]);
 
     const performSearch = async (searchQuery: string) => {
+        const requestId = ++searchRequestRef.current;
         setIsLoading(true);
         try {
             const { products, offers, blogPosts } = await searchSite(searchQuery);
@@ -105,12 +109,12 @@ export function SearchComponent() {
                 }))
             ];
 
-            setResults(searchResults);
+            if (requestId === searchRequestRef.current) setResults(searchResults);
         } catch (error) {
             console.error("Search error:", error);
-            setResults([]);
+            if (requestId === searchRequestRef.current) setResults([]);
         } finally {
-            setIsLoading(false);
+            if (requestId === searchRequestRef.current) setIsLoading(false);
         }
     };
 

@@ -22,7 +22,8 @@ export const metadata = buildPageMetadata({
 export default async function OffersPage() {
   const offers = await getAllOffers();
 
-  const offersWithSlug = offers.map((offer) => ({
+  const currentOffers = offers.filter((offer) => !offer.end_date || new Date(offer.end_date) >= new Date());
+  const offersWithSlug = currentOffers.map((offer) => ({
     ...offer,
     slug: `${slugify(offer.title)}-${offer.id}`,
   }));

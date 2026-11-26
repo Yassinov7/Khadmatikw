@@ -1,105 +1,14 @@
 "use client";
+import Link from "next/link";
+import { BookOpen, ArrowLeft, Lightbulb } from "lucide-react";
 import BlogCard from "./BlogCard";
 import type { Blog } from "@/types";
-import Link from "next/link";
-import { BookOpen, TrendingUp, Lightbulb, Users } from "lucide-react";
 
-type Props = {
-  blogs: Blog[];
-  // categories?: Category[]; // لدعم التصنيفات مستقبلاً
-};
-
-export function BlogClient({ blogs }: Props) {
-  // إذا أضفت تصنيفات مستقبلاً:
-  // const [selectedId, setSelectedId] = useState<number | undefined>(undefined);
-
-  // const filteredBlogs = selectedId
-  //   ? blogs.filter((b) => b.category_id === selectedId)
-  //   : blogs;
-
-  return (
-    <section className="flex flex-col gap-10 pb-16">
-      {/* Hero Section */}
-      <div className="text-center mb-12">
-        <div className="inline-flex items-center gap-3 bg-primary/10 text-primary px-6 py-3 rounded-full mb-6">
-          <BookOpen size={20} />
-          <span className="font-bold">مدونة ستلايت الرجاء</span>
-        </div>
-        <h1 className="text-4xl md:text-5xl font-extrabold text-primary mb-6">
-          أحدث المقالات والنصائح الفنية
-        </h1>
-        <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-          اكتشف أحدث المقالات والنصائح حول الشاشات والستلايت والكاميرات والصيانة والتركيب في الكويت
-        </p>
-      </div>
-
-      {/* Stats Section */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
-        <div className="bg-white rounded-2xl p-6 shadow-lg border border-gray-100 text-center">
-          <TrendingUp className="text-primary mx-auto mb-3" size={32} />
-          <div className="text-2xl font-bold text-primary">{blogs.length}</div>
-          <div className="text-gray-600">مقالة منشورة</div>
-        </div>
-        <div className="bg-white rounded-2xl p-6 shadow-lg border border-gray-100 text-center">
-          <Lightbulb className="text-primary mx-auto mb-3" size={32} />
-          <div className="text-2xl font-bold text-primary">50+</div>
-          <div className="text-gray-600">نصيحة تقنية</div>
-        </div>
-        <div className="bg-white rounded-2xl p-6 shadow-lg border border-gray-100 text-center">
-          <Users className="text-primary mx-auto mb-3" size={32} />
-          <div className="text-2xl font-bold text-primary">10K+</div>
-          <div className="text-gray-600">قارئ شهرياً</div>
-        </div>
-        <div className="bg-white rounded-2xl p-6 shadow-lg border border-gray-100 text-center">
-          <BookOpen className="text-primary mx-auto mb-3" size={32} />
-          <div className="text-2xl font-bold text-primary">12</div>
-          <div className="text-gray-600">موضوع مختلف</div>
-        </div>
-      </div>
-
-      {/* Blog Posts Grid */}
-      {blogs.length === 0 ? (
-        <div className="text-center py-20 bg-gradient-to-br from-gray-50 to-white rounded-3xl shadow-lg">
-          <div className="text-gray-500 text-xl mb-4">لا توجد تدوينات حتى الآن.</div>
-          <Link href="/" className="text-primary font-bold hover:underline">
-            العودة إلى الصفحة الرئيسية
-          </Link>
-        </div>
-      ) : (
-        <div className="grid gap-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-          {blogs.map((post) => (
-            <div key={post.id} className="transform transition-transform hover:-translate-y-2">
-              <BlogCard post={post} />
-            </div>
-          ))}
-        </div>
-      )}
-
-      {/* CTA Section */}
-      {blogs.length > 0 && (
-        <div className="mt-16 bg-gradient-to-r from-primary to-secondary rounded-3xl p-10 text-white text-center">
-          <h2 className="text-3xl font-extrabold mb-4">هل تبحث عن خدمات فنية موثوقة؟</h2>
-          <p className="text-xl mb-8 max-w-2xl mx-auto">
-            اتصل بخبراء ستلايت الرجاء للحصول على أفضل الحلول التقنية في الكويت
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <Link
-              href="/contact"
-              className="bg-white text-primary font-bold px-8 py-4 rounded-full hover:bg-gray-100 transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1"
-            >
-              اتصل بنا الآن
-            </Link>
-            <Link
-              href="/offers"
-              className="bg-white/20 backdrop-blur-sm text-white font-bold px-8 py-4 rounded-full hover:bg-white/30 transition-all border border-white/30"
-            >
-              اكتشف عروضنا
-            </Link>
-          </div>
-        </div>
-      )}
-    </section>
-  );
+export function BlogClient({ blogs }: { blogs: Blog[] }) {
+  return <main dir="rtl" className="mx-auto max-w-7xl px-4 pb-16 md:px-8">
+    <header className="mb-10 grid overflow-hidden rounded-[2rem] border border-slate-200 bg-white md:grid-cols-[1.1fr_.9fr]"><div className="p-7 md:p-12"><p className="flex items-center gap-2 font-bold text-indigo-700"><BookOpen size={19}/> مقالات وإرشادات</p><h1 className="mt-4 text-4xl font-black leading-tight md:text-5xl">معلومات تساعدك على اختيار الخدمة</h1><p className="mt-4 max-w-2xl text-lg leading-8 text-slate-600">اقرأ إرشادات عن الإنترنت والواي فاي وأجهزة الاستقبال والخدمات المنزلية. نركز على شرح الخيارات والأسئلة التي تساعدك قبل التواصل أو شراء جهاز.</p><Link href="/contact" className="mt-6 inline-flex items-center gap-2 font-bold text-indigo-800">اسأل عن خدمة <ArrowLeft size={18}/></Link></div><aside className="relative flex min-h-56 items-end overflow-hidden bg-[radial-gradient(circle_at_60%_30%,#a78bfa88,transparent_32%),linear-gradient(145deg,#1e1b4b,#4338ca)] p-7 text-white"><div className="absolute -left-16 -top-16 h-64 w-64 rounded-full border-[28px] border-white/10"/><div className="relative flex items-start gap-3 rounded-2xl border border-white/20 bg-black/20 p-5 backdrop-blur"><Lightbulb className="mt-1 text-amber-300"/><p className="leading-7">كل مقال يشرح فكرة أو خطوة عملية. ولتفاصيل طلب محدد، راجع صفحة الخدمة ذات الصلة.</p></div></aside></header>
+    {blogs.length === 0 ? <div className="rounded-3xl border border-dashed border-slate-300 bg-white p-12 text-center"><h2 className="text-xl font-bold">لا توجد مقالات منشورة حالياً</h2><Link href="/" className="mt-4 inline-block font-bold text-indigo-800">العودة إلى الصفحة الرئيسية</Link></div> : <section aria-label="المقالات" className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">{blogs.map((post) => <BlogCard key={post.id} post={post}/>)}</section>}
+  </main>;
 }
 
 export default BlogClient;

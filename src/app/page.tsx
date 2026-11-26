@@ -1,522 +1,198 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Metadata } from "next";
+import type { Metadata } from "next";
+import { ArrowLeft, Camera, Code2, MessageCircle, SatelliteDish, Tv, Wifi } from "lucide-react";
 import { JsonLd } from "@/components/JsonLd";
-import { DEFAULT_OG_IMAGE, buildPageMetadata, localBusinessJsonLd, webPageJsonLd } from "@/lib/seo";
-import { Monitor, SatelliteDish, Camera, PenTool, Wrench, Shield, Clock, Headphones, Star, CheckCircle, Award, Users } from "lucide-react";
-import { ContactCard } from "@/components/ContactCard";
 import { ProductCard } from "@/components/ProductCard";
 import BlogCard from "@/components/BlogCard";
-import { OfferCard } from "@/components/OfferCard";
 import { supabase } from "@/lib/supabase";
+import { buildPageMetadata, localBusinessJsonLd, webPageJsonLd } from "@/lib/seo";
 
-export const revalidate = 3600; // Revalidate every hour
-
-const features = [
-  {
-    title: "تركيب وصيانة الشاشات",
-    icon: <Monitor size={32} className="text-primary" />,
-    desc: "خدمة احترافية لتركيب الشاشات بجميع الأحجام وال_TYPES، مع ضبط وتثبيت آمن.",
-  },
-  {
-    title: "أنظمة الستلايت والريسيفر",
-    icon: <SatelliteDish size={32} className="text-secondary" />,
-    desc: "بيع، تركيب وبرمجة أنظمة الستلايت وأجهزة الاستقبال بأحدث التقنيات.",
-  },
-  {
-    title: "كاميرات المراقبة",
-    icon: <Camera size={32} className="text-primary" />,
-    desc: "توريد وتركيب جميع أنواع كاميرات المراقبة السلكية واللاسلكية.",
-  },
-  {
-    title: "دعم فني وصيانة سريعة",
-    icon: <PenTool size={32} className="text-secondary" />,
-    desc: "خدمات إصلاح فوري وصيانة دورية للأجهزة بأيدي خبراء محترفين.",
-  },
-];
-
-const CONTACTS = [
-  {
-    name: "خبير",
-    role: "تركيب شاشات",
-    phone: "96550266068",
-    whatsapp: "96550266068",
-    icon: <Monitor size={32} className="text-primary" />,
-    location: "الكويت"
-  },
-  {
-    name: "خبير",
-    role: "صيانة ستلايت",
-    phone: "96550266068",
-    whatsapp: "96550266068",
-    icon: <SatelliteDish size={32} className="text-secondary" />,
-    location: "الكويت"
-  },
-  {
-    name: "متخصص",
-    role: "كاميرات مراقبة",
-    phone: "96550266068",
-    whatsapp: "96550266068",
-    icon: <Camera size={32} className="text-primary" />,
-    location: "الكويت"
-  },
-  {
-    name: "فني",
-    role: "صيانة عامة",
-    phone: "96550266068",
-    whatsapp: "96550266068",
-    icon: <PenTool size={32} className="text-secondary" />,
-    location: "الكويت"
-  },
-];
-
-const TESTIMONIALS = [
-  {
-    name: "سارة",
-    title: "عميلة سعيدة",
-    text: "الخدمة كانت ممتازة من أول زيارة، وتم تحسين الإشارة في المنزل بشكل واضح جدًا.",
-    rating: 5,
-  },
-  {
-    name: "خالد",
-    title: "مستخدم مستمر",
-    text: "تعاملهم احترافي، والنتيجة كانت شبكة أكثر ثباتًا وسرعة أفضل من قبل.",
-    rating: 5,
-  },
-  {
-    name: "نوره",
-    title: "عميلة عربية",
-    text: "أحببت طريقة شرحهم للحل، وتوصية الجهاز المناسب كانت دقيقة ومفيدة جدًا.",
-    rating: 5,
-  },
-];
+export const revalidate = 3600;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "ستلايت الرجاء | خدمات الإنترنت والWi‑Fi في الكويت | 50266068",
-  description:
-    "خدمات الإنترنت المنزلية والمكاتب في الكويت: مقوي Wi‑Fi، تركيب احترافي، اختيار أفضل باقات الإنترنت، ودعم فني مباشر مع حلول مناسبة للبيت والمكتب.",
+  title: "خدمات إنترنت وستلايت وكاميرات في الكويت | ستلايت الرجاء",
+  description: "اختر خدمة الإنترنت والواي فاي أو الستلايت والشاشات أو الكاميرات والإنتركم في الكويت. تعرّف على الخدمة وتواصل مع ستلايت الرجاء عبر الهاتف أو واتساب.",
   path: "/",
-  keywords: [
-    "خدمات الإنترنت الكويت",
-    "مقوي Wi‑Fi",
-    "أفضل باقات الإنترنت",
-    "تركيب شبكات",
-    "استشارة إنترنت",
-    "خدمات الشاشات في الكويت",
-    "تركيب ستلايت",
-    "كاميرات مراقبة الكويت",
-    "ستلايت الرجاء",
-  ],
-  ogImage: DEFAULT_OG_IMAGE,
 });
 
-export default async function HomePage() {
-  const { data: products } = await supabase.from("products").select("*").order("id", { ascending: false }).limit(6);
-  const { data: blogPosts } = await supabase.from("blog_posts").select("*").order("id", { ascending: false }).limit(3);
-  const { data: offers } = await supabase.from("offers").select("*, product:products(name, category:categories(name))").order("created_at", { ascending: false }).limit(3);
+const categories = [
+  { label: "الإنترنت والواي فاي", detail: "تقوية التغطية وحلول الاتصال للبيت والمكتب", href: "/internet-services", icon: Wifi, color: "bg-sky-50 text-sky-700" },
+  { label: "الستلايت والتلفزيون", detail: "تركيب وصيانة الستلايت والشاشات والرسيفرات", href: "/satellite-service", icon: SatelliteDish, color: "bg-amber-50 text-amber-700" },
+  { label: "الكاميرات والإنتركم", detail: "حلول مراقبة واتصال للمنازل والمنشآت", href: "/camera-service", icon: Camera, color: "bg-violet-50 text-violet-700" },
+  { label: "اشتراكات IPTV", detail: "تعرّف على الاشتراكات والأجهزة المتاحة", href: "/iptv/berlin", icon: Tv, color: "bg-rose-50 text-rose-700" },
+  { label: "الخدمات الرقمية", detail: "تصميم المواقع والتطبيقات والحلول البرمجية", href: "/web-design", icon: Code2, color: "bg-emerald-50 text-emerald-700" },
+];
 
-  const safeBlogs = blogPosts ?? [];
-  const safeProducts = products ?? [];
-  const safeOffers = offers ?? [];
+export default async function HomePage() {
+  const [{ data: products }, { data: articles }] = await Promise.all([
+    supabase.from("products").select("*").order("id", { ascending: false }).limit(3),
+    supabase.from("blog_posts").select("*").order("id", { ascending: false }).limit(3),
+  ]);
+  const visibleArticles = (articles ?? []).filter((article) => article.id !== 40 && article.id !== 44);
+  const message = encodeURIComponent("السلام عليكم، أود الاستفسار عن خدمات ستلايت الرجاء في الكويت.");
+  const whatsapp = "https://wa.me/96550266068?text=" + message;
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center px-4 pt-10 font-[Noto Kufi Arabic,sans-serif]">
-      <JsonLd
-        data={[
-          localBusinessJsonLd({
-            aggregateRating: { ratingValue: 5, reviewCount: TESTIMONIALS.length },
-            reviews: TESTIMONIALS.map((testimonial) => ({
-              name: `${testimonial.title} - ${testimonial.name}`,
-              author: testimonial.name,
-              reviewBody: testimonial.text,
-              datePublished: new Date().toISOString().split("T")[0],
-              ratingValue: testimonial.rating,
-            })),
-          }),
-          webPageJsonLd({
-            name: "ستلايت الرجاء | خدمات الإنترنت والWi‑Fi في الكويت",
-            description:
-              "خدمات الإنترنت المنزلية والمكاتب في الكويت مع مقوي Wi‑Fi وتركيب احترافي ودعم فني مباشر.",
-            url: "https://satellitealrajaa.com/",
-          }),
-        ]}
-      />
-
-      {/* Hero Section */}
-      <section className="w-full max-w-6xl mx-auto mb-16">
-        <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-emerald-900 via-emerald-800 to-slate-950 text-white shadow-[0_40px_120px_rgba(0,0,0,0.25)]">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(255,255,255,0.16),_transparent_30%)]" />
-          <div className="relative px-6 py-10 md:px-12 md:py-14">
-            <div className="flex flex-col items-center gap-6 text-center">
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold tracking-[0.18em] text-emerald-200">
-                خدمات الإنترنت | الكويت
-              </span>
-
-              <h1 className="max-w-4xl text-4xl sm:text-5xl md:text-6xl font-extrabold leading-tight">
-                ستلايت الرجاء — حلول إنترنت احترافية للبيت والمكتب
-              </h1>
-
-              <p className="max-w-3xl text-base sm:text-lg text-slate-200 leading-relaxed">
-                نوفر لك تركيب مقوي Wi‑Fi، تحسين التغطية، اختيار أفضل باقات الإنترنت، ودعم فني مباشر حتى يصبح الاتصال أسرع وأوضح في كل مكان.
-              </p>
-
-              <div className="grid gap-3 sm:grid-cols-3 text-right w-full max-w-4xl">
-                <div className="rounded-3xl bg-white/10 border border-white/10 p-5 shadow-xl">
-                  <p className="text-sm uppercase tracking-[0.18em] text-emerald-200">سريع</p>
-                  <p className="mt-3 font-semibold text-xl text-white">تثبيت دون تعقيد</p>
-                </div>
-                <div className="rounded-3xl bg-white/10 border border-white/10 p-5 shadow-xl">
-                  <p className="text-sm uppercase tracking-[0.18em] text-emerald-200">مضمون</p>
-                  <p className="mt-3 font-semibold text-xl text-white">دعم فني مباشر</p>
-                </div>
-                <div className="rounded-3xl bg-white/10 border border-white/10 p-5 shadow-xl">
-                  <p className="text-sm uppercase tracking-[0.18em] text-emerald-200">مخصص</p>
-                  <p className="mt-3 font-semibold text-xl text-white">حلول حسب مساحة المكان</p>
-                </div>
-              </div>
-
-              <div className="flex flex-col sm:flex-row gap-4 w-full justify-center">
-                <Link
-                  href="/internet-services"
-                  className="inline-flex w-full sm:w-auto items-center justify-center rounded-xl bg-yellow-400 px-8 py-4 text-lg font-bold text-emerald-900 shadow-lg transition hover:bg-yellow-300"
-                >
-                  استكشف خدمات الإنترنت
-                </Link>
-                <a
-                  href="https://wa.me/96550266068?text=مرحبًا، أود الاستفسار عن خدمات الإنترنت."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex w-full sm:w-auto items-center justify-center rounded-xl bg-white/10 px-8 py-4 text-lg font-bold text-white border border-white/20 hover:bg-white/20 transition"
-                >
-                  استفسار واتساب
-                </a>
-              </div>
+    <div className="mx-auto min-h-screen max-w-7xl pb-16 text-slate-900">
+      <JsonLd data={[localBusinessJsonLd(), webPageJsonLd({
+        name: "ستلايت الرجاء | خدمات تقنية في الكويت",
+        description: "خدمات الإنترنت والستلايت والكاميرات والإنتركم في الكويت.",
+        url: "https://www.satellitealrajaa.com/",
+      })]} />
+      <section className="relative isolate grid min-h-[570px] items-center gap-10 overflow-hidden rounded-[2rem] bg-[#102b3a] px-6 py-10 text-white shadow-2xl shadow-slate-900/15 sm:px-10 lg:grid-cols-[1.05fr_0.95fr] lg:px-14">
+        <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_90%_10%,rgba(49,190,183,0.3),transparent_38%),radial-gradient(ellipse_at_12%_88%,rgba(230,170,72,0.18),transparent_38%),linear-gradient(128deg,#0d2632,#164251_57%,#102b3a)]" />
+        <div className="absolute -left-28 top-12 -z-10 h-72 w-72 rounded-full border border-white/10" />
+        <div className="absolute -left-12 top-28 -z-10 h-40 w-40 rounded-full border border-white/10" />
+        <div>
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm text-sky-100"><span className="h-2 w-2 rounded-full bg-emerald-300" />ستلايت الرجاء · خدمات فنية في الكويت</span>
+          <h1 className="mt-6 text-4xl font-black leading-[1.4] sm:text-5xl">فني ستلايت وفني إنترنت<span className="block text-amber-300">لخدمة بيتك في الكويت</span></h1>
+          <p className="mt-5 max-w-xl text-base leading-8 text-slate-200 sm:text-lg">تحتاج تركيب ستلايت، تصليح إشارة، تركيب تلفزيون أو فني إنترنت؟ اختر الخدمة المناسبة وأرسل لنا المنطقة ووصف احتياجك.</p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-14 items-center justify-center gap-2 rounded-2xl bg-emerald-400 px-6 font-bold text-slate-950"><MessageCircle size={19} /> اسألنا عبر واتساب <ArrowLeft size={17} /></a>
+            <a href="tel:96550266068" className="inline-flex min-h-14 items-center justify-center rounded-2xl border border-white/25 px-6 font-semibold text-white">اتصل 50266068</a>
+          </div>
+          <p className="mt-6 text-sm text-slate-300">تواصل مباشر · تغطية داخل الكويت · شرح واضح قبل البدء</p>
+        </div>
+        <div className="relative mx-auto w-full max-w-[540px] lg:py-8">
+          <div className="absolute -inset-3 rounded-[2rem] border border-white/15 lg:-inset-1 lg:rotate-3" />
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[1.6rem] border border-white/15 bg-slate-800 shadow-2xl">
+            <Image src="/sattech/internet/internet-illusion1.jpg" alt="فني ستلايت وتجهيزات التلفزيون في الكويت" fill priority sizes="(max-width: 1024px) 90vw, 540px" className="object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0c222d]/90 via-transparent to-transparent" />
+            <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-3 rounded-2xl border border-white/15 bg-slate-950/65 p-4 backdrop-blur">
+              <div><p className="font-bold">تركيب وصيانة باهتمام بالتفاصيل</p><p className="mt-1 text-sm text-slate-200">ستلايت · شاشات · واي فاي</p></div>
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-amber-300 text-slate-950"><SatelliteDish size={22} /></span>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="w-full max-w-6xl mb-10 rounded-3xl overflow-hidden border border-emerald-100 bg-white shadow-xl">
-        <div className="bg-emerald-800 px-6 py-8 text-center text-white">
-          <div className="flex flex-col items-center gap-3">
-            <Shield size={56} className="text-yellow-300" />
-            <h2 className="text-2xl sm:text-3xl font-extrabold">حلول إنترنت مريحة للبيت والمكتب</h2>
-            <p className="max-w-2xl text-sm sm:text-base opacity-90 leading-relaxed">
-              من تحسين الإشارة إلى اختيار الباقة المناسبة، نوفر لك خدمة واضحة ومباشرة تعطيك ثباتًا وسهولة في الاستخدام.
-            </p>
-          </div>
+      <section className="py-14 sm:py-20">
+        <div className="mb-7">
+          <p className="text-sm font-bold text-teal-700">خدماتنا</p>
+          <h2 className="mt-2 text-2xl font-black sm:text-3xl">ما الخدمة التي تبحث عنها؟</h2>
         </div>
-        <div className="px-6 py-8 sm:px-10">
-          <div className="grid gap-4 sm:grid-cols-3 mb-8">
-            <div className="rounded-3xl border border-emerald-100 bg-emerald-50 p-5 text-right">
-              <p className="text-sm text-emerald-700">تركيب سريع</p>
-              <p className="mt-3 font-semibold text-lg text-slate-900">تنفيذ مباشر من أول زيارة</p>
-            </div>
-            <div className="rounded-3xl border border-emerald-100 bg-emerald-50 p-5 text-right">
-              <p className="text-sm text-emerald-700">تغطية أفضل</p>
-              <p className="mt-3 font-semibold text-lg text-slate-900">حلول تقلل ضعف الإشارة</p>
-            </div>
-            <div className="rounded-3xl border border-emerald-100 bg-emerald-50 p-5 text-right">
-              <p className="text-sm text-emerald-700">دعم فني</p>
-              <p className="mt-3 font-semibold text-lg text-slate-900">مساندة بعد التركيب عند الحاجة</p>
-            </div>
-          </div>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              href="/internet-services"
-              className="inline-flex w-full sm:w-auto items-center justify-center rounded-xl bg-emerald-900 px-8 py-4 text-base font-bold text-white shadow-lg hover:bg-emerald-800 transition"
-            >
-              اكتشف خدمات الإنترنت
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          {categories.map(({ label, detail, href, icon: Icon, color }) => (
+            <Link key={href} href={href} className="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-teal-200 hover:shadow-lg">
+              <span className={"grid h-12 w-12 place-items-center rounded-2xl " + color}><Icon size={23} /></span>
+              <h3 className="mt-5 font-extrabold">{label}</h3>
+              <p className="mt-2 min-h-12 text-sm leading-6 text-slate-600">{detail}</p>
+              <span className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-teal-700">اعرف المزيد <ArrowLeft size={16} /></span>
             </Link>
-            <a
-              href="https://wa.me/96550266068?text=مرحبًا، أود الاستفسار عن خدمات الإنترنت."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex w-full sm:w-auto items-center justify-center rounded-xl border border-emerald-900 bg-white px-8 py-4 text-base font-bold text-emerald-900 hover:bg-emerald-50 transition"
-            >
-              اتصل عبر واتساب
-            </a>
-          </div>
+          ))}
         </div>
       </section>
 
-      <section className="py-16 px-6 bg-white rounded-3xl shadow-xl max-w-6xl w-full mx-auto">
-        <div className="grid gap-10 lg:grid-cols-2 items-center">
-          <div className="prose text-gray-700 leading-relaxed text-lg">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">خدمات الإنترنت والاتصال المتين — ما يهمك في البيت والمكتب</h2>
-            <p>
-              في ستلايت الرجاء، نركّز على حلول إنترنت عملية ومريحة تناسب المنزل أو المكتب، سواء كنت تبحث عن مقوي Wi‑Fi، تحسين الإشارة، أو اقتراح باقة مناسبة لعدد المستخدمين والسرعة المطلوبة.
-            </p>
-            <p>
-              نبدأ من الفحص السريع ثم نرتّب الحل الأنسب لك بما يحقق ثبات الاتصال وسهولة الاستخدام من أول يوم. يتعامل فريقنا مع مشاكل الإشارة والبطء بطريقة عملية دون تعقيد أو تهويل.
-            </p>
-            <p>
-              إذا كان المكان كبيرًا أو فيه غرف كثيرة، سنقترح الحل الأفضل لتقليل المناطق الميتة وتحسين الأداء في كل زاوية. كما نوفر لك دعمًا مباشرًا بعد التركيب في حال احتجت إلى أي تعديل أو متابعة.
-            </p>
+      <section className="grid gap-5 py-3 lg:grid-cols-2">
+        <article className="rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+          <span className="grid h-12 w-12 place-items-center rounded-2xl bg-amber-50 text-amber-700"><SatelliteDish size={24} /></span>
+          <h2 className="mt-5 text-2xl font-black">فني ستلايت وتركيب تلفزيون في الكويت</h2>
+          <p className="mt-3 leading-8 text-slate-600">لتركيب الستلايت أو ضبط الإشارة أو تصليح الاستقبال، وضّح لنا العطل وموقعك. ونساعدك أيضاً في تركيب التلفزيون والستاند واختيار مكان التثبيت المناسب.</p>
+          <div className="mt-5 flex flex-wrap gap-2 text-sm font-semibold text-slate-700">
+            <span className="rounded-full bg-slate-100 px-3 py-2">فني ستلايت</span>
+            <span className="rounded-full bg-slate-100 px-3 py-2">تركيب ستلايت الكويت</span>
+            <span className="rounded-full bg-slate-100 px-3 py-2">تركيب ستاند تلفزيون</span>
+            <span className="rounded-full bg-slate-100 px-3 py-2">تصليح تلفزيون</span>
           </div>
-          <div className="rounded-3xl overflow-hidden shadow-lg bg-emerald-50 p-4">
-            <Image
-              src="/sattech/internet/internet-illusion1.jpg"
-              alt="خدمات الإنترنت والWi‑Fi في الكويت"
-              width={760}
-              height={580}
-              className="w-full h-full object-cover rounded-3xl"
-            />
+          <Link href="/satellite-service" className="mt-6 inline-flex items-center gap-2 font-bold text-teal-800">تفاصيل خدمة الستلايت والتلفزيون <ArrowLeft size={17} /></Link>
+        </article>
+        <article className="rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+          <span className="grid h-12 w-12 place-items-center rounded-2xl bg-sky-50 text-sky-700"><Wifi size={24} /></span>
+          <h2 className="mt-5 text-2xl font-black">فني إنترنت وتقوية واي فاي</h2>
+          <p className="mt-3 leading-8 text-slate-600">ضعف الشبكة أو التغطية في بعض الغرف؟ أخبرنا بمساحة المكان ومشكلة الاتصال. نساعدك في تقوية تغطية الواي فاي واختيار مقوي الشبكة أو الحل الأنسب لاحتياجك.</p>
+          <div className="mt-5 flex flex-wrap gap-2 text-sm font-semibold text-slate-700">
+            <span className="rounded-full bg-slate-100 px-3 py-2">فني انترنت</span>
+            <span className="rounded-full bg-slate-100 px-3 py-2">تقوية واي فاي</span>
+            <span className="rounded-full bg-slate-100 px-3 py-2">مقوي شبكة</span>
+            <span className="rounded-full bg-slate-100 px-3 py-2">تحسين تغطية الإنترنت</span>
           </div>
-        </div>
+          <Link href="/internet-services" className="mt-6 inline-flex items-center gap-2 font-bold text-teal-800">تفاصيل خدمات الإنترنت <ArrowLeft size={17} /></Link>
+        </article>
       </section>
 
-      {/* مكتبة IPTV وترفيه منزلي */}
-      <section className="py-16 px-6 bg-slate-50">
-        <div className="max-w-6xl mx-auto grid gap-10 lg:grid-cols-2 items-center">
+      <section className="py-14 sm:py-20">
+        <div className="grid gap-8 rounded-[2rem] bg-[#102b3a] p-6 text-white sm:p-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:p-12">
           <div>
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-6">مكتبة IPTV واسعة للقنوات والأفلام والمسلسلات</h2>
-            <p className="text-gray-700 text-lg mb-6 leading-relaxed">
-              استمتع بعرض شامل للترفيه في الكويت مع قنوات أفلام ومسلسلات عربية وعالمية، باقات رياضية، وأفلام حديثة بأعلى جودة. نقدّم لك تجربة بث مستقرة وسهلة، مع دعم فني مباشر لجميع الأجهزة.
-            </p>
-            <p className="text-gray-700 text-lg mb-6 leading-relaxed">
-              سواء كنت تبحث عن تثبيت احترافي أو دعم سريع لحل مشكلة الإشارة، سنقدم لك خدمة واضحة ومباشرة مع ملاحظات عملية حول أفضل طريقة للاستفادة من الإنترنت في المنزل أو المكتب.
-            </p>
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="bg-white rounded-3xl p-5 shadow-sm border border-gray-100">
-                <h3 className="font-bold text-lg text-primary mb-2">قنوات كاملة</h3>
-                <p className="text-gray-600">آلاف القنوات الرياضية والأفلام والمسلسلات بجودة HD و4K.</p>
-              </div>
-              <div className="bg-white rounded-3xl p-5 shadow-sm border border-gray-100">
-                <h3 className="font-bold text-lg text-primary mb-2">محتوى متجدد</h3>
-                <p className="text-gray-600">مكتبة متجددة تحتوي على أحدث الأفلام والمسلسلات العربية والعالمية.</p>
-              </div>
+            <p className="text-sm font-bold text-amber-300">كاميرات وإنتركم</p>
+            <h2 className="mt-3 text-3xl font-black leading-relaxed">تركيب كاميرات مراقبة وإنتركم</h2>
+            <p className="mt-4 leading-8 text-slate-200">تعرّف على خيارات كاميرات المراقبة وخدمات الإنتركم المناسبة لمنزلك أو منشأتك. أرسل نوع الموقع والمنطقة لنوجهك إلى الخدمة المناسبة.</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link href="/camera-service" className="rounded-xl bg-white px-5 py-3 font-bold text-slate-900">خدمة كاميرات المراقبة</Link>
+              <Link href="/intercom-service" className="rounded-xl border border-white/25 px-5 py-3 font-bold text-white">خدمة الإنتركم</Link>
             </div>
           </div>
-          <div className="rounded-3xl overflow-hidden shadow-xl bg-white">
-            <Image
-              src="/sattech/iptv/library.jpg"
-              alt="مكتبة IPTV واسعة قنوات أفلام ومسلسلات"
-              width={800}
-              height={600}
-              className="w-full h-full object-cover"
-            />
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="rounded-2xl border border-white/10 bg-white/5 p-5"><Camera className="text-amber-300" /><h3 className="mt-4 font-bold">تركيب كاميرات</h3><p className="mt-2 text-sm leading-6 text-slate-300">حلول مراقبة للمداخل والمساحات الداخلية والخارجية.</p></div>
+            <div className="rounded-2xl border border-white/10 bg-white/5 p-5"><Wifi className="text-amber-300" /><h3 className="mt-4 font-bold">إنتركم للمنزل والمنشأة</h3><p className="mt-2 text-sm leading-6 text-slate-300">تعرّف على الخيارات المناسبة لطبيعة المكان.</p></div>
           </div>
         </div>
       </section>
 
-      {/* Stats Section */}
-      <section className="py-16 px-6 bg-emerald-50 rounded-3xl border border-emerald-100 shadow-lg max-w-6xl mx-auto">
-        <div className="text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">جرب IPTV مجاناً مع عرض تجريبي</h2>
-          <p className="text-gray-600 text-lg mb-6 max-w-3xl mx-auto leading-relaxed">
-            احصل على استشارة مجانية قبل اختيار الحل المناسب، مع توضيح أفضل خيار لسرعة الإنترنت، التغطية، وسهولة الاستخدام داخل المنزل أو المكتب.
-          </p>
-          <div className="grid gap-4 sm:grid-cols-3">
-            <div className="bg-white rounded-3xl p-6 shadow-sm border border-gray-200">
-              <h3 className="text-xl font-bold text-primary mb-3">مكتبة أفلام ومسلسلات</h3>
-              <p className="text-gray-600">محتوى متجدد من الأفلام والمسلسلات العربية والعالمية.</p>
-            </div>
-            <div className="bg-white rounded-3xl p-6 shadow-sm border border-gray-200">
-              <h3 className="text-xl font-bold text-primary mb-3">اختبار مجاني</h3>
-              <p className="text-gray-600">عرض تجريبي مجاني لتجربة البث قبل شراء الاشتراك.</p>
-            </div>
-            <div className="bg-white rounded-3xl p-6 shadow-sm border border-gray-200">
-              <h3 className="text-xl font-bold text-primary mb-3">خدمة ممتازة</h3>
-              <p className="text-gray-600">دعم فني سريع ومتابعة شخصية طوال فترة الاشتراك.</p>
-            </div>
-          </div>
+      <section className="grid gap-8 rounded-[2rem] bg-[#edf5f4] p-6 sm:p-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:p-14">
+        <div>
+          <p className="text-sm font-bold text-teal-800">كيف نبدأ؟</p>
+          <h2 className="mt-3 text-3xl font-black leading-relaxed">من أول سؤال إلى الحل المناسب</h2>
+          <p className="mt-4 leading-8 text-slate-600">أرسل نوع الخدمة والمنطقة. نوضح لك الخيارات والخطوة التالية قبل تحديد موعد أو تفعيل خدمة.</p>
+          <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#102b3a] px-5 font-bold text-white"><MessageCircle size={18} /> ابدأ استفسارك</a>
         </div>
-      </section>
-
-      <section className="w-full max-w-5xl my-12">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-          <div className="bg-white rounded-2xl p-6 shadow border border-gray-100 text-center">
-            <div className="flex justify-center mb-3">
-              <Users className="text-primary" size={32} />
-            </div>
-            <div className="text-2xl font-bold text-primary">1000+</div>
-            <div className="text-gray-600">عميل راضي</div>
-          </div>
-          <div className="bg-white rounded-2xl p-6 shadow border border-gray-100 text-center">
-            <div className="flex justify-center mb-3">
-              <CheckCircle className="text-secondary" size={32} />
-            </div>
-            <div className="text-2xl font-bold text-secondary">500+</div>
-            <div className="text-gray-600">مشروع مكتمل</div>
-          </div>
-          <div className="bg-white rounded-2xl p-6 shadow border border-gray-100 text-center">
-            <div className="flex justify-center mb-3">
-              <Award className="text-primary" size={32} />
-            </div>
-            <div className="text-2xl font-bold text-primary">15+</div>
-            <div className="text-gray-600">سنة خبرة</div>
-          </div>
-          <div className="bg-white rounded-2xl p-6 shadow border border-gray-100 text-center">
-            <div className="flex justify-center mb-3">
-              <Star className="text-secondary" size={32} />
-            </div>
-            <div className="text-2xl font-bold text-secondary">4.9/5</div>
-            <div className="text-gray-600">تقييم العملاء</div>
-          </div>
-        </div>
-      </section>
-
-      {/* بطاقات التواصل */}
-      <div className="w-full max-w-6xl my-12">
-        <h2 className="text-3xl font-bold text-primary mb-6 text-center">تواصل مباشر</h2>
-        <ContactCard contacts={CONTACTS} />
-      </div>
-
-      {/* المزايا */}
-      <section className="w-full max-w-5xl mb-16">
-        <h2 className="text-3xl font-bold text-secondary mb-6 text-center">الخدمات المقدمة</h2>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          {features.map((f, i) => (
-            <div key={f.title} className="flex items-start gap-4 bg-white rounded-2xl shadow-lg p-6 border border-gray-100 transition-all duration-300 hover:shadow-xl hover:border-primary/30">
-              <div className="shrink-0 mt-1 p-3 bg-primary/10 rounded-xl">{f.icon}</div>
-              <div>
-                <h2 className={`font-bold text-xl mb-2 ${i % 2 === 0 ? "text-primary" : "text-secondary"}`}>{f.title}</h2>
-                <p className="text-gray-700">{f.desc}</p>
-              </div>
+        <div className="grid gap-3 sm:grid-cols-3">
+          {[["01", "اختر الخدمة", "حدد ما تحتاجه من الأقسام."], ["02", "أرسل التفاصيل", "شاركنا المنطقة ووصف المشكلة."], ["03", "اعرف الخطوة التالية", "نوضح لك الحل المناسب."]].map(([number, title, text]) => (
+            <div key={number} className="rounded-2xl border border-white bg-white p-5">
+              <span className="font-mono text-sm font-bold text-teal-700">{number}</span>
+              <h3 className="mt-5 font-extrabold">{title}</h3>
+              <p className="mt-2 text-sm leading-6 text-slate-600">{text}</p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* العروض الخاصة */}
-      {safeOffers?.length > 0 && (
-        <section className="w-full max-w-6xl mb-16">
-          <div className="flex items-center justify-between mb-8">
-            <h2 className="text-3xl font-bold text-primary">العروض الخاصة</h2>
-            <Link href="/offers" className="text-red-500 hover:text-red-600 font-medium flex items-center gap-1 text-lg">
-              عرض جميع العروض
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-              </svg>
-            </Link>
-          </div>
-          <div className="grid gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-            {safeOffers.map((offer) => (
-              <OfferCard key={offer.id} offer={offer} />
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* المنتجات */}
-      {safeProducts?.length > 0 && (
-        <section className="w-full max-w-6xl mb-16">
-          <div className="flex items-center justify-between mb-8">
-            <h2 className="text-3xl font-bold text-primary">أحدث الخدمات</h2>
-            <Link href="/products" className="text-primary hover:text-secondary font-medium flex items-center gap-1 text-lg">
-              عرض جميع الخدمات
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-              </svg>
-            </Link>
-          </div>
-          <div className="grid gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-            {safeProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* المدونة */}
-      {safeBlogs?.length > 0 && (
-        <section className="w-full max-w-6xl mb-16">
-          <div className="flex items-center justify-between mb-8">
-            <h2 className="text-3xl font-bold text-primary">أحدث المقالات</h2>
-            <Link href="/blog" className="text-primary hover:text-secondary font-medium flex items-center gap-1 text-lg">
-              عرض جميع المقالات
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-              </svg>
-            </Link>
-          </div>
-          <div className="grid gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-            {safeBlogs.map((post) => (
-              <BlogCard key={post.id} post={post} />
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* لماذا تختار ستلايت الرجاء ؟ */}
-      <section className="w-full max-w-5xl my-16 px-4 text-center">
-        <h2 className="text-3xl font-bold text-secondary mb-6">لماذا تختار ستلايت الرجاء ؟</h2>
-        <p className="text-gray-700 text-lg mb-12 max-w-3xl mx-auto">
-          نقدم لك كل ما تحتاجه من خدمات التوصيل والتركيب والدعم الفني للأجهزة الإلكترونية باحترافية، وبخبرة طويلة في السوق الكويتي.
-        </p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 text-right">
-          <div className="bg-white shadow-lg rounded-2xl p-6 border border-gray-100 transition-all duration-300 hover:shadow-xl hover:border-primary/30">
-            <div className="bg-primary/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-              <Shield className="text-primary" size={32} />
+      <section className="py-14 sm:py-20">
+        <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
+          <div>
+            <p className="text-sm font-bold text-teal-700">اشتراكات وأجهزة</p>
+            <h2 className="mt-2 text-3xl font-black leading-relaxed">اشتراك IPTV وأجهزة رسيفر في الكويت</h2>
+            <p className="mt-4 leading-8 text-slate-600">تعرّف على تفاصيل اشتراك برلين وسبايدر ونيكسا وفلاش 4K، أو استفسر عن رسيفر الجني. راجع تفاصيل كل منتج لمعرفة المواصفات والسعر والتوافق قبل الاختيار.</p>
+            <div className="mt-5 flex flex-wrap gap-2 text-sm font-semibold text-slate-700">
+              {["اشتراك برلين", "اشتراك سبايدر", "اشتراك نيكسا", "فلاش 4K", "رسيفر الجني"].map((term) => <span key={term} className="rounded-full border border-slate-200 bg-white px-3 py-2">{term}</span>)}
             </div>
-            <h3 className="text-primary font-bold text-xl mb-2">جودة مضمونة</h3>
-            <p className="text-gray-600">نستخدم أفضل المعدات ونتعامل مع منتجات موثوقة لضمان جودة التركيب والأداء.</p>
+            <Link href="/products" className="mt-6 inline-flex items-center gap-2 font-bold text-teal-800">تصفح المنتجات والاشتراكات <ArrowLeft size={17} /></Link>
           </div>
-          <div className="bg-white shadow-lg rounded-2xl p-6 border border-gray-100 transition-all duration-300 hover:shadow-xl hover:border-secondary/30">
-            <div className="bg-secondary/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-              <Wrench className="text-secondary" size={32} />
-            </div>
-            <h3 className="text-secondary font-bold text-xl mb-2">خبرة عائلية</h3>
-            <p className="text-gray-600">عقود من الخبرة في خدمات الشاشات، الستلايت والكاميرات بلمسة شخصية موثوقة.</p>
-          </div>
-          <div className="bg-white shadow-lg rounded-2xl p-6 border border-gray-100 transition-all duration-300 hover:shadow-xl hover:border-primary/30">
-            <div className="bg-primary/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-              <Clock className="text-primary" size={32} />
-            </div>
-            <h3 className="text-primary font-bold text-xl mb-2">سرعة في الإنجاز</h3>
-            <p className="text-gray-600">نصل إليك بسرعة وننجز العمل بنفس اليوم كلما أمكن، مع الالتزام بالمواعيد.</p>
-          </div>
-          <div className="bg-white shadow-lg rounded-2xl p-6 border border-gray-100 transition-all duration-300 hover:shadow-xl hover:border-secondary/30">
-            <div className="bg-secondary/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-              <Headphones className="text-secondary" size={32} />
-            </div>
-            <h3 className="text-secondary font-bold text-xl mb-2">دعم متواصل</h3>
-            <p className="text-gray-600">خدمة ما بعد البيع عبر الاتصال أو الواتساب طوال أيام الأسبوع.</p>
+          <div className="grid gap-4 rounded-[1.75rem] bg-amber-50 p-6 sm:grid-cols-2 sm:p-8">
+            <Link href="/iptv/berlin" className="rounded-2xl border border-amber-100 bg-white p-5 transition hover:shadow-md"><Tv className="text-amber-700" /><h3 className="mt-4 font-extrabold">اشتراك برلين</h3><p className="mt-2 text-sm leading-6 text-slate-600">التفاصيل وخيارات الاشتراك.</p></Link>
+            <Link href="/iptv/spider" className="rounded-2xl border border-amber-100 bg-white p-5 transition hover:shadow-md"><Tv className="text-amber-700" /><h3 className="mt-4 font-extrabold">اشتراك سبايدر</h3><p className="mt-2 text-sm leading-6 text-slate-600">معلومات الاشتراك والتجديد.</p></Link>
+            <Link href="/iptv/genie" className="rounded-2xl border border-amber-100 bg-white p-5 transition hover:shadow-md"><Tv className="text-amber-700" /><h3 className="mt-4 font-extrabold">رسيفر الجني</h3><p className="mt-2 text-sm leading-6 text-slate-600">تفاصيل الجهاز والخدمة.</p></Link>
+            <Link href="/iptv/flash-4k" className="rounded-2xl border border-amber-100 bg-white p-5 transition hover:shadow-md"><Tv className="text-amber-700" /><h3 className="mt-4 font-extrabold">اشتراك فلاش 4K</h3><p className="mt-2 text-sm leading-6 text-slate-600">المواصفات وخيارات الاشتراك.</p></Link>
           </div>
         </div>
       </section>
 
-      <section className="w-full max-w-6xl my-16 px-4">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-primary">آراء عملائنا</h2>
-          <p className="text-gray-600 mt-3 max-w-2xl mx-auto">
-            بعض من تجارب عملائنا مع اشتراكات IPTV، خدمات الشاشات، وصيانة الستلايت في الكويت.
-          </p>
-        </div>
-        <div className="grid gap-6 md:grid-cols-3">
-          {TESTIMONIALS.map((testimonial) => (
-            <div key={testimonial.name} className="bg-white rounded-3xl p-8 shadow-lg border border-gray-100 text-right">
-              <div className="flex items-center justify-between mb-4">
-                <div>
-                  <h3 className="text-xl font-bold text-primary">{testimonial.name}</h3>
-                  <p className="text-gray-500">{testimonial.title}</p>
-                </div>
-                <div className="flex items-center gap-1 text-yellow-500">
-                  {[...Array(testimonial.rating)].map((_, index) => (
-                    <Star key={index} size={18} />
-                  ))}
-                </div>
-              </div>
-              <p className="text-gray-700 leading-relaxed">{testimonial.text}</p>
-            </div>
-          ))}
+      <section className="rounded-[2rem] border border-slate-200 bg-white p-6 sm:p-10">
+        <p className="text-sm font-bold text-teal-700">أسئلة شائعة</p>
+        <h2 className="mt-2 text-2xl font-black sm:text-3xl">قبل ما تطلب الخدمة</h2>
+        <div className="mt-6 grid gap-4 md:grid-cols-2">
+          <details className="group rounded-2xl bg-slate-50 p-5"><summary className="cursor-pointer list-none font-bold">كيف أطلب فني ستلايت أو فني إنترنت؟<span className="float-left text-teal-700">＋</span></summary><p className="mt-3 leading-7 text-slate-600">تواصل عبر واتساب أو الهاتف، واكتب نوع الخدمة والمنطقة ووصف المشكلة لنوجهك إلى الخطوة التالية.</p></details>
+          <details className="group rounded-2xl bg-slate-50 p-5"><summary className="cursor-pointer list-none font-bold">هل يمكنني الاستفسار عن تركيب التلفزيون والستاند؟<span className="float-left text-teal-700">＋</span></summary><p className="mt-3 leading-7 text-slate-600">نعم، أرسل نوع الشاشة ومكان التركيب والمنطقة، وسنوضح لك تفاصيل الخدمة.</p></details>
+          <details className="group rounded-2xl bg-slate-50 p-5"><summary className="cursor-pointer list-none font-bold">ما المعلومات التي أرسلها عند طلب تقوية الواي فاي؟<span className="float-left text-teal-700">＋</span></summary><p className="mt-3 leading-7 text-slate-600">أرسل المنطقة ومساحة المكان والغرف التي تضعف فيها التغطية، حتى نساعدك في تحديد الحل المناسب.</p></details>
+          <details className="group rounded-2xl bg-slate-50 p-5"><summary className="cursor-pointer list-none font-bold">كيف أختار اشتراك IPTV أو جهاز رسيفر؟<span className="float-left text-teal-700">＋</span></summary><p className="mt-3 leading-7 text-slate-600">راجع صفحة المنتج لمواصفاته وسعره وتوافقه، ثم تواصل معنا إذا احتجت توضيحاً قبل الاختيار.</p></details>
         </div>
       </section>
 
-      {/* روابط سريعة */}
-      <div className="text-sm text-center mt-8 text-gray-500 pb-6">
-        تصفح صفحات الموقع:
-        <Link href="/products" className="text-primary hover:underline font-medium mx-1">الخدمات</Link>|
-        <Link href="/offers" className="text-red-500 hover:underline font-medium mx-1">العروض</Link>|
-        <Link href="/internet-services" className="text-emerald-700 hover:underline font-bold mx-1">خدمات الإنترنت</Link>|
-        <Link href="/blog" className="text-secondary hover:underline font-medium mx-1">المدونة</Link>|
-        <Link href="/contact" className="text-primary hover:underline font-medium mx-1">التواصل</Link>|
-        <Link href="/satellite-service" className="text-secondary hover:underline font-medium mx-1">فني ستلايت</Link>|
-        <Link href="/camera-service" className="text-primary hover:underline font-medium mx-1">فني كاميرات</Link>|
-        <Link href="/intercom-service" className="text-secondary hover:underline font-medium mx-1">فني انتركم</Link>
-      </div>
+      {products?.length ? <section className="py-14 sm:py-20">
+        <div className="mb-7 flex items-end justify-between gap-4"><div><p className="text-sm font-bold text-teal-700">اختيارات من الكتالوج</p><h2 className="mt-2 text-2xl font-black sm:text-3xl">خدمات ومنتجات متاحة</h2></div><Link href="/products" className="text-sm font-bold text-slate-600">كل الخدمات ←</Link></div>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{products.map((product) => <ProductCard key={product.id} product={product} />)}</div>
+      </section> : null}
+
+      {visibleArticles.length ? <section className="pb-14">
+        <div className="mb-7 flex items-end justify-between gap-4"><div><p className="text-sm font-bold text-teal-700">معلومات تساعدك</p><h2 className="mt-2 text-2xl font-black sm:text-3xl">من مقالاتنا</h2></div><Link href="/blog" className="text-sm font-bold text-slate-600">كل المقالات ←</Link></div>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{visibleArticles.map((article) => <BlogCard key={article.id} post={article} />)}</div>
+      </section> : null}
+
+      <section className="rounded-[2rem] bg-[#102b3a] px-6 py-10 text-center text-white sm:py-14">
+        <h2 className="text-2xl font-black sm:text-3xl">غير متأكد من الخدمة المناسبة؟</h2>
+        <p className="mx-auto mt-3 max-w-xl leading-7 text-slate-300">اكتب لنا ما تحتاجه وسنرشدك إلى القسم المناسب.</p>
+        <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-emerald-400 px-5 font-bold text-slate-950"><MessageCircle size={18} /> تواصل عبر واتساب</a>
+      </section>
     </div>
   );
 }

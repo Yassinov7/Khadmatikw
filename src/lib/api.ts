@@ -5,13 +5,8 @@ export async function getAllProductIds(): Promise<Pick<Product, "id" | "name">[]
   const { data, error } = await supabase
     .from("products")
     .select("id, name");
-
-  if (error || !data) {
-    console.error("❌ خطأ في getAllProductIds:", error);
-    return [];
-  }
-
-  return data;
+  if (error) throw error;
+  return data ?? [];
 }
 
 export async function getProductById(id: number): Promise<Product | null> {
@@ -19,12 +14,13 @@ export async function getProductById(id: number): Promise<Product | null> {
     .from("products")
     .select("*, categories(name), contact_info")
     .eq("id", id)
-    .single();
+    .maybeSingle();
 
-  if (error || !data) {
-    console.error("❌ خطأ في getProductById:", error);
-    return null;
+  if (error) {
+    console.error("Database lookup failed in getProductById", error);
+    throw error;
   }
+  if (!data) return null;
 
   return data;
 }
@@ -33,13 +29,8 @@ export async function getAllOfferIds(): Promise<Pick<Offer, "id" | "title">[]> {
   const { data, error } = await supabase
     .from("offers")
     .select("id, title");
-
-  if (error || !data) {
-    console.error("❌ خطأ في getAllOfferIds:", error);
-    return [];
-  }
-
-  return data;
+  if (error) throw error;
+  return data ?? [];
 }
 
 export async function getOfferById(id: number): Promise<Offer | null> {
@@ -47,12 +38,13 @@ export async function getOfferById(id: number): Promise<Offer | null> {
     .from("offers")
     .select("*, product:products(name, image_url, price, sale_price, category_id, category:categories(name)), contact_info")
     .eq("id", id)
-    .single();
+    .maybeSingle();
 
-  if (error || !data) {
-    console.error("❌ خطأ في getOfferById:", error);
-    return null;
+  if (error) {
+    console.error("Database lookup failed in getOfferById", error);
+    throw error;
   }
+  if (!data) return null;
 
   return data;
 }
@@ -63,19 +55,14 @@ export async function getAllOffers(): Promise<Offer[]> {
     .select("*, product:products(name, image_url, price, sale_price, category_id, category:categories(name)), contact_info")
     .order("created_at", { ascending: false });
 
-  if (error || !data) {
-    console.error("❌ خطأ في getAllOffers:", error);
-    return [];
-  }
-
-  return data;
+  if (error) throw error;
+  return data ?? [];
 }
-
 
 export async function getAllBlogPostIds() {
   const { data, error } = await supabase.from("blog_posts").select("id, title");
-  if (error) return [];
-  return data;
+  if (error) throw error;
+  return data ?? [];
 }
 
 // جلب تدوينة واحدة
@@ -85,8 +72,8 @@ export async function getBlogPostById(id: number) {
     .from("blog_posts")
     .select("id, title, cover_url, content, created_at")
     .eq("id", id)
-    .single();
-  if (error) return null;
+      .maybeSingle();
+  if (error) throw error;
   return data;
 }
 

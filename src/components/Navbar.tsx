@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect, useRef } from "react";
@@ -65,9 +65,9 @@ const SERVICE_LINKS = [
   { label: "الكاميرات", href: "/camera-service" },
   { label: "الانتركم", href: "/intercom-service" },
   { label: "خدمات الإنترنت", href: "/internet-services" },
-  { label: "مقوي اشارة وايفاي", href: "/wifi-extender" },
-  { label: "مقوي سيرفيس", href: "/maqwi-service" },
-  { label: "افضل انترنت", href: "/best-internet" },
+  { label: "مقوي اشارة وايفاي", href: "/internet-services/wifi-extender" },
+  { label: "مقوي سيرفيس", href: "/internet-services/maqwi-service" },
+  { label: "افضل انترنت", href: "/internet-services/best-internet" },
   { label: "من نحن؟", href: "/who-is-alrajaa" },
   { label: "الأسئلة الشائعة", href: "/faq" },
 ];
@@ -113,6 +113,9 @@ export function Navbar() {
   });
 
   const navRef = useRef<HTMLDivElement>(null);
+  const drawerRef = useRef<HTMLElement>(null);
+  const menuTriggerRef = useRef<HTMLButtonElement>(null);
+  const wasDrawerOpenRef = useRef(false);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 12);
@@ -131,6 +134,38 @@ export function Navbar() {
       window.addEventListener("keydown", onKeyDown);
     }
     return () => window.removeEventListener("keydown", onKeyDown);
+  }, [drawerOpen]);
+
+  useEffect(() => {
+    if (!drawerOpen) {
+      if (wasDrawerOpenRef.current) menuTriggerRef.current?.focus();
+      wasDrawerOpenRef.current = false;
+      return;
+    }
+
+    wasDrawerOpenRef.current = true;
+    const drawer = drawerRef.current;
+    const focusable = () => drawer?.querySelectorAll<HTMLElement>(
+      'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    );
+    window.setTimeout(() => focusable()?.[0]?.focus(), 0);
+
+    const trapFocus = (event: KeyboardEvent) => {
+      if (event.key !== "Tab") return;
+      const items = focusable();
+      if (!items?.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", trapFocus);
+    return () => document.removeEventListener("keydown", trapFocus);
   }, [drawerOpen]);
 
   useEffect(() => {
@@ -244,6 +279,7 @@ export function Navbar() {
               <Search size={20} />
             </button>
             <button
+              ref={menuTriggerRef}
               onClick={() => setDrawerOpen(true)}
               className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-slate-200 bg-white text-slate-700 shadow-sm transition hover:bg-slate-50"
               aria-label="فتح القائمة"
@@ -272,7 +308,7 @@ export function Navbar() {
       {drawerOpen && !searchOpen && (
         <>
           <div className="drawer-backdrop" onClick={() => setDrawerOpen(false)} aria-hidden="true" />
-          <aside className="drawer-panel" role="dialog" aria-modal="true" aria-label="قائمة التنقل">
+          <aside ref={drawerRef} className="drawer-panel" role="dialog" aria-modal="true" aria-label="قائمة التنقل">
             <div className="flex items-center justify-between gap-3 border-b border-slate-200 p-4">
               <div>
                 <p className="text-base font-black text-slate-900">ستلايت الرجاء</p>

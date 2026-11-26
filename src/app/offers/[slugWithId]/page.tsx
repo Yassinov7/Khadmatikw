@@ -1,5 +1,5 @@
 // src/app/offers/[slugWithId]/page.tsx
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { getAllOfferIds, getOfferById } from "@/lib/api";
 import type { Metadata } from "next";
 import { slugify } from "@/utils/slugify";
@@ -31,6 +31,8 @@ export async function generateMetadata(
 
     const offer = await getOfferById(id);
     if (!offer) return {};
+    const canonicalSlug = `${slugify(offer.title)}-${offer.id}`;
+    const isExpired = Boolean(offer.end_date && new Date(offer.end_date) < new Date());
 
     const description = offer.description
         ? offer.description.substring(0, 160)
@@ -40,9 +42,10 @@ export async function generateMetadata(
     return buildPageMetadata({
         title: `${offer.title} | 50266068`,
         description,
-        path: `/offers/${slugWithId}`,
+        path: `/offers/${canonicalSlug}`,
         keywords: [offer.title, "عرض خاص", "ستلايت الرجاء", "كأس العالم IPTV", "الكويت", "مكتبة أفلام ومسلسلات", "خدمة ممتازة", "اشتراك تجريبي", "IPTV مجاني", "محتوى ترفيهي"],
         ogImage,
+        noIndex: isExpired,
     });
 }
 
@@ -54,6 +57,9 @@ export default async function OfferPage(props: { params: Promise<{ slugWithId: s
 
     const offer = await getOfferById(id);
     if (!offer) notFound();
+    const canonicalSlug = `${slugify(offer.title)}-${offer.id}`;
+    const isExpired = Boolean(offer.end_date && new Date(offer.end_date) < new Date());
+    if (slugWithId !== canonicalSlug) permanentRedirect(`/offers/${canonicalSlug}`);
 
     // Fetch related offers (same product category or random if no category)
     let relatedOffers = [];
@@ -78,7 +84,7 @@ export default async function OfferPage(props: { params: Promise<{ slugWithId: s
         relatedOffers = [...relatedOffers, ...(data || [])];
     }
 
-    const offerUrl = absoluteUrl(`/offers/${slugWithId}`);
+    const offerUrl = absoluteUrl(`/offers/${canonicalSlug}`);
     const description = offer.description?.substring(0, 160) ?? "عرض خاص من ستلايت الرجاء في الكويت.";
 
     return (
@@ -93,19 +99,19 @@ export default async function OfferPage(props: { params: Promise<{ slugWithId: s
                     breadcrumbJsonLd([
                         { name: "الرئيسية", path: "/" },
                         { name: "العروض الخاصة", path: "/offers" },
-                        { name: offer.title, path: `/offers/${slugWithId}` },
+                        { name: offer.title, path: `/offers/${canonicalSlug}` },
                     ]),
-                    offerJsonLd({
+                    ...(!isExpired ? [offerJsonLd({
                         name: offer.title,
                         description,
                         url: offerUrl,
                         image: offer.image_url ?? undefined,
                         price: offer.product?.sale_price ?? offer.product?.price,
                         priceValidUntil: offer.end_date,
-                    }),
+                    })] : []),
                 ]}
             />
-            <OfferDetailsClient offer={offer} relatedOffers={relatedOffers} />
+            <OfferDetailsClient offer={offer} relatedOffers={relatedOffers} isExpired={isExpired} />
         </>
     );
 }

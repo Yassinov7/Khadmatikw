@@ -25,12 +25,12 @@ export default async function BlogPage() {
     .select("id, title, cover_url, content, created_at")
     .order("created_at", { ascending: false });
 
-  if (error) {
-    console.error("Error fetching blog posts:", error);
-  }
+  if (error) throw error;
+
+  const visibleBlogs = (blogs ?? []).filter((post) => post.id !== 40 && post.id !== 44);
 
   const listItems =
-    blogs?.map((post) => ({
+    visibleBlogs.map((post) => ({
       name: post.title,
       url: absoluteUrl(`/blog/${slugify(post.title)}-${post.id}`),
     })) ?? [];
@@ -74,7 +74,7 @@ export default async function BlogPage() {
         </Link>
       </div>
 
-      <BlogClient blogs={blogs ?? []} />
+      <BlogClient blogs={visibleBlogs} />
 
       <section className="mt-16 bg-gradient-to-br from-gray-50 to-white rounded-3xl p-8">
         <div className="max-w-4xl mx-auto">

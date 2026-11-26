@@ -1,72 +1,17 @@
 "use client";
+import Link from "next/link";
+import { CalendarClock, Tag } from "lucide-react";
 import { OfferCard } from "./OfferCard";
 import type { Offer } from "@/types";
 import { slugify } from "@/utils/slugify";
 
-type Props = {
-    offers: Offer[];
-};
-
-export function OfferClient({ offers }: Props) {
-    // Add slug to each offer for proper linking
-    const offersWithSlug = offers.map(offer => ({
-        ...offer,
-        slug: `${slugify(offer.title)}-${offer.id}`
-    }));
-
-    return (
-        <section className="flex flex-col gap-8 pb-16">
-            <div className="text-center mb-12">
-                <h1 className="text-4xl md:text-5xl font-extrabold text-primary mb-4">
-                    العروض الخاصة المتوفرة
-                </h1>
-                <p className="text-gray-600 max-w-3xl mx-auto text-lg">
-                    اكتشف أحدث العروض والتخفيضات الحصرية على خدماتنا الفنية
-                </p>
-            </div>
-
-            {offersWithSlug.length === 0 ? (
-                <div className="text-center py-20 bg-gradient-to-br from-gray-50 to-white rounded-3xl shadow-lg">
-                    <div className="text-gray-500 text-xl mb-4">لا توجد عروض خاصة حالياً</div>
-                    <button
-                        onClick={() => window.location.reload()}
-                        className="text-primary font-bold hover:underline text-lg"
-                    >
-                        تحديث الصفحة
-                    </button>
-                </div>
-            ) : (
-                <div className="grid gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-                    {offersWithSlug.map((offer) => (
-                        <div key={offer.id} className="transform transition-transform hover:-translate-y-2">
-                            <OfferCard offer={offer} />
-                        </div>
-                    ))}
-                </div>
-            )}
-
-            {/* Offers intro section */}
-            <div className="mt-16 bg-gradient-to-r from-primary to-secondary rounded-3xl p-10 text-white shadow-xl">
-                <div className="max-w-5xl mx-auto text-center">
-                    <h2 className="text-3xl md:text-4xl font-extrabold mb-6">لماذا تختار عروضنا؟</h2>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
-                        <div className="bg-white/10 p-8 rounded-2xl backdrop-blur-sm border border-white/20 hover:bg-white/20 transition-all">
-                            <h3 className="font-bold text-xl mb-3">عروض حصرية</h3>
-                            <p className="text-sm opacity-90">تخفيضات خاصة غير متوفرة في أي مكان آخر</p>
-                        </div>
-                        <div className="bg-white/10 p-8 rounded-2xl backdrop-blur-sm border border-white/20 hover:bg-white/20 transition-all">
-                            <h3 className="font-bold text-xl mb-3">جودة عالية</h3>
-                            <p className="text-sm opacity-90">نفس جودة الخدمات المدفوعة الكاملة</p>
-                        </div>
-                        <div className="bg-white/10 p-8 rounded-2xl backdrop-blur-sm border border-white/20 hover:bg-white/20 transition-all">
-                            <h3 className="font-bold text-xl mb-3">فترة محدودة</h3>
-                            <p className="text-sm opacity-90">عروض لفترة زمنية محدودة فقط</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    );
+export function OfferClient({ offers }: { offers: Offer[] }) {
+  const today = new Date();
+  const currentOffers = offers.filter((offer) => !offer.end_date || new Date(offer.end_date) >= today).map((offer) => ({ ...offer, slug: `${slugify(offer.title)}-${offer.id}` }));
+  return <main dir="rtl" className="mx-auto max-w-7xl px-4 pb-16 md:px-8">
+    <header className="mb-10 grid gap-6 rounded-[2rem] bg-[#562b24] p-7 text-white md:grid-cols-[1fr_auto] md:items-end md:p-12"><div><p className="flex items-center gap-2 font-bold text-amber-200"><Tag size={18}/> عروض الخدمات</p><h1 className="mt-4 text-4xl font-black leading-tight md:text-5xl">العروض المتاحة حالياً</h1><p className="mt-4 max-w-2xl text-lg leading-8 text-rose-100/90">راجع تفاصيل كل عرض ومدته والمنتج أو الخدمة المرتبطة به. تتغير الأسعار والتوفر بحسب الشروط الموضحة في بطاقة العرض؛ تواصل معنا للتأكيد قبل الطلب.</p></div><div className="flex items-center gap-3 rounded-2xl border border-white/20 bg-black/10 p-4"><CalendarClock className="text-amber-200"/><span><strong className="block text-2xl">{currentOffers.length}</strong><span className="text-sm text-rose-100">عرض متاح الآن</span></span></div></header>
+    {currentOffers.length ? <section aria-label="العروض المتاحة" className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{currentOffers.map((offer) => <OfferCard key={offer.id} offer={offer}/>)}</section> : <div className="rounded-3xl border border-dashed border-slate-300 bg-white p-12 text-center"><h2 className="text-xl font-bold">لا توجد عروض متاحة حالياً</h2><p className="mt-2 text-slate-600">يمكنك استعراض المنتجات أو التواصل للسؤال عن الخدمة التي تحتاجها.</p><div className="mt-5 flex justify-center gap-3"><Link href="/products" className="rounded-full bg-slate-900 px-5 py-3 font-bold text-white">المنتجات</Link><Link href="/contact" className="rounded-full border border-slate-300 px-5 py-3 font-bold">تواصل معنا</Link></div></div>}
+  </main>;
 }
 
 export default OfferClient;

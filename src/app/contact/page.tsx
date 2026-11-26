@@ -1,170 +1,26 @@
-import { ContactCard } from "@/components/ContactCard";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Camera, MessageCircle, Phone, Router, SatelliteDish, Tv, Video } from "lucide-react";
 import { JsonLd } from "@/components/JsonLd";
 import { absoluteUrl, breadcrumbJsonLd, buildPageMetadata, contactPageJsonLd, webPageJsonLd } from "@/lib/seo";
-import { Camera, SatelliteDish, Tv2, Wrench, MapPin, Clock, Phone, MessageCircle } from "lucide-react";
-import Link from "next/link";
 
-const CONTACTS = [
-  {
-    name: "خبير",
-    role: "تركيب شاشات",
-    phone: "96550266068",
-    whatsapp: "96550266068",
-    icon: <Tv2 size={28} className="text-primary" />,
-  },
-  {
-    name: "خبير",
-    role: "صيانة ستلايت",
-    phone: "96550266068",
-    whatsapp: "96550266068",
-    icon: <SatelliteDish size={28} className="text-primary" />,
-  },
-  {
-    name: "متخصص",
-    role: "كاميرات مراقبة",
-    phone: "96550266068",
-    whatsapp: "96550266068",
-    icon: <Camera size={28} className="text-primary" />,
-  },
-  {
-    name: "فني",
-    role: "صيانة عامة",
-    phone: "96550266068",
-    whatsapp: "96550266068",
-    icon: <Wrench size={28} className="text-primary" />,
-  },
+const contactOptions = [
+  { title: "إنترنت وواي فاي", text: "ضعف تغطية، مقوي واي فاي أو فحص شبكة منزلية.", icon: Router, path: "/internet-services", message: "استفسار عن خدمة الإنترنت والواي فاي" },
+  { title: "ستلايت وتركيب شاشة", text: "تركيب أو صيانة طبق الاستقبال والشاشة والرسيفر.", icon: SatelliteDish, path: "/satellite-service", message: "استفسار عن خدمة الستلايت وتركيب الشاشة" },
+  { title: "كاميرات مراقبة", text: "استفسر عن تركيب أو فحص نظام كاميرات للموقع.", icon: Camera, path: "/camera-service", message: "استفسار عن كاميرات المراقبة" },
+  { title: "انتركم", text: "تركيب النظام أو تشخيص مشكلة الجرس والصوت.", icon: Video, path: "/intercom-service", message: "استفسار عن خدمة الانتركم" },
+  { title: "اشتراكات تلفزيونية", text: "اسأل عن الباقة والتوافق مع جهازك قبل التفعيل.", icon: Tv, path: "/iptv/spider", message: "استفسار عن الاشتراكات التلفزيونية" },
 ];
 
-export const metadata = buildPageMetadata({
-  title: "تواصل معنا | ستلايت الرجاء | 50266068",
-  description:
-    "اتصل مباشرة بفريق ستلايت الرجاء في الكويت. فنيون محترفون عبر الهاتف والواتساب لخدمات الشاشات والستلايت وعروض كأس العالم IPTV.",
-  path: "/contact",
-  keywords: ["تواصل معنا", "ستلايت الرجاء", "50266068", "واتساب ستلايت الرجاء"],
-});
+export const metadata: Metadata = buildPageMetadata({ title: "اتصل بنا | خدمات فنية وتقنية في الكويت", description: "تواصل مع ستلايت الرجاء لطلب فني إنترنت أو ستلايت أو كاميرات أو انتركم، أو للاستفسار عن الاشتراكات. اتصل 50266068 أو راسلنا واتساب.", path: "/contact", keywords: ["رقم فني الكويت", "واتساب ستلايت الرجاء", "خدمات فنية الكويت", "50266068"] });
 
 export default function ContactPage() {
-  return (
-    <section className="max-w-6xl mx-auto py-12 px-4">
-      <JsonLd
-        data={[
-          webPageJsonLd({
-            name: "تواصل معنا | ستلايت الرجاء",
-            description:
-              "اتصل مباشرة بفريق ستلايت الرجاء في الكويت لخدمات الشاشات والستلايت والكاميرات وعروض IPTV.",
-            url: absoluteUrl("/contact"),
-          }),
-          contactPageJsonLd(),
-          breadcrumbJsonLd([
-            { name: "الرئيسية", path: "/" },
-            { name: "تواصل معنا", path: "/contact" },
-          ]),
-        ]}
-      />
-      {/* Hero Section */}
-      <div className="text-center mb-16">
-        <h1 className="text-4xl md:text-5xl font-extrabold text-primary mb-6">
-          تواصل مع فريق ستلايت الرجاء
-        </h1>
-        <p className="text-xl text-gray-700 max-w-3xl mx-auto mb-12 leading-relaxed">
-          فريق عمل محترف ومتخصص في تقديم خدمات الشاشات والستلايت والكاميرات في الكويت
-        </p>
-      </div>
-
-      {/* Contact Information Cards */}
-      <div className="mb-16">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-          <div className="bg-white rounded-2xl p-6 shadow-lg border border-gray-100 text-center hover:shadow-xl transition-shadow">
-            <div className="bg-primary/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-              <Phone className="text-primary" size={32} />
-            </div>
-            <h3 className="text-xl font-bold text-gray-800 mb-2">اتصال فوري</h3>
-            <p className="text-gray-600">رقم الهاتف المباشر لجميع الاستفسارات</p>
-            <div className="mt-4 font-bold text-primary text-lg">96550266068</div>
-          </div>
-
-          <div className="bg-white rounded-2xl p-6 shadow-lg border border-gray-100 text-center hover:shadow-xl transition-shadow">
-            <div className="bg-primary/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-              <MessageCircle className="text-primary" size={32} />
-            </div>
-            <h3 className="text-xl font-bold text-gray-800 mb-2">واتساب مباشر</h3>
-            <p className="text-gray-600">تواصل سريع ومباشر عبر الواتساب</p>
-            <div className="mt-4 font-bold text-primary text-lg">96550266068</div>
-          </div>
-
-          <div className="bg-white rounded-2xl p-6 shadow-lg border border-gray-100 text-center hover:shadow-xl transition-shadow">
-            <div className="bg-primary/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-              <Clock className="text-primary" size={32} />
-            </div>
-            <h3 className="text-xl font-bold text-gray-800 mb-2">خدمة 24/7</h3>
-            <p className="text-gray-600">متاحون لك في جميع الأوقات</p>
-            <div className="mt-4 font-bold text-primary text-lg"> 96550266068</div>
-          </div>
-        </div>
-
-        <ContactCard contacts={CONTACTS} />
-      </div>
-
-      {/* Working Hours */}
-      <div className="bg-gradient-to-r from-primary to-secondary rounded-3xl p-8 text-white mb-16">
-        <h2 className="text-3xl font-extrabold mb-6 text-center">أوقات العمل</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto">
-          <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-center hover:bg-white/20 transition-all duration-300">
-            <div className="bg-white/20 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-              <Clock className="text-white" size={32} />
-            </div>
-            <h3 className="text-xl font-bold mb-2">24/7 متوفر دائما</h3>
-            <p className="text-lg">في أي وقت تطلبنا تجدنا حاضرين</p>
-          </div>
-          <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-center hover:bg-white/20 transition-all duration-300">
-            <div className="bg-white/20 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-              <MapPin className="text-white" size={32} />
-            </div>
-            <h3 className="text-xl font-bold mb-2">خدمة في جميع أنحاء الكويت</h3>
-            <p className="text-lg">تغطية شاملة لجميع مناطق الكويت</p>
-          </div>
-        </div>
-      </div>
-
-      {/* Google Map Section */}
-      <div className="mb-16">
-        <h2 className="text-3xl font-extrabold text-primary mb-6 text-center">موقعنا في الخريطة</h2>
-        <div className="overflow-hidden rounded-3xl border border-gray-200 shadow-xl">
-          <iframe
-            title="خريطة ستلايت الرجاء"
-            src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d17408.89872405616!2d48.0245132!3d29.3364041!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3fcf9d08cd68d2e3%3A0xea65814e3d172990!2z2LPYqtmE2KfZitiq!5e1!3m2!1sar!2skw!4v1750771538308!5m2!1sar!2skw"
-            className="w-full h-64 sm:h-80 md:h-96"
-            loading="lazy"
-          />
-        </div>
-      </div>
-
-      {/* CTA Section */}
-      <div className="text-center bg-gradient-to-br from-gray-50 to-white rounded-3xl p-10 border border-gray-200">
-        <h2 className="text-3xl font-extrabold text-primary mb-4">هل تحتاج إلى خدمة فورية؟</h2>
-        <p className="text-gray-700 text-lg mb-8 max-w-2xl mx-auto">
-          اتصل بنا الآن واحصل على خدمة فورية من فنيين متخصصين
-        </p>
-        <div className="flex flex-wrap justify-center gap-4">
-          <Link
-            href="tel:96550266068"
-            className="bg-gradient-to-r from-primary to-secondary text-white font-bold px-8 py-4 rounded-full hover:from-primary/90 hover:to-secondary/90 transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1"
-          >
-            اتصل الآن
-          </Link>
-          <Link
-            href="https://wa.me/96550266068"
-            target="_blank"
-            className="bg-gradient-to-r from-green-500 to-green-600 text-white font-bold px-8 py-4 rounded-full hover:from-green-600 hover:to-green-700 transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1"
-          >
-            واتساب
-          </Link>
-        </div>
-      </div>
-
-      <div className="text-center text-gray-500 mt-16 pt-8 border-t border-gray-200">
-        جميع الحقوق محفوظة &copy; {new Date().getFullYear()} <span className="text-primary font-bold">ستلايت الرجاء</span>
-      </div>
+  return <main dir="rtl" className="mx-auto max-w-7xl px-5 py-10 md:px-10 md:py-16">
+    <JsonLd data={[webPageJsonLd({ name: "تواصل مع ستلايت الرجاء", description: "اختر الخدمة المناسبة واتصل أو راسلنا عبر واتساب.", url: absoluteUrl("/contact") }), breadcrumbJsonLd([{ name: "الرئيسية", path: "/" }, { name: "اتصل بنا", path: "/contact" }]), contactPageJsonLd()]} />
+    <section className="grid overflow-hidden rounded-[2rem] bg-slate-950 text-white md:grid-cols-[1fr_.8fr]">
+      <div className="p-7 md:p-12"><p className="font-bold text-emerald-300">نبدأ من وصف احتياجك</p><h1 className="mt-4 text-4xl font-black leading-tight md:text-5xl">كيف نقدر نساعدك؟</h1><p className="mt-5 max-w-xl text-lg leading-8 text-slate-300">اختر نوع الخدمة لتصل إلى تفاصيلها، أو تواصل مباشرة. عند إرسال رسالة، اذكر المنطقة داخل الكويت ووصف المشكلة أو أرفق صورة للجهاز لتوضيح طلبك.</p><div className="mt-8 flex flex-wrap gap-3"><a href="tel:+96550266068" className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 font-bold text-slate-900"><Phone size={18}/> 50266068</a><a href="https://wa.me/96550266068?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A9." target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-emerald-400 px-5 py-3 font-bold text-slate-950"><MessageCircle size={18}/> واتساب</a></div></div>
+      <div className="relative flex min-h-64 items-end overflow-hidden bg-[radial-gradient(ellipse_at_70%_10%,#2dd4bf55,transparent_45%),linear-gradient(145deg,#0f766e,#0f172a)] p-8"><div className="absolute -left-20 top-10 h-64 w-64 rounded-full border-[32px] border-white/10"/><div className="relative max-w-sm rounded-2xl border border-white/20 bg-black/20 p-5 backdrop-blur"><p className="text-sm font-bold text-emerald-200">لإجابة أدق</p><p className="mt-2 leading-7 text-white">أرسل نوع الجهاز، وصف المشكلة، والمنطقة. سنراجع التفاصيل ونوضح الخطوة التالية.</p></div></div>
     </section>
-  );
+    <section className="py-12"><div className="mb-6"><h2 className="text-2xl font-black">اختر الخدمة</h2><p className="mt-2 text-slate-600">ستجد شرحاً للتفاصيل الشائعة في صفحة كل خدمة.</p></div><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{contactOptions.map(({ title, text, icon: Icon, path, message }) => <article key={path} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><span className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-800"><Icon size={22}/></span><h3 className="mt-4 text-lg font-black">{title}</h3><p className="mt-2 min-h-14 leading-7 text-slate-600">{text}</p><div className="mt-5 flex gap-4"><Link href={path} className="font-bold text-slate-900">تفاصيل الخدمة</Link><a href={`https://wa.me/96550266068?text=${encodeURIComponent(`السلام عليكم، ${message} في الكويت.`)}`} target="_blank" rel="noreferrer" className="font-bold text-emerald-700">واتساب</a></div></article>)}</div></section>
+  </main>;
 }

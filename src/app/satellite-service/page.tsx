@@ -1,303 +1,206 @@
-// app/[lang]/satellite-service/page.tsx
-import Link from "next/link";
+import type { Metadata } from "next";
 import Image from "next/image";
-import { Phone, MessageCircle, CheckCircle, Star, Clock, Shield, HeadphonesIcon } from "lucide-react";
-import { Metadata } from "next";
+import Link from "next/link";
+import { ArrowLeft, Check, MessageCircle, Phone, SatelliteDish, Tv, Wrench } from "lucide-react";
 import { PageSeoSchemas } from "@/components/PageSeoSchemas";
 
-// جميع مدن الكويت
-const kuwaitCities = [
-  "مدينة الكويت", "حولى", "الفروانية", "الجهراء", "الأحمدي", "مبارك الكبير",
-  "الفنطاس", "السالمية", "الشفافيه", "الرقعي", "الفيحاء", "خيطان",
-  "العبدلي", "مشرف", "الصباحية", "الجليب", "الظهر", "العزيزية"
-];
-
-// الكلمات المفتاحية
-const servicesKeywords = [
-  "فني ستلايت الكويت",
-  "تصليح الستلايت",
-  "تركيب الستلايت الكويت",
-  "خدمة ستلايت احترافية",
-  "صيانة الستلايت الكويت",
-  "اشتراكات IPTV",
-  "اشتراك برلين",
-  "اشتراك سبايدر"
+const faqs = [
+  {
+    question: "كيف أطلب فني ستلايت في الكويت؟",
+    answer: "تواصل معنا عبر الهاتف أو واتساب، واكتب المنطقة ووصف المشكلة. نتابع معك لتحديد الخدمة والخطوة التالية.",
+  },
+  {
+    question: "هل تقدمون تركيب ستاند تلفزيون؟",
+    answer: "يمكنك الاستفسار عن تركيب التلفزيون والستاند. أرسل مقاس الشاشة وصورة لمكان التركيب والمنطقة حتى نوضح التفاصيل.",
+  },
+  {
+    question: "ماذا أرسل عند طلب تصليح ستلايت؟",
+    answer: "اذكر المنطقة، ونوع الجهاز أو الطبق إن كنت تعرفه، وما يظهر من مشكلة في الإشارة أو القنوات.",
+  },
+  {
+    question: "هل يمكنني الاستفسار عن الرسيفر وبرمجته؟",
+    answer: "نعم، اذكر نوع الرسيفر والمطلوب، مثل التركيب أو الضبط أو البرمجة، وسنوجهك إلى الخدمة المناسبة.",
+  },
 ];
 
 export const metadata: Metadata = {
-  title: "فني ستلايت محترف في الكويت – تركيب وصيانة واشتراكات IPTV",
+  title: "فني ستلايت الكويت | تركيب وصيانة ستلايت وشاشات",
   description:
-    "خدمة تركيب وصيانة الستلايت في الكويت، بالإضافة لاشتراكات IPTV واشتراك برلين وسبايدر. تواصل معنا الآن للحصول على أفضل خدمة سريعة وموثوقة في جميع مدن الكويت.",
-  keywords: `${servicesKeywords.join(", ")}, ${kuwaitCities.join(", ")}`,
+    "تواصل مع فني ستلايت في الكويت لتركيب الستلايت وضبط الإشارة وصيانة الرسيفر وتركيب التلفزيون والستاند. أرسل المنطقة وتفاصيل الخدمة عبر واتساب.",
+  keywords: [
+    "فني تركيب تلفزيون",
+    "تركيب ستاند تلفزيون هندي",
+    "فني تركيب ستاند تلفزيون",
+    "فني ستلايت",
+    "صيانة ستلايت الكويت",
+    "فني ستلايت",
+    "فني ستلايت الكويت",
+    "تركيب ستلايت الكويت",
+    "تصليح ستلايت",
+    "تركيب تلفزيون",
+    "تركيب ستاند تلفزيون",
+    "برمجة تلفزيون",
+    "تركيب رسيفر",
+  ],
+  alternates: { canonical: "https://www.satellitealrajaa.com/satellite-service" },
   openGraph: {
-    title: "فني ستلايت محترف في الكويت – تركيب وصيانة واشتراكات IPTV",
-    description:
-      "خدمة تركيب وصيانة الستلايت في الكويت، بالإضافة لاشتراكات IPTV واشتراك برلين وسبايدر. تواصل معنا الآن للحصول على أفضل خدمة سريعة وموثوقة في جميع مدن الكويت.",
-    url: "https://satellitealrajaa.com/satellite-service",
+    title: "فني ستلايت الكويت | ستلايت الرجاء",
+    description: "خدمات تركيب وصيانة الستلايت والرسيفر والشاشات في الكويت.",
+    url: "https://www.satellitealrajaa.com/satellite-service",
     type: "website",
-    images: ["/satellite-service-og.jpg"]
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "فني ستلايت محترف في الكويت – تركيب وصيانة واشتراكات IPTV",
-    description:
-      "تركيب وصيانة جميع أنواع الستلايت مع أفضل اشتراكات IPTV، برلين، وسبايدر في جميع مدن الكويت."
-  },
-  alternates: {
-    canonical: "https://satellitealrajaa.com/satellite-service",
-  },
-  robots: {
-    index: true,
-    follow: true,
+    images: ["/satellite-service-og.jpg"],
   },
 };
 
 export default function SatelliteServicePage() {
-  const serviceDescriptions = [
-    { title: "اشتراكات IPTV", desc: "أفضل اشتراكات IPTV لجميع القنوات بجودة عالية وسرعة استجابة." },
-    { title: "اشتراك برلين", desc: "اشتراك برلين لتشغيل القنوات الأوروبية والعالمية بأفضل الأسعار." },
-    { title: "اشتراك سبايدر", desc: "اشتراك سبايدر لتجربة مشاهدة متكاملة للقنوات العربية والعالمية." },
-  ];
-
-  const works = [
-    "/sattech/works/work1.jpg",
-    "/sattech/works/work2.jpg",
-    "/sattech/works/work3.jpg",
-    "/sattech/works/work4.png",
-    "/sattech/works/work5.webp",
-    "/sattech/works/work6.webp"
-  ];
-
-  const benefits = [
-    { icon: <Clock className="text-secondary" size={24} />, title: "خدمة سريعة", desc: "نقدم خدمات سريعة وفعالة دون تأخير" },
-    { icon: <Shield className="text-secondary" size={24} />, title: "ضمان الجودة", desc: "جميع أعمالنا مضمونة بضمان شامل" },
-    { icon: <HeadphonesIcon className="text-secondary" size={24} />, title: "دعم فني", desc: "دعم فني متواصل بعد إتمام العمل" },
-    { icon: <Star className="text-secondary" size={24} />, title: "جودة عالية", desc: "نستخدم أفضل المعدات والتقنيات الحديثة" },
-  ];
-
-  const faqs = [
+  const message = encodeURIComponent("السلام عليكم، أحتاج فني ستلايت في الكويت. المنطقة: ");
+  const whatsapp = "https://wa.me/96550266068?text=" + message;
+  const services = [
     {
-      question: "ما هي مدة ضمان تركيب الستلايت؟",
-      answer: "نقدم ضماناً شاملاً لمدة سنة على جميع أعمال التركيب والصيانة."
+      icon: SatelliteDish,
+      title: "تركيب وصيانة الستلايت",
+      body: "تركيب الطبق وضبط اتجاهه، معالجة ضعف استقبال الإشارة، وفحص التوصيلات عند وجود تقطيع أو انقطاع.",
+      terms: "فني ستلايت · تركيب ستلايت · تصليح ستلايت",
     },
     {
-      question: "هل تقدمون خدمات في جميع مناطق الكويت؟",
-      answer: "نعم، نقدم خدماتنا في جميع مدن ومقاطعات الكويت بما في ذلك مدينة الكويت، حولي، الفروانية، الجهراء، الأحمدي، ومبارك الكبير."
+      icon: Tv,
+      title: "تركيب تلفزيون وستاند",
+      body: "استفسر عن تثبيت الشاشة والستاند في المكان الذي تختاره. أرسل مقاس الشاشة وصورة للموقع لتوضيح المطلوب.",
+      terms: "تركيب تلفزيون · تركيب ستاند تلفزيون · فني تركيب تلفزيون",
     },
     {
-      question: "ما هي طرق الدفع المتاحة؟",
-      answer: "نقبل多种 طرق الدفع بما في ذلك النقد، البطاقات الائتمانية، والتحويلات البنكية."
+      icon: Wrench,
+      title: "تركيب وبرمجة الرسيفر",
+      body: "مساعدة في توصيل الرسيفر وضبط الإعدادات والقنوات. اذكر نوع الجهاز وما تحتاجه عند التواصل.",
+      terms: "تركيب رسيفر · برمجة تلفزيون · ضبط القنوات",
     },
-    {
-      question: "كم يستغرق وقت تركيب الستلايت؟",
-      answer: "عادة ما يستغرق التركيب من 1-2 ساعة حسب تعقيد العمل ونوعية المعدات المستخدمة."
-    }
   ];
 
   return (
     <>
-    <PageSeoSchemas
-      serviceName={"فني ستلايت محترف في الكويت – تركيب وصيانة واشتراكات IPTV"}
-      serviceDescription={"خدمة تركيب وصيانة الستلايت في الكويت، بالإضافة لاشتراكات IPTV واشتراك برلين وسبايدر. تواصل معنا الآن للحصول على أفضل خدمة سريعة وموثوقة في جميع مدن الكويت."}
-      path={"/satellite-service"} faqs={faqs}
-    />
-    <main className="relative">
-      {/* Hero Section */}
-      <section className="relative bg-gradient-to-r from-primary/90 to-green-700 text-white min-h-[70vh] flex flex-col justify-center items-center text-center p-6">
-        <div className="max-w-4xl">
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold mb-6 leading-tight">
-            فني ستلايت محترف في الكويت
-          </h1>
-          <p className="text-lg sm:text-xl md:text-2xl mb-8 max-w-3xl mx-auto">
-            تركيب وصيانة جميع أنواع الستلايت مع أفضل اشتراكات IPTV، برلين، وسبايدر في جميع مدن الكويت.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a
-              href="tel:96550266068"
-              className="bg-white text-primary font-bold px-8 py-4 rounded-full shadow-lg hover:bg-gray-100 transition flex items-center justify-center gap-2 text-lg"
-            >
-              <Phone size={20} /> اتصال مباشر
-            </a>
-            <a
-              href="https://wa.me/96550266068?text=مرحبًا، أود الاستفسار عن خدمات الستلايت والاشتراكات."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-green-600 text-white font-bold px-8 py-4 rounded-full shadow-lg hover:bg-green-700 transition flex items-center justify-center gap-2 text-lg"
-            >
-              <MessageCircle size={20} /> واتساب مباشر
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* Introduction Section */}
-      <section className="py-16 px-6 max-w-6xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <PageSeoSchemas
+        serviceName="فني ستلايت في الكويت"
+        serviceDescription="تركيب وصيانة الستلايت والرسيفر، وضبط الإشارة، وتركيب التلفزيون والستاند في الكويت."
+        path="/satellite-service"
+        faqs={faqs}
+      />
+      <main className="mx-auto max-w-7xl pb-16 text-slate-900">
+        <section className="relative grid min-h-[520px] items-center gap-8 overflow-hidden border-y border-[#e7ddcc] bg-[#f5f0e6] px-5 py-9 text-[#1d3338] sm:px-9 lg:grid-cols-[1fr_0.9fr] lg:px-14">
+          <div className="pointer-events-none absolute -left-20 -top-16 h-72 w-72 rounded-full border border-amber-900/10" />
           <div>
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-6">أفضل خدمات الستلايت في الكويت</h2>
-            <p className="text-gray-600 text-lg mb-6">
-              نقدم خدمات تركيب وصيانة الستلايت بجودة عالية وخبرة تمتد لأكثر من 10 سنوات في مجال خدمات الستلايت في الكويت.
-              فريقنا من الفنيين المحترفين مزود بأحدث الأدوات والمعدات لضمان أفضل النتائج لعملائنا.
+            <p className="inline-flex border-b border-amber-700/30 pb-2 text-sm font-bold tracking-wide text-amber-800">ستلايت الرجاء / خدمات الستلايت</p>
+            <h1 className="mt-5 max-w-xl text-4xl font-black leading-[1.4] sm:text-5xl">فني ستلايت في الكويت<span className="block text-teal-800">تركيب وصيانة وتلفزيون</span></h1>
+            <p className="mt-4 max-w-xl text-base leading-8 text-slate-700 sm:text-lg">
+              تحتاج تركيب ستلايت، تصليح الإشارة، تركيب تلفزيون أو برمجة رسيفر؟ أرسل لنا المنطقة ووصف الخدمة لنوضح لك الخطوة التالية.
             </p>
-            <p className="text-gray-600 text-lg mb-6">
-              نعمل مع جميع مزودي خدمات IPTV لتقديم اشتراكات متنوعة تناسب احتياجاتك ومحفظتك، مع ضمان استقرار الإشارة وجودة الصورة والصوت.
-            </p>
-            <div className="flex flex-wrap gap-4 mt-8">
-              <div className="flex items-center gap-2">
-                <CheckCircle className="text-green-600" size={20} />
-                <span className="text-gray-700">فنيين محترفين</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle className="text-green-600" size={20} />
-                <span className="text-gray-700">معدات حديثة</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle className="text-green-600" size={20} />
-                <span className="text-gray-700">ضمان على العمل</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle className="text-green-600" size={20} />
-                <span className="text-gray-700">خدمة سريعة</span>
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+              <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-14 items-center justify-center gap-2 rounded-2xl bg-emerald-400 px-6 font-bold text-slate-950"><MessageCircle size={19} /> اطلب فني ستلايت عبر واتساب</a>
+              <a href="tel:96550266068" className="inline-flex min-h-14 items-center justify-center gap-2 border-b-2 border-[#1d3338] px-5 font-bold text-[#1d3338]"><Phone size={18} /> اتصل 50266068</a>
+            </div>
+          </div>
+          <div className="relative mx-auto w-full max-w-[500px] lg:py-5">
+            <div className="absolute -inset-3 translate-x-3 translate-y-3 border border-amber-800/25" />
+            <div className="relative aspect-[4/3] overflow-hidden bg-[#ded4c0]">
+              <Image src="/sattech/hero-satellite.png" alt="طبق استقبال فضائي للستلايت" fill priority sizes="(max-width: 1024px) 90vw, 500px" className="object-cover" />
+              <div className="absolute bottom-0 inset-x-0 bg-[#1d3338]/90 px-5 py-4 text-white">
+                <p className="font-bold">تركيب · ضبط إشارة · صيانة</p>
+                <p className="mt-1 text-sm text-slate-200">صف لنا المشكلة والمنطقة</p>
               </div>
             </div>
           </div>
-          <div className="rounded-2xl overflow-hidden shadow-xl">
-            <Image
-              src="/sattech/hero-satellite.png"
-              alt="فني ستلايت محترف في العمل"
-              width={600}
-              height={400}
-              className="w-full h-auto object-cover"
-            />
-          </div>
-        </div>
-      </section>
+        </section>
 
-      {/* خدماتنا */}
-      <section className="py-16 px-6 bg-gray-50">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">خدماتنا المميزة</h2>
-            <p className="text-gray-600 max-w-2xl mx-auto">
-              نقدم مجموعة شاملة من خدمات الستلايت لتلبية جميع احتياجاتك الترفيهية والتقنية
+        <section className="py-14 sm:py-18">
+          <p className="text-sm font-bold text-teal-700">خدمات الستلايت والتلفزيون</p>
+          <h2 className="mt-2 text-2xl font-black sm:text-3xl">اختر الخدمة التي تحتاجها</h2>
+          <div className="mt-7 grid gap-4 lg:grid-cols-3">
+            {services.map(({ icon: Icon, title, body, terms }) => (
+              <article key={title} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-amber-50 text-amber-700"><Icon size={24} /></span>
+                <h3 className="mt-5 text-xl font-extrabold">{title}</h3>
+                <p className="mt-3 leading-7 text-slate-600">{body}</p>
+                <p className="mt-4 border-t border-slate-100 pt-4 text-sm leading-6 text-slate-500">{terms}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="grid gap-7 border-y border-slate-200 py-12 lg:grid-cols-[0.72fr_1.28fr] lg:py-16">
+          <div>
+            <p className="text-sm font-bold text-amber-800">اختَر الخدمة من وصف المشكلة</p>
+            <h2 className="mt-2 text-3xl font-black leading-relaxed">تركيب ستلايت أو صيانة؟</h2>
+            <p className="mt-4 leading-8 text-slate-600">
+              عبارة فني ستلايت قد تعني تركيب طبق جديد، أو ضبط طبق موجود، أو فحص إشارة تختفي من بعض القنوات. اذكر ما تغيّر قبل ظهور المشكلة، مثل نقل الرسيفر أو تحريك الطبق أو تبديل الكيبل. هذه التفاصيل تختصر الاستفسار وتساعد في توجيهك للخدمة المناسبة.
             </p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <article className="bg-[#edf5f4] p-6">
+              <SatelliteDish className="text-teal-800" size={25} />
+              <h3 className="mt-4 text-xl font-extrabold">ضعف إشارة أو انقطاع القنوات</h3>
+              <p className="mt-3 leading-7 text-slate-600">
+                إذا ظهرت رسالة لا توجد إشارة أو أصبحت الصورة تتقطع، أخبرنا هل المشكلة في كل القنوات أو بعضها، وهل تظهر على رسيفر واحد أم أكثر. يساعد وصف العطل فني الصيانة على فهم الحالة قبل الزيارة.
+              </p>
+            </article>
+            <article className="bg-[#f5f0e6] p-6">
+              <Tv className="text-amber-800" size={25} />
+              <h3 className="mt-4 text-xl font-extrabold">فني تركيب تلفزيون وستاند</h3>
+              <p className="mt-3 leading-7 text-slate-600">
+                عند طلب تركيب تلفزيون أو ستاند تلفزيون، أرسل مقاس الشاشة وصورة للجدار أو مكان التثبيت، مع توضيح إن كان الستاند متوفراً. اسألنا عن نوع التركيب والخطوة المطلوبة قبل حجز الخدمة.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section className="grid gap-8 rounded-[2rem] bg-[#edf5f4] p-6 sm:p-10 lg:grid-cols-2 lg:items-center">
+          <div>
+            <p className="text-sm font-bold text-teal-800">طلب الخدمة</p>
+            <h2 className="mt-2 text-3xl font-black leading-relaxed">معلومات بسيطة تساعدنا نبدأ</h2>
+            <p className="mt-3 leading-8 text-slate-600">عند تواصلك، اذكر المنطقة ونوع الخدمة. إذا كان هناك عطل، صف ما يحدث ومتى بدأ. ولتركيب التلفزيون، أرسل مقاس الشاشة وصورة لمكان التثبيت.</p>
+          </div>
+          <ol className="grid gap-3 sm:grid-cols-3">
             {[
-              { title: "تركيب ستلايت", desc: "تركيب جميع أنواع الستلايت مع ضمان جودة التركيب." },
-              { title: "صيانة الستلايت", desc: "كشف الأعطال وإصلاحها لضمان أفضل استقبال للقنوات." },
-              { title: "تصليح شامل", desc: "إصلاح الأعطال الفنية بسرعة واحترافية عالية." },
-              { title: "ضبط الإشارة", desc: "توجيه الأقمار الصناعية للحصول على أفضل جودة صورة." },
-              { title: "استشارات تقنية", desc: "نصائح وحلول لأفضل تجربة مشاهدة." },
-              ...serviceDescriptions
-            ].map((service, i) => (
-              <div key={i} className="bg-white rounded-2xl shadow-md p-6 flex flex-col gap-3 hover:shadow-lg transition transform hover:-translate-y-1">
-                <h3 className="text-xl font-bold text-primary">{service.title}</h3>
-                <p className="text-gray-600">{service.desc}</p>
-              </div>
+              ["١", "حدد الخدمة", "ستلايت، شاشة أو رسيفر."],
+              ["٢", "اذكر المنطقة", "وأرسل وصفاً مختصراً للمطلوب."],
+              ["٣", "تواصل مباشرة", "نوضح لك المتابعة المناسبة."],
+            ].map(([number, title, detail]) => (
+              <li key={number} className="rounded-2xl bg-white p-5">
+                <span className="text-sm font-bold text-teal-700">{number}</span>
+                <h3 className="mt-4 font-extrabold">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600">{detail}</p>
+              </li>
             ))}
-          </div>
-        </div>
-      </section>
+          </ol>
+        </section>
 
-      {/* قسم أعمالنا */}
-      <section className="py-16 px-6 max-w-6xl mx-auto">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">أعمالنا السابقة</h2>
-          <p className="text-gray-600 max-w-2xl mx-auto">
-            نعرض بعض من أحدث أعمال تركيب وصيانة الستلايت التي قمنا بها لعملائنا
-          </p>
-        </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-          {works.map((img, i) => (
-            <div key={i} className="relative w-full h-32 sm:h-40 rounded-xl overflow-hidden shadow hover:shadow-lg transition transform hover:scale-105">
-              <Image src={img} alt={`عمل ستلايت ${i + 1}`} fill className="object-cover" />
+        <section className="py-14 sm:py-18">
+          <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+            <div>
+              <p className="text-sm font-bold text-teal-700">أسئلة شائعة</p>
+              <h2 className="mt-2 text-2xl font-black sm:text-3xl">قبل طلب فني ستلايت</h2>
+              <p className="mt-4 leading-8 text-slate-600">تواصل معنا إذا كنت تبحث عن تركيب ستلايت أو صيانة أو تركيب تلفزيون في الكويت. نحتاج وصف الخدمة والمنطقة لمتابعة استفسارك.</p>
+              <Link href="/contact" className="mt-5 inline-flex items-center gap-2 font-bold text-teal-800">طرق التواصل <ArrowLeft size={17} /></Link>
             </div>
-          ))}
-        </div>
-      </section>
-
-      {/* لماذا نحن؟ */}
-      <section className="bg-gradient-to-r from-primary/5 to-green-50 py-16 px-6">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">لماذا تختارنا؟</h2>
-            <p className="text-gray-600 max-w-2xl mx-auto">
-              نحن نضمن سرعة التنفيذ، جودة العمل، وأسعار مناسبة لجميع العملاء في الكويت
-            </p>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {benefits.map((benefit, i) => (
-              <div key={i} className="bg-white rounded-2xl shadow-md p-6 flex flex-col items-center text-center hover:shadow-lg transition">
-                <div className="mb-4 p-3 bg-primary/10 rounded-full">
-                  {benefit.icon}
-                </div>
-                <h3 className="text-xl font-bold text-gray-800 mb-2">{benefit.title}</h3>
-                <p className="text-gray-600">{benefit.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ Section */}
-      <section className="py-16 px-6 max-w-4xl mx-auto">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">الأسئلة الشائعة</h2>
-          <p className="text-gray-600 max-w-2xl mx-auto">
-            نقدم إجابات للأسئلة الأكثر شيوعاً حول خدمات الستلايت
-          </p>
-        </div>
-        <div className="space-y-6">
-          {faqs.map((faq, i) => (
-            <div key={i} className="bg-white rounded-2xl shadow-md p-6">
-              <h3 className="text-xl font-bold text-gray-800 mb-2">{faq.question}</h3>
-              <p className="text-gray-600">{faq.answer}</p>
+            <div className="space-y-3">
+              {faqs.map(({ question, answer }) => (
+                <details key={question} className="group rounded-2xl border border-slate-200 bg-white p-5">
+                  <summary className="cursor-pointer list-none font-bold">{question}<span className="float-left text-teal-700">＋</span></summary>
+                  <p className="mt-3 leading-7 text-slate-600">{answer}</p>
+                </details>
+              ))}
             </div>
-          ))}
-        </div>
-      </section>
+          </div>
+        </section>
 
-      {/* أزرار للصفحات الأخرى */}
-      <section className="py-16 px-6 max-w-4xl mx-auto text-center bg-gray-50 rounded-3xl">
-        <h2 className="text-3xl font-bold text-gray-800 mb-6">اكتشف المزيد</h2>
-        <p className="text-gray-600 mb-8 max-w-2xl mx-auto">
-          تصفح خدماتنا الأخرى وعروضنا الحصرية
-        </p>
-        <div className="flex flex-col sm:flex-row justify-center gap-6">
-          <Link href="/products" className="px-8 py-4 bg-primary hover:bg-primary/90 text-white rounded-full font-bold shadow-lg transition transform hover:scale-105">
-            خدمات أخرى
-          </Link>
-          <Link href="/blog" className="px-8 py-4 bg-green-600 hover:bg-green-700 text-white rounded-full font-bold shadow-lg transition transform hover:scale-105">
-            مقالات ونصائح
-          </Link>
-        </div>
-      </section>
-
-      {/* أرقام التواصل */}
-      <section className="py-16 px-6 max-w-4xl mx-auto text-center">
-        <h2 className="text-3xl font-bold text-gray-800 mb-8">تواصل معنا الآن</h2>
-        <p className="text-gray-600 mb-8 max-w-2xl mx-auto">
-          لا تتردد في الاتصال بنا للحصول على استشارة مجانية أو لحجز موعد لتركيب أو صيانة الستلايت
-        </p>
-        <div className="flex flex-col sm:flex-row justify-center gap-6 items-center">
-          <a
-            href="tel:96550266068"
-            className="flex items-center gap-2 px-8 py-4 bg-primary hover:bg-primary/90 text-white rounded-full font-bold shadow-lg transition transform hover:scale-105"
-          >
-            <Phone size={24} /> اتصال مباشر
-          </a>
-          <a
-            href="https://wa.me/96550266068?text=مرحبًا، أود الاستفسار عن خدمات الستلايت والاشتراكات."
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 px-8 py-4 bg-green-600 hover:bg-green-700 text-white rounded-full font-bold shadow-lg transition transform hover:scale-105"
-          >
-            <MessageCircle size={24} /> واتساب مباشر
-          </a>
-        </div>
-      </section>
-    </main>
+        <section className="rounded-[2rem] bg-[#102b3a] px-6 py-10 text-center text-white sm:py-12">
+          <div className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-white/10 text-amber-300"><Check size={24} /></div>
+          <h2 className="mt-4 text-2xl font-black sm:text-3xl">جاهز تطلب فني ستلايت؟</h2>
+          <p className="mt-3 text-slate-200">أرسل المنطقة ونوع الخدمة، أو اتصل بنا مباشرة.</p>
+          <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+            <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-emerald-400 px-5 font-bold text-slate-950"><MessageCircle size={18} /> واتساب</a>
+            <a href="tel:96550266068" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/25 px-5 font-bold text-white"><Phone size={18} /> 50266068</a>
+          </div>
+        </section>
+      </main>
     </>
   );
 }

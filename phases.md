@@ -43,3 +43,15 @@ Include:
    - Notifications system.
    - Personalized content per user interests.
    - Product rating/reviews.
+
+## Satellite Alrajaa repair programme — phase report (26 November 2026)
+
+### Phase 1: URL and indexation baseline — in progress
+
+- Read the live Google Search Console indexing overview and URL Inspection samples in the signed-in Domain property. Current report: 102 not indexed, 73 indexed; sitemap processing succeeded with 92 discovered URLs.
+- Confirmed live host inconsistency: bare URLs redirect to `www`, while the sitemap, robots sitemap directive, robots `Host`, and inspected canonicals still name the bare host. The deployed sitemap also emits generated `lastmod` values for static routes.
+- Confirmed `/football` is currently a live 404; the replacement route is present in the worktree. Confirmed a retired Spider product URL ending in `-40` is missing while its current matching product ending in `-45` exists; an exact permanent redirect has been added in source.
+- Source changes for canonical host, sitemap generation/error behavior, robots, detail lookup behavior, and the football route are in the worktree but have not been deployed. GSC validation has not been submitted.
+- **Exit criteria still open:** deploy changes; verify live status/canonical/internal-link/sitemap agreement for each route family; verify the legacy redirect; then validate only the corrected GSC issue groups.
+
+Detailed issue categories, inspected examples, route inventory, and later phase scope are recorded in [VISITOR_PAGE_SEO_UX_ROADMAP.md](VISITOR_PAGE_SEO_UX_ROADMAP.md).

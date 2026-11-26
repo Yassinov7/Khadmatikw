@@ -36,6 +36,10 @@ export default async function ProductsPage() {
     .select("*, category:categories(name)")
     .order("created_at", { ascending: false });
 
+  if (!categories || !products) {
+    throw new Error("Could not load the product catalog.");
+  }
+
   const listItems =
     products?.map((product) => ({
       name: product.name,
@@ -72,7 +76,7 @@ export default async function ProductsPage() {
           <span>عرض العروض الخاصة</span>
         </Link>
       </div>
-      <ProductsClient categories={categories ?? []} products={products ?? []} />
+      <ProductsClient categories={categories} products={products} />
     </>
   );
 }

@@ -6,10 +6,10 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/admin', '/admin/*', '/search'],
+        disallow: ['/admin', '/admin/*'],
       },
     ],
-    sitemap: 'https://satellitealrajaa.com/sitemap.xml',
-    host: 'https://satellitealrajaa.com'
+    sitemap: 'https://www.satellitealrajaa.com/sitemap.xml',
+    host: 'https://www.satellitealrajaa.com'
   };
 }

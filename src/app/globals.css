@@ -3,18 +3,41 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
-  --color-background: #F9FAFB;
-  --color-primary: #1D4ED8;
-  --color-secondary: #F59E42;
-  --color-accent: #FDBA74;
+  --color-background: #f4f7f7;
+  --color-primary: #123c4a;
+  --color-secondary: #d99733;
+  --color-accent: #f2c66d;
   --color-text: #111827;
+}
+
+:root {
+  color-scheme: light;
+  --surface: #ffffff;
+  --surface-muted: #edf4f3;
+  --ink: #102b3a;
+  --muted: #52636b;
+  --line: #dce6e5;
+  --brand: #123c4a;
+  --brand-highlight: #d99733;
 }
 
 body {
   background: var(--color-background);
-  color: var(--color-text);
+  color: var(--ink);
   font-family: 'Noto Kufi Arabic', Arial, Helvetica, sans-serif;
   direction: rtl;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #c5e9e4;
+  color: #102b3a;
+}
+
+:focus-visible {
+  outline: 3px solid #d99733;
+  outline-offset: 3px;
 }
 
 body.drawer-open {
@@ -23,10 +46,14 @@ body.drawer-open {
 
 /* Shared card surface */
 .card-modern {
-  @apply bg-white border border-slate-200/80 rounded-[2rem] shadow-xl overflow-hidden flex flex-col h-full;
-  @apply transition-all duration-300 ease-out;
-  @apply hover:shadow-2xl hover:-translate-y-1 hover:border-slate-300;
-  background-image: radial-gradient(circle at top left, rgba(59, 130, 246, 0.08), transparent 24%), radial-gradient(circle at bottom right, rgba(245, 158, 11, 0.08), transparent 22%);
+  @apply bg-white border border-slate-200/80 rounded-[1.5rem] shadow-sm overflow-hidden flex flex-col h-full;
+  @apply transition-all duration-200 ease-out;
+  background-image: radial-gradient(circle at top left, rgba(18, 60, 74, 0.04), transparent 35%);
+}
+
+.card-modern:hover {
+  @apply border-teal-200 shadow-lg;
+  transform: translateY(-3px);
 }
 
 /* Mobile nav drawer */

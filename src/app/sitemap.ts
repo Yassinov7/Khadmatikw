@@ -8,16 +8,19 @@ import { SITE_URL } from '@/lib/seo';
 
 const BASE_URL = SITE_URL;
 
-const formatDate = (date: string | Date | null) =>
-  date ? new Date(date).toISOString() : new Date().toISOString();
-
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const now = new Date();
   const staticRoutes = [
     { path: '', priority: 1.0, changeFrequency: 'daily' as const },
     { path: '/products', priority: 0.9, changeFrequency: 'daily' as const },
     { path: '/offers', priority: 0.8, changeFrequency: 'daily' as const },
     { path: '/blog', priority: 0.8, changeFrequency: 'daily' as const },
     { path: '/contact', priority: 0.7, changeFrequency: 'monthly' as const },
+    { path: '/internet-services', priority: 0.9, changeFrequency: 'monthly' as const },
+    { path: '/internet-services/wifi-extender', priority: 0.8, changeFrequency: 'monthly' as const },
+    { path: '/internet-services/maqwi-service', priority: 0.8, changeFrequency: 'monthly' as const },
+    { path: '/internet-services/best-internet', priority: 0.8, changeFrequency: 'monthly' as const },
+    { path: '/football', priority: 0.7, changeFrequency: 'weekly' as const },
     { path: '/web-development-service', priority: 0.7, changeFrequency: 'monthly' as const },
     { path: '/web-design', priority: 0.7, changeFrequency: 'monthly' as const },
     { path: '/software-solutions', priority: 0.7, changeFrequency: 'monthly' as const },
@@ -48,50 +51,60 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   // المنتجات
-  const { data: products } = await supabase
+  const productsResult = await supabase
     .from('products')
-    .select('id, name, created_at');
+    .select('id, name');
 
   // العروض
-  const { data: offers } = await supabase
+  const offersResult = await supabase
     .from('offers')
-    .select('id, title, created_at');
+    .select('id, title, end_date');
 
   // المدونات
-  const { data: blogPosts } = await supabase
+  const blogPostsResult = await supabase
     .from('blog_posts')
-    .select('id, title, created_at');
+    .select('id, title');
+
+  if (productsResult.error) {
+    throw new Error(`Failed to build product sitemap entries: ${productsResult.error.message}`);
+  }
+  if (offersResult.error) {
+    throw new Error(`Failed to build offer sitemap entries: ${offersResult.error.message}`);
+  }
+  if (blogPostsResult.error) {
+    throw new Error(`Failed to build article sitemap entries: ${blogPostsResult.error.message}`);
+  }
+
+  const products = productsResult.data ?? [];
+  const offers = offersResult.data ?? [];
+  const blogPosts = blogPostsResult.data ?? [];
 
   return [
     // Static routes
     ...staticRoutes.map(route => ({
       url: `${BASE_URL}${route.path}`,
-      lastModified: new Date(),
       changeFrequency: route.changeFrequency,
       priority: route.priority
     })),
 
 
     // Products
-    ...(products || []).map(product => ({
+    ...products.map(product => ({
       url: `${BASE_URL}/products/${slugify(product.name)}-${product.id}`,
-      lastModified: formatDate(product.created_at),
       changeFrequency: 'weekly' as const,
       priority: 0.8
     })),
 
     // Offers
-    ...(offers || []).map(offer => ({
+    ...offers.filter(offer => !offer.end_date || new Date(offer.end_date) >= now).map(offer => ({
       url: `${BASE_URL}/offers/${slugify(offer.title)}-${offer.id}`,
-      lastModified: formatDate(offer.created_at),
       changeFrequency: 'weekly' as const,
       priority: 0.7
     })),
 
     // Blog posts
-    ...(blogPosts || []).map(post => ({
+    ...blogPosts.filter(post => post.id !== 40 && post.id !== 44).map(post => ({
       url: `${BASE_URL}/blog/${slugify(post.title)}-${post.id}`,
-      lastModified: formatDate(post.created_at),
       changeFrequency: 'weekly' as const,
       priority: 0.6
     }))
