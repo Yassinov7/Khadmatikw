@@ -1,5 +1,5 @@
 import { notFound, permanentRedirect } from "next/navigation";
-import { getProductById } from "@/lib/api";
+import { getAllProductIds, getProductById } from "@/lib/api";
 import type { Metadata } from "next";
 import { slugify } from "@/utils/slugify";
 import ProductDetailsClient from "@/components/product/ProductDetailsClient";
@@ -13,6 +13,8 @@ const LEGACY_PRODUCT_REDIRECTS: Record<string, string> = {
   "اشتراك-سبايدر-spider-iptv-في-الكويت-استقرار-تام-ومكتبه-افلام-ضخمه-40":
     "/products/تجديد-واشتراك-سبايدر-الاصلي-في-الكويت-تفعيل-فوري-45",
 };
+
+export const revalidate = 600;
 
 // استخراج id من نهاية slug
 function extractId(slugWithId: string): number | null {
@@ -46,8 +48,15 @@ export async function generateMetadata(
   });
 }
 
-// توليد الروابط الثابتة
-// صفحة التفاصيل
+// Render catalog detail pages during deployment, then refresh them periodically.
+export async function generateStaticParams() {
+  const products = await getAllProductIds();
+  return products.map((product) => ({
+    slugWithId: `${slugify(product.name)}-${product.id}`,
+  }));
+}
+
+// Render the selected product and its supporting catalog links.
 export default async function ProductPage(props: { params: Promise<{ slugWithId: string }> }) {
   const { slugWithId } = await props.params;
   const legacyDestination = LEGACY_PRODUCT_REDIRECTS[slugWithId];
