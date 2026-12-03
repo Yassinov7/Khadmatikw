@@ -58,6 +58,7 @@ type BuildPageMetadataOptions = {
   path: string;
   keywords?: string | string[];
   ogImage?: string;
+  ogImageSize?: { width: number; height: number };
   ogType?: "website" | "article";
   noIndex?: boolean;
   publishedTime?: string;
@@ -70,6 +71,7 @@ export function buildPageMetadata({
   path,
   keywords,
   ogImage = DEFAULT_OG_IMAGE,
+  ogImageSize = { width: 1200, height: 630 },
   ogType = "website",
   noIndex = false,
   publishedTime,
@@ -96,7 +98,7 @@ export function buildPageMetadata({
       siteName: SITE_NAME,
       locale: "ar_KW",
       type: ogType,
-      images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
+      images: [{ url: ogImage, ...ogImageSize, alt: title }],
       ...(publishedTime ? { publishedTime } : {}),
       ...(modifiedTime ? { modifiedTime } : {}),
     },

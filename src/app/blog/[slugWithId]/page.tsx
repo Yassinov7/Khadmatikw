@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, CalendarDays, Clock3, MessageCircle } from "lucide-react";
 import { getAllBlogPostIds, getBlogPostById } from "@/lib/api";
-import { slugify } from "@/utils/slugify";
+import { decodeRouteSlug, slugify } from "@/utils/slugify";
 import { JsonLd } from "@/components/JsonLd";
 import { absoluteUrl, articleJsonLd, breadcrumbJsonLd, buildPageMetadata, webPageJsonLd } from "@/lib/seo";
 
@@ -55,7 +55,7 @@ export default async function BlogPostPage(props: { params: Promise<{ slugWithId
   const post = await getBlogPostById(id);
   if (!post) notFound();
   const path = articlePath(post.title, post.id);
-  if (slugWithId !== path.replace("/blog/", "")) permanentRedirect(encodeURI(path));
+  if (decodeRouteSlug(slugWithId) !== path.replace("/blog/", "")) permanentRedirect(encodeURI(path));
   const url = absoluteUrl(path);
   const description = toPlainText(post.content).slice(0, 160);
   const titleText = post.title.toLowerCase();

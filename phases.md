@@ -1,4 +1,7 @@
 Phases of deleopment 
+
+> Current rebuild contract: follow [CONTENT_REBUILD_PLAN.md](CONTENT_REBUILD_PLAN.md). New editorial/SEO content must remain separate from Supabase-managed record content; each page needs an approved GSC-backed content and design brief before implementation.
+
 phase 1: 
 I have a website with:
 - Static pages.
@@ -58,4 +61,20 @@ Include:
 - Root-cause review found an earlier workaround had removed `generateStaticParams` from products, offers, and articles because local Supabase DNS was blocked. This shifted detail rendering to visitor-time Supabase requests. Restored deployment-time generation with 10-minute revalidation, while retaining encoded Arabic redirects. `npx tsc --noEmit` passes; full static build requires Vercel’s working Supabase connection. This corrective change is not deployed yet.
 - **Exit criteria still open:** deploy changes; verify live status/canonical/internal-link/sitemap agreement for each route family; verify the legacy redirect; then validate only the corrected GSC issue groups.
 
+### Phase 1 follow-up on 3 December 2026
+
+The owner rolled production back to `77d31a9`. Testing with the same four local catalog records reproduced the blank details on `0ea7a3c` even with a successful database lookup. Commit `d5985ac` introduced a comparison between the incoming URL-encoded Arabic slug and the plain Arabic record slug. The newer code now decodes that incoming segment before deciding whether to redirect.
+
+| Local production build | Two Spider products, one offer and one article |
+| --- | --- |
+| Rollback commit `77d31a9` | All four returned 200 with the expected heading and body. |
+| Pre-fix commit `0ea7a3c` | All four returned 308 pointing back to the requested URL. |
+| Patched working tree | All four catalog card links returned 200 with the expected heading and body. Old aliases redirected once, including Spider product 40 to 45. Missing IDs returned 404 in all three families. |
+
+The tests used a local catalog and the installed Next.js 15.3.3. The lockfile specifies 15.3.8. The next verification is a deployment preview with the locked dependencies and production catalog. Run `node scripts/check-detail-pages.mjs <preview-origin>` to follow a published card in each catalog.
+
 Detailed issue categories, inspected examples, route inventory, and later phase scope are recorded in [VISITOR_PAGE_SEO_UX_ROADMAP.md](VISITOR_PAGE_SEO_UX_ROADMAP.md).
+
+## Phase 2 - content destinations (started 3 December 2026)
+
+The first delivery turns product record 4 into the primary TV-installation page. Search Console recorded 206 Kuwait-mobile impressions and no clicks for the leading TV-installation query variants from 3-30 November, with the homepage serving as the landing page. The new page keeps the existing indexed URL and receives links from the homepage, catalog, service menu and satellite page. See the roadmap for the content and measurement decisions.

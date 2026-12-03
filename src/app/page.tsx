@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowLeft, Camera, Code2, MessageCircle, SatelliteDish, Tv, Wifi } from "lucide-react";
@@ -7,6 +6,8 @@ import { ProductCard } from "@/components/ProductCard";
 import BlogCard from "@/components/BlogCard";
 import { supabase } from "@/lib/supabase";
 import { buildPageMetadata, localBusinessJsonLd, webPageJsonLd } from "@/lib/seo";
+import { TV_INSTALLATION_PATH } from "@/lib/tv-installation";
+import { HomeBannerCarousel } from "@/components/HomeBannerCarousel";
 
 export const revalidate = 3600;
 
@@ -18,7 +19,8 @@ export const metadata: Metadata = buildPageMetadata({
 
 const categories = [
   { label: "الإنترنت والواي فاي", detail: "تقوية التغطية وحلول الاتصال للبيت والمكتب", href: "/internet-services", icon: Wifi, color: "bg-sky-50 text-sky-700" },
-  { label: "الستلايت والتلفزيون", detail: "تركيب وصيانة الستلايت والشاشات والرسيفرات", href: "/satellite-service", icon: SatelliteDish, color: "bg-amber-50 text-amber-700" },
+  { label: "الستلايت والرسيفر", detail: "تركيب الطبق وضبط الإشارة والقنوات", href: "/satellite-service", icon: SatelliteDish, color: "bg-amber-50 text-amber-700" },
+  { label: "تركيب التلفزيون والستاند", detail: "حامل جداري أو ستاند أرضي لشاشتك", href: TV_INSTALLATION_PATH, icon: Tv, color: "bg-stone-100 text-stone-700" },
   { label: "الكاميرات والإنتركم", detail: "حلول مراقبة واتصال للمنازل والمنشآت", href: "/camera-service", icon: Camera, color: "bg-violet-50 text-violet-700" },
   { label: "اشتراكات IPTV", detail: "تعرّف على الاشتراكات والأجهزة المتاحة", href: "/iptv/berlin", icon: Tv, color: "bg-rose-50 text-rose-700" },
   { label: "الخدمات الرقمية", detail: "تصميم المواقع والتطبيقات والحلول البرمجية", href: "/web-design", icon: Code2, color: "bg-emerald-50 text-emerald-700" },
@@ -40,39 +42,14 @@ export default async function HomePage() {
         description: "خدمات الإنترنت والستلايت والكاميرات والإنتركم في الكويت.",
         url: "https://www.satellitealrajaa.com/",
       })]} />
-      <section className="relative isolate grid min-h-[570px] items-center gap-10 overflow-hidden rounded-[2rem] bg-[#102b3a] px-6 py-10 text-white shadow-2xl shadow-slate-900/15 sm:px-10 lg:grid-cols-[1.05fr_0.95fr] lg:px-14">
-        <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_90%_10%,rgba(49,190,183,0.3),transparent_38%),radial-gradient(ellipse_at_12%_88%,rgba(230,170,72,0.18),transparent_38%),linear-gradient(128deg,#0d2632,#164251_57%,#102b3a)]" />
-        <div className="absolute -left-28 top-12 -z-10 h-72 w-72 rounded-full border border-white/10" />
-        <div className="absolute -left-12 top-28 -z-10 h-40 w-40 rounded-full border border-white/10" />
-        <div>
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm text-sky-100"><span className="h-2 w-2 rounded-full bg-emerald-300" />ستلايت الرجاء · خدمات فنية في الكويت</span>
-          <h1 className="mt-6 text-4xl font-black leading-[1.4] sm:text-5xl">فني ستلايت وفني إنترنت<span className="block text-amber-300">لخدمة بيتك في الكويت</span></h1>
-          <p className="mt-5 max-w-xl text-base leading-8 text-slate-200 sm:text-lg">تحتاج تركيب ستلايت، تصليح إشارة، تركيب تلفزيون أو فني إنترنت؟ اختر الخدمة المناسبة وأرسل لنا المنطقة ووصف احتياجك.</p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-14 items-center justify-center gap-2 rounded-2xl bg-emerald-400 px-6 font-bold text-slate-950"><MessageCircle size={19} /> اسألنا عبر واتساب <ArrowLeft size={17} /></a>
-            <a href="tel:96550266068" className="inline-flex min-h-14 items-center justify-center rounded-2xl border border-white/25 px-6 font-semibold text-white">اتصل 50266068</a>
-          </div>
-          <p className="mt-6 text-sm text-slate-300">تواصل مباشر · تغطية داخل الكويت · شرح واضح قبل البدء</p>
-        </div>
-        <div className="relative mx-auto w-full max-w-[540px] lg:py-8">
-          <div className="absolute -inset-3 rounded-[2rem] border border-white/15 lg:-inset-1 lg:rotate-3" />
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[1.6rem] border border-white/15 bg-slate-800 shadow-2xl">
-            <Image src="/sattech/internet/internet-illusion1.jpg" alt="فني ستلايت وتجهيزات التلفزيون في الكويت" fill priority sizes="(max-width: 1024px) 90vw, 540px" className="object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0c222d]/90 via-transparent to-transparent" />
-            <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-3 rounded-2xl border border-white/15 bg-slate-950/65 p-4 backdrop-blur">
-              <div><p className="font-bold">تركيب وصيانة باهتمام بالتفاصيل</p><p className="mt-1 text-sm text-slate-200">ستلايت · شاشات · واي فاي</p></div>
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-amber-300 text-slate-950"><SatelliteDish size={22} /></span>
-            </div>
-          </div>
-        </div>
-      </section>
+      <HomeBannerCarousel whatsapp={whatsapp} />
 
       <section className="py-14 sm:py-20">
         <div className="mb-7">
           <p className="text-sm font-bold text-teal-700">خدماتنا</p>
           <h2 className="mt-2 text-2xl font-black sm:text-3xl">ما الخدمة التي تبحث عنها؟</h2>
         </div>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {categories.map(({ label, detail, href, icon: Icon, color }) => (
             <Link key={href} href={href} className="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-teal-200 hover:shadow-lg">
               <span className={"grid h-12 w-12 place-items-center rounded-2xl " + color}><Icon size={23} /></span>
@@ -89,13 +66,10 @@ export default async function HomePage() {
           <span className="grid h-12 w-12 place-items-center rounded-2xl bg-amber-50 text-amber-700"><SatelliteDish size={24} /></span>
           <h2 className="mt-5 text-2xl font-black">فني ستلايت وتركيب تلفزيون في الكويت</h2>
           <p className="mt-3 leading-8 text-slate-600">لتركيب الستلايت أو ضبط الإشارة أو تصليح الاستقبال، وضّح لنا العطل وموقعك. ونساعدك أيضاً في تركيب التلفزيون والستاند واختيار مكان التثبيت المناسب.</p>
-          <div className="mt-5 flex flex-wrap gap-2 text-sm font-semibold text-slate-700">
-            <span className="rounded-full bg-slate-100 px-3 py-2">فني ستلايت</span>
-            <span className="rounded-full bg-slate-100 px-3 py-2">تركيب ستلايت الكويت</span>
-            <span className="rounded-full bg-slate-100 px-3 py-2">تركيب ستاند تلفزيون</span>
-            <span className="rounded-full bg-slate-100 px-3 py-2">تصليح تلفزيون</span>
+          <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3 font-bold text-teal-800">
+            <Link href="/satellite-service" className="underline underline-offset-4">تركيب وصيانة الستلايت</Link>
+            <Link href={TV_INSTALLATION_PATH} className="underline underline-offset-4">تركيب ستاند التلفزيون</Link>
           </div>
-          <Link href="/satellite-service" className="mt-6 inline-flex items-center gap-2 font-bold text-teal-800">تفاصيل خدمة الستلايت والتلفزيون <ArrowLeft size={17} /></Link>
         </article>
         <article className="rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
           <span className="grid h-12 w-12 place-items-center rounded-2xl bg-sky-50 text-sky-700"><Wifi size={24} /></span>

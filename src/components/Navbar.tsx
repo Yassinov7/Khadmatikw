@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { SearchComponent } from "./SearchComponent";
+import { TV_INSTALLATION_PATH } from "@/lib/tv-installation";
 
 type MenuCategoryId = "football" | "iptv" | "webDev" | "services";
 type MenuItem = { label: string; href: string };
@@ -62,6 +63,7 @@ const DEV_LINKS = [
 
 const SERVICE_LINKS = [
   { label: "الستلايت", href: "/satellite-service" },
+  { label: "تركيب تلفزيون وستاند", href: TV_INSTALLATION_PATH },
   { label: "الكاميرات", href: "/camera-service" },
   { label: "الانتركم", href: "/intercom-service" },
   { label: "خدمات الإنترنت", href: "/internet-services" },

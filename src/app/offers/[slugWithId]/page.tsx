@@ -2,7 +2,7 @@
 import { notFound, permanentRedirect } from "next/navigation";
 import { getAllOfferIds, getOfferById } from "@/lib/api";
 import type { Metadata } from "next";
-import { slugify } from "@/utils/slugify";
+import { decodeRouteSlug, slugify } from "@/utils/slugify";
 import OfferDetailsClient from "@/components/offer/OfferDetailsClient";
 import { supabase } from "@/lib/supabase";
 import { JsonLd } from "@/components/JsonLd";
@@ -61,7 +61,7 @@ export default async function OfferPage(props: { params: Promise<{ slugWithId: s
     if (!offer) notFound();
     const canonicalSlug = `${slugify(offer.title)}-${offer.id}`;
     const isExpired = Boolean(offer.end_date && new Date(offer.end_date) < new Date());
-    if (slugWithId !== canonicalSlug) permanentRedirect(encodeURI(`/offers/${canonicalSlug}`));
+    if (decodeRouteSlug(slugWithId) !== canonicalSlug) permanentRedirect(encodeURI(`/offers/${canonicalSlug}`));
 
     // Fetch related offers (same product category or random if no category)
     let relatedOffers = [];

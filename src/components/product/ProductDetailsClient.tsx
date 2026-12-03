@@ -18,7 +18,7 @@ export default function ProductDetailsClient({ product, relatedProducts }: { pro
       <div className="flex flex-col justify-center p-6 md:p-10 lg:p-12">
         {product.category?.name && <Link href="/products" className="mb-4 w-fit rounded-full bg-emerald-50 px-4 py-2 text-sm font-bold text-emerald-800">{product.category.name}</Link>}
         <h1 className="text-3xl font-black leading-tight text-slate-950 md:text-5xl">{product.name}</h1>
-        {price !== undefined && <div className="mt-5 flex items-baseline gap-3"><span className="text-2xl font-black text-emerald-800">{price} د.ك</span>{product.on_sale && product.price && <del className="text-slate-400">{product.price} د.ك</del>}</div>}
+        {/* {price !== undefined && <div className="mt-5 flex items-baseline gap-3"><span className="text-2xl font-black text-emerald-800">{price} د.ك</span>{product.on_sale && product.price && <del className="text-slate-400">{product.price} د.ك</del>}</div>} */}
         <div className="mt-6 whitespace-pre-line text-base leading-8 text-slate-600">
           {product.description?.trim() || "تواصل معنا لمعرفة تفاصيل هذا المنتج، مدى توفره، ومدى ملاءمته لجهازك قبل الطلب."}
         </div>

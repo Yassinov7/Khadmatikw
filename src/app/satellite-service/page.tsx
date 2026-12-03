@@ -3,6 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, Check, MessageCircle, Phone, SatelliteDish, Tv, Wrench } from "lucide-react";
 import { PageSeoSchemas } from "@/components/PageSeoSchemas";
+import { buildPageMetadata } from "@/lib/seo";
+import { TV_INSTALLATION_PATH } from "@/lib/tv-installation";
 
 const faqs = [
   {
@@ -23,34 +25,13 @@ const faqs = [
   },
 ];
 
-export const metadata: Metadata = {
-  title: "فني ستلايت الكويت | تركيب وصيانة ستلايت وشاشات",
-  description:
-    "تواصل مع فني ستلايت في الكويت لتركيب الستلايت وضبط الإشارة وصيانة الرسيفر وتركيب التلفزيون والستاند. أرسل المنطقة وتفاصيل الخدمة عبر واتساب.",
-  keywords: [
-    "فني تركيب تلفزيون",
-    "تركيب ستاند تلفزيون هندي",
-    "فني تركيب ستاند تلفزيون",
-    "فني ستلايت",
-    "صيانة ستلايت الكويت",
-    "فني ستلايت",
-    "فني ستلايت الكويت",
-    "تركيب ستلايت الكويت",
-    "تصليح ستلايت",
-    "تركيب تلفزيون",
-    "تركيب ستاند تلفزيون",
-    "برمجة تلفزيون",
-    "تركيب رسيفر",
-  ],
-  alternates: { canonical: "https://www.satellitealrajaa.com/satellite-service" },
-  openGraph: {
-    title: "فني ستلايت الكويت | ستلايت الرجاء",
-    description: "خدمات تركيب وصيانة الستلايت والرسيفر والشاشات في الكويت.",
-    url: "https://www.satellitealrajaa.com/satellite-service",
-    type: "website",
-    images: ["/satellite-service-og.jpg"],
-  },
-};
+const description = "فني ستلايت في الكويت لتركيب الأطباق وضبط الإشارة وبرمجة الرسيفر. إذا اختفت القنوات أو تقطعت الصورة، أرسل المنطقة ووصف العطل للاستفسار عن الصيانة.";
+export const metadata: Metadata = buildPageMetadata({
+  title: "فني ستلايت في الكويت لتركيب الأطباق وتصليح الإشارة",
+  description,
+  path: "/satellite-service",
+  ogImage: "/satellite-service-og.jpg",
+});
 
 export default function SatelliteServicePage() {
   const message = encodeURIComponent("السلام عليكم، أحتاج فني ستلايت في الكويت. المنطقة: ");
@@ -60,19 +41,16 @@ export default function SatelliteServicePage() {
       icon: SatelliteDish,
       title: "تركيب وصيانة الستلايت",
       body: "تركيب الطبق وضبط اتجاهه، معالجة ضعف استقبال الإشارة، وفحص التوصيلات عند وجود تقطيع أو انقطاع.",
-      terms: "فني ستلايت · تركيب ستلايت · تصليح ستلايت",
     },
     {
       icon: Tv,
-      title: "تركيب تلفزيون وستاند",
-      body: "استفسر عن تثبيت الشاشة والستاند في المكان الذي تختاره. أرسل مقاس الشاشة وصورة للموقع لتوضيح المطلوب.",
-      terms: "تركيب تلفزيون · تركيب ستاند تلفزيون · فني تركيب تلفزيون",
+      title: "توزيع الإشارة داخل البيت",
+      body: "إذا كانت القنوات تعمل في غرفة وتنقطع في أخرى، اذكر عدد نقاط التلفزيون المتأثرة. تساعد المقارنة بين الغرف على تحديد ما يحتاج إلى فحص.",
     },
     {
       icon: Wrench,
       title: "تركيب وبرمجة الرسيفر",
       body: "مساعدة في توصيل الرسيفر وضبط الإعدادات والقنوات. اذكر نوع الجهاز وما تحتاجه عند التواصل.",
-      terms: "تركيب رسيفر · برمجة تلفزيون · ضبط القنوات",
     },
   ];
 
@@ -80,7 +58,7 @@ export default function SatelliteServicePage() {
     <>
       <PageSeoSchemas
         serviceName="فني ستلايت في الكويت"
-        serviceDescription="تركيب وصيانة الستلايت والرسيفر، وضبط الإشارة، وتركيب التلفزيون والستاند في الكويت."
+        serviceDescription={description}
         path="/satellite-service"
         faqs={faqs}
       />
@@ -89,9 +67,9 @@ export default function SatelliteServicePage() {
           <div className="pointer-events-none absolute -left-20 -top-16 h-72 w-72 rounded-full border border-amber-900/10" />
           <div>
             <p className="inline-flex border-b border-amber-700/30 pb-2 text-sm font-bold tracking-wide text-amber-800">ستلايت الرجاء / خدمات الستلايت</p>
-            <h1 className="mt-5 max-w-xl text-4xl font-black leading-[1.4] sm:text-5xl">فني ستلايت في الكويت<span className="block text-teal-800">تركيب وصيانة وتلفزيون</span></h1>
+            <h1 className="mt-5 max-w-xl text-4xl font-black leading-[1.4] sm:text-5xl">فني ستلايت في الكويت <span className="block text-teal-800">لتركيب الأطباق وضبط الإشارة</span></h1>
             <p className="mt-4 max-w-xl text-base leading-8 text-slate-700 sm:text-lg">
-              تحتاج تركيب ستلايت، تصليح الإشارة، تركيب تلفزيون أو برمجة رسيفر؟ أرسل لنا المنطقة ووصف الخدمة لنوضح لك الخطوة التالية.
+              تظهر رسالة «لا توجد إشارة» أو تختفي بعض القنوات؟ أخبرنا بما يظهر على الشاشة ونوع الرسيفر والمنطقة. ولتركيب طبق جديد، اذكر عدد الغرف التي تريد توصيلها.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-14 items-center justify-center gap-2 rounded-2xl bg-emerald-400 px-6 font-bold text-slate-950"><MessageCircle size={19} /> اطلب فني ستلايت عبر واتساب</a>
@@ -114,12 +92,11 @@ export default function SatelliteServicePage() {
           <p className="text-sm font-bold text-teal-700">خدمات الستلايت والتلفزيون</p>
           <h2 className="mt-2 text-2xl font-black sm:text-3xl">اختر الخدمة التي تحتاجها</h2>
           <div className="mt-7 grid gap-4 lg:grid-cols-3">
-            {services.map(({ icon: Icon, title, body, terms }) => (
+            {services.map(({ icon: Icon, title, body }) => (
               <article key={title} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
                 <span className="grid h-12 w-12 place-items-center rounded-2xl bg-amber-50 text-amber-700"><Icon size={24} /></span>
                 <h3 className="mt-5 text-xl font-extrabold">{title}</h3>
                 <p className="mt-3 leading-7 text-slate-600">{body}</p>
-                <p className="mt-4 border-t border-slate-100 pt-4 text-sm leading-6 text-slate-500">{terms}</p>
               </article>
             ))}
           </div>
@@ -147,6 +124,7 @@ export default function SatelliteServicePage() {
               <p className="mt-3 leading-7 text-slate-600">
                 عند طلب تركيب تلفزيون أو ستاند تلفزيون، أرسل مقاس الشاشة وصورة للجدار أو مكان التثبيت، مع توضيح إن كان الستاند متوفراً. اسألنا عن نوع التركيب والخطوة المطلوبة قبل حجز الخدمة.
               </p>
+              <Link href={TV_INSTALLATION_PATH} className="mt-4 inline-flex items-center gap-2 font-bold text-teal-800 underline underline-offset-4">تفاصيل تركيب التلفزيون والستاند <ArrowLeft size={16} /></Link>
             </article>
           </div>
         </section>

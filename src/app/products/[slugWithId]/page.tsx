@@ -1,8 +1,10 @@
 import { notFound, permanentRedirect } from "next/navigation";
 import { getAllProductIds, getProductById } from "@/lib/api";
 import type { Metadata } from "next";
-import { slugify } from "@/utils/slugify";
+import { decodeRouteSlug, slugify } from "@/utils/slugify";
 import ProductDetailsClient from "@/components/product/ProductDetailsClient";
+import TvInstallationService from "@/components/product/TvInstallationService";
+import { TV_INSTALLATION_DESCRIPTION, TV_INSTALLATION_ID, TV_INSTALLATION_IMAGE, TV_INSTALLATION_TITLE } from "@/lib/tv-installation";
 import { supabase } from "@/lib/supabase";
 import { JsonLd } from "@/components/JsonLd";
 import { absoluteUrl, buildPageMetadata, productJsonLd, breadcrumbJsonLd, webPageJsonLd } from "@/lib/seo";
@@ -34,6 +36,16 @@ export async function generateMetadata(
   if (!product) return {};
   const canonicalSlug = `${slugify(product.name)}-${product.id}`;
 
+  if (product.id === TV_INSTALLATION_ID) {
+    return buildPageMetadata({
+      title: TV_INSTALLATION_TITLE,
+      description: TV_INSTALLATION_DESCRIPTION,
+      path: `/products/${canonicalSlug}`,
+      ogImage: absoluteUrl(TV_INSTALLATION_IMAGE),
+      ogImageSize: { width: 1536, height: 1024 },
+    });
+  }
+
   const description = product.description
     ? product.description.substring(0, 160)
     : "خدمة فنية مقدمة من ستلايت الرجاء في الكويت.";
@@ -59,7 +71,10 @@ export async function generateStaticParams() {
 // Render the selected product and its supporting catalog links.
 export default async function ProductPage(props: { params: Promise<{ slugWithId: string }> }) {
   const { slugWithId } = await props.params;
-  const legacyDestination = LEGACY_PRODUCT_REDIRECTS[slugWithId];
+  const requestedSlug = decodeRouteSlug(slugWithId);
+  const legacyDestination = Object.hasOwn(LEGACY_PRODUCT_REDIRECTS, requestedSlug)
+    ? LEGACY_PRODUCT_REDIRECTS[requestedSlug]
+    : undefined;
   if (legacyDestination) permanentRedirect(encodeURI(legacyDestination));
 
   const id = extractId(slugWithId);
@@ -68,7 +83,10 @@ export default async function ProductPage(props: { params: Promise<{ slugWithId:
   const product = await getProductById(id);
   if (!product) notFound();
   const canonicalSlug = `${slugify(product.name)}-${product.id}`;
-  if (slugWithId !== canonicalSlug) permanentRedirect(encodeURI(`/products/${canonicalSlug}`));
+  if (requestedSlug !== canonicalSlug) permanentRedirect(encodeURI(`/products/${canonicalSlug}`));
+  if (product.id === TV_INSTALLATION_ID) {
+    return <TvInstallationService product={product} path={`/products/${canonicalSlug}`} />;
+  }
 
   // Fetch related products (same category or random if no category)
   let relatedProducts = [];
