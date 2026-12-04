@@ -58,16 +58,55 @@ body.drawer-open {
 
 /* Mobile nav drawer */
 .drawer-backdrop {
-  @apply fixed inset-0 z-[10000] bg-black/50 backdrop-blur-[2px] md:hidden;
+  @apply fixed inset-0 z-[10000] bg-slate-950/60 backdrop-blur-sm lg:hidden;
   animation: fade-in 0.2s ease-out;
 }
 
 .drawer-panel {
   @apply fixed top-0 right-0 bottom-0 z-[10001] w-[min(22rem,92vw)] max-w-full;
-  @apply bg-white shadow-2xl flex flex-col border-l border-gray-100 md:hidden;
+  @apply flex flex-col border-l border-slate-200 bg-[#f8faf9] shadow-2xl lg:hidden;
   animation: slide-in-rtl 0.25s ease-out;
   max-height: 100dvh;
   overflow: hidden;
+}
+
+.skip-link {
+  @apply fixed right-4 top-3 z-[20000] -translate-y-24 rounded-xl bg-[#102b3a] px-4 py-3 text-sm font-bold text-white shadow-xl transition-transform;
+}
+
+.skip-link:focus {
+  @apply translate-y-0 outline-none ring-2 ring-amber-300 ring-offset-2;
+}
+
+.header-link {
+  @apply inline-flex min-h-11 items-center gap-1.5 rounded-xl px-3 text-sm font-bold text-slate-700 transition hover:bg-slate-100 hover:text-[#102b3a];
+}
+
+.header-link-active {
+  @apply bg-[#e8f2f0] text-[#0f5d5a];
+}
+
+.header-icon-button {
+  @apply inline-grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-slate-200 bg-white text-slate-700 shadow-sm transition hover:border-slate-300 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700;
+}
+
+.footer-social {
+  @apply inline-grid h-11 w-11 place-items-center rounded-xl border border-white/10 bg-white/5 text-slate-200 transition hover:-translate-y-0.5 hover:border-emerald-300/40 hover:bg-emerald-400 hover:text-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300;
+}
+
+#main-content:focus {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer-panel,
+  .drawer-backdrop {
+    animation: none;
+  }
+
+  html:focus-within {
+    scroll-behavior: auto;
+  }
 }
 
 @keyframes slide-in-rtl {

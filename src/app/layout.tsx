@@ -22,9 +22,6 @@ export const metadata: Metadata = {
   },
   description: "خدمات الإنترنت المنزلية والمكاتب في الكويت: مقوي Wi‑Fi، تركيب احترافي، اختيار أفضل باقات الإنترنت، ودعم فني مباشر.",
   keywords: ["خدمات الإنترنت الكويت", "مقوي Wi‑Fi", "أفضل باقات الإنترنت", "تركيب شبكات", "ستلايت الرجاء"],
-  alternates: {
-    canonical: `${SITE_URL}/`,
-  },
   robots: DEFAULT_ROBOTS,
   openGraph: {
     title: "ستلايت الرجاء | خدمات الإنترنت والWi‑Fi في الكويت",
@@ -79,18 +76,17 @@ gtag('js', new Date());`,
         <link rel="apple-touch-icon" href="/icon-192x192.png" sizes="192x192" />
         <link rel="apple-touch-icon" href="/icon-512x512.png" sizes="512x512" />
       </head>
-      <body className="antialiased bg-background min-h-screen flex flex-col overflow-x-hidden"
+      <body className="min-h-screen overflow-x-hidden bg-[#f7f8f7] antialiased"
         style={{ fontFamily: "'Noto Kufi Arabic', sans-serif" }}>
         <JsonLd data={[organizationJsonLd(), webSiteJsonLd()]} />
         <ContactAnalytics />
-        <header id="site-header" className="sticky top-0 z-[100] w-full shadow-sm">
+        <a href="#main-content" className="skip-link">انتقل إلى المحتوى</a>
+        <div className="flex min-h-screen flex-col">
           <Navbar />
-        </header>
-        <main className="flex-1 container mx-auto px-4 sm:px-6 pb-20 md:pb-10 overflow-visible pt-4 sm:pt-6">
-          {children}
-          <FloatingContact />
-        </main>
-        <Footer />
+          <main id="main-content" className="min-w-0 flex-1 overflow-visible" tabIndex={-1}>{children}</main>
+          <Footer />
+        </div>
+        <FloatingContact />
       </body>
     </html>
   );

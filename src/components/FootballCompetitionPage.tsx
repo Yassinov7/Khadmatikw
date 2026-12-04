@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, CalendarDays, CircleHelp, MessageCircle, Trophy } from "lucide-react";
+import { ArrowLeft, CalendarDays, CheckCircle2, CircleHelp, MessageCircle, MonitorSmartphone, Router, ShieldCheck, Trophy } from "lucide-react";
 import { JsonLd } from "@/components/JsonLd";
 import { absoluteUrl, breadcrumbJsonLd, webPageJsonLd } from "@/lib/seo";
 
@@ -49,6 +49,34 @@ export function FootballCompetitionPage({ competition: c }: { competition: Compe
         <div className="space-y-4">{c.paragraphs.map((p, i) => <article key={p} className={`rounded-2xl border border-slate-200 p-6 ${i === 0 ? "bg-white shadow-sm" : "bg-transparent"}`}><div className="mb-3 flex items-center gap-2 text-sm font-bold" style={{ color: c.deep }}>{i === 0 ? <CalendarDays size={17}/> : <CircleHelp size={17}/>} {i === 0 ? "قبل يوم المباراة" : "اسأل قبل الاشتراك"}</div><p className="leading-8 text-slate-700">{p}</p></article>)}</div>
       </div>
       <div className="mt-12 flex flex-col justify-between gap-5 rounded-3xl p-7 text-white md:flex-row md:items-center md:p-10" style={{ backgroundColor: c.deep }}><div><h2 className="text-2xl font-black">تبحث عن بطولة أخرى؟</h2><p className="mt-2 text-slate-300">افتح دليل البطولات أو اسأل عن التوفر الحالي عبر واتساب.</p></div><Link href="/football" className="inline-flex items-center gap-2 rounded-xl px-5 py-3 font-bold text-slate-950" style={{ backgroundColor: c.accent }}>كل الدوريات والبطولات <ArrowLeft size={18}/></Link></div>
+      <div className="mt-12 grid gap-5 md:grid-cols-3">
+        <article className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+          <MonitorSmartphone className="mb-4" style={{ color: c.deep }} aria-hidden="true" />
+          <h2 className="text-xl font-black">حدد جهاز المشاهدة</h2>
+          <p className="mt-3 leading-7 text-slate-600">اذكر إن كنت تستخدم تلفزيونًا ذكيًا أو جهاز Android TV أو رسيفرًا، لأن التوافق وطريقة الإعداد لا يتطابقان بين الأجهزة.</p>
+        </article>
+        <article className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+          <Router className="mb-4" style={{ color: c.deep }} aria-hidden="true" />
+          <h2 className="text-xl font-black">افحص الاتصال أولًا</h2>
+          <p className="mt-3 leading-7 text-slate-600">استقرار الإنترنت والواي فاي أهم من رقم السرعة وحده. أرسل نوع الاتصال ومكان الجهاز إذا كانت المشاهدة تتقطع.</p>
+        </article>
+        <article className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+          <ShieldCheck className="mb-4" style={{ color: c.deep }} aria-hidden="true" />
+          <h2 className="text-xl font-black">تحقق قبل الاشتراك</h2>
+          <p className="mt-3 leading-7 text-slate-600">توافر البطولة والقنوات وحقوق العرض قد يتغير. نؤكد الخيار المتاح والتوافق وقت الطلب ولا نَعِد بجدول أو قناة غير متحقق منها.</p>
+        </article>
+      </div>
+      <section className="mt-12 rounded-[2rem] border border-slate-200 bg-white p-7 md:p-10" aria-labelledby="competition-faq">
+        <p className="font-bold" style={{ color: c.deep }}>قبل أن تسأل عن {c.name}</p>
+        <h2 id="competition-faq" className="mt-2 text-2xl font-black md:text-3xl">إجابات واضحة قبل اختيار طريقة المشاهدة</h2>
+        <div className="mt-7 grid gap-4 lg:grid-cols-3">
+          {[
+            ["هل توفر هذه الصفحة بثًا مباشرًا؟", "لا. هذه صفحة إرشادية تساعدك على السؤال عن اشتراك متوافق لمشاهدة البطولة، وليست مشغل بث أو جدول مباريات."],
+            ["هل يمكن ضمان كل المباريات؟", "لا يُؤكد ذلك من اسم البطولة وحده. يجب التحقق من الباقة والقنوات المتاحة وحقوق العرض وقت الطلب."],
+            ["ما المعلومات المطلوبة؟", "نوع الجهاز، نوع اتصال الإنترنت، والبطولات التي تهمك. وإذا لديك اشتراك حالي فأرسل اسمه والمشكلة التي تواجهها."],
+          ].map(([question, answer]) => <article key={question} className="rounded-2xl bg-slate-50 p-5"><div className="flex items-start gap-3"><CheckCircle2 className="mt-1 shrink-0" size={18} style={{ color: c.deep }} aria-hidden="true" /><div><h3 className="font-black">{question}</h3><p className="mt-2 leading-7 text-slate-600">{answer}</p></div></div></article>)}
+        </div>
+      </section>
     </section>
   </main>
   </>;

@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, Camera, MessageCircle, Phone, ScanEye, ShieldCheck, Wrench } from "lucide-react";
 import { PageSeoSchemas } from "@/components/PageSeoSchemas";
+import { buildPageMetadata } from "@/lib/seo";
 
 const faqs = [
   {
@@ -23,10 +24,13 @@ const faqs = [
   },
 ];
 
-export const metadata: Metadata = {
+const description =
+  "استفسر عن تركيب كاميرات مراقبة في الكويت للمنازل والمكاتب. أرسل نوع الموقع والمداخل والمساحات المطلوبة، أو صف عطل النظام لطلب الصيانة.";
+
+export const metadata: Metadata = buildPageMetadata({
   title: "تركيب كاميرات مراقبة في الكويت | فني كاميرات",
-  description:
-    "استفسر عن تركيب كاميرات مراقبة في الكويت للمنازل والمكاتب. أرسل نوع الموقع والمداخل والمساحات المطلوبة، وتعرّف على خيارات الكاميرات والصيانة.",
+  description,
+  path: "/camera-service",
   keywords: [
     "تركيب كاميرات مراقبة",
     "تركيب كاميرات مراقبة الكويت",
@@ -36,15 +40,8 @@ export const metadata: Metadata = {
     "كاميرات IP",
     "صيانة كاميرات مراقبة",
   ],
-  alternates: { canonical: "https://www.satellitealrajaa.com/camera-service" },
-  openGraph: {
-    title: "تركيب كاميرات مراقبة في الكويت | ستلايت الرجاء",
-    description: "خدمات تركيب واستفسار عن كاميرات المراقبة وصيانتها في الكويت.",
-    url: "https://www.satellitealrajaa.com/camera-service",
-    images: ["/camera-service-og.jpg"],
-    type: "website",
-  },
-};
+  ogImage: "/camera-service-og.jpg",
+});
 
 export default function CameraServicePage() {
   const message = encodeURIComponent("السلام عليكم، أود الاستفسار عن تركيب كاميرات مراقبة. نوع الموقع والمنطقة: ");
@@ -53,11 +50,16 @@ export default function CameraServicePage() {
     <>
       <PageSeoSchemas
         serviceName="تركيب كاميرات مراقبة في الكويت"
-        serviceDescription="الاستفسار عن تركيب وصيانة كاميرات المراقبة للمنازل والمكاتب والمنشآت في الكويت."
+        serviceDescription={description}
         path="/camera-service"
         faqs={faqs}
       />
-      <main className="mx-auto max-w-7xl pb-16 text-slate-900">
+      <main data-contact-service="camera-service" className="mx-auto max-w-7xl pb-16 text-slate-900">
+        <nav aria-label="مسار التنقل" className="flex flex-wrap items-center gap-2 px-5 py-4 text-sm text-slate-600 sm:px-9 lg:px-14">
+          <Link href="/" className="font-semibold text-amber-900 underline-offset-4 hover:underline focus-visible:underline">الرئيسية</Link>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">كاميرات المراقبة</span>
+        </nav>
         <section className="grid overflow-hidden bg-[#202a2d] text-white lg:min-h-[550px] lg:grid-cols-[0.92fr_1.08fr]">
           <div className="relative order-2 min-h-[280px] sm:min-h-[420px] lg:order-1">
             <Image src="/sattech/hero-camera.png" alt="تركيب كاميرا مراقبة للموقع" fill priority sizes="(max-width: 1024px) 100vw, 55vw" className="object-cover" />
@@ -70,7 +72,7 @@ export default function CameraServicePage() {
             <p className="mt-5 max-w-xl text-base leading-8 text-slate-200">
               لمنزلك أو مكتبك أو محلك، يبدأ اختيار كاميرات المراقبة من معرفة المداخل والمساحات التي تريد متابعتها. شاركنا نوع الموقع وما تحتاج رؤيته، لنناقش عدد النقاط ونوع النظام وخيارات التركيب المتاحة.
             </p>
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <div data-contact-placement="service-hero" className="mt-7 flex flex-col gap-3 sm:flex-row">
               <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-14 items-center justify-center gap-2 bg-amber-300 px-6 font-bold text-slate-950 transition hover:bg-amber-200"><MessageCircle size={19} /> استفسر عن تركيب الكاميرات</a>
               <a href="tel:96550266068" className="inline-flex min-h-14 items-center justify-center gap-2 border border-white/25 px-6 font-bold text-white"><Phone size={18} /> 50266068</a>
             </div>
@@ -138,7 +140,7 @@ export default function CameraServicePage() {
           </div>
         </section>
 
-        <section className="flex flex-col justify-between gap-5 bg-[#202a2d] p-6 text-white sm:flex-row sm:items-center sm:p-9">
+        <section data-contact-placement="service-final-cta" className="flex flex-col justify-between gap-5 bg-[#202a2d] p-6 text-white sm:flex-row sm:items-center sm:p-9">
           <div><h2 className="text-2xl font-black">تحتاج فني كاميرات في الكويت؟</h2><p className="mt-2 text-slate-300">أرسل نوع الموقع والمساحات المطلوبة ونساعدك في متابعة الاستفسار.</p></div>
           <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 bg-amber-300 px-5 font-bold text-slate-950"><MessageCircle size={18} /> راسلنا على واتساب</a>
         </section>

@@ -1,103 +1,76 @@
 "use client";
-import Link from "next/link";
+
 import Image from "next/image";
-import { useState, useEffect, useRef } from "react";
-import {
-  Menu,
-  X,
-  Home,
-  Layers,
-  PhoneCall,
-  Blinds,
-  Tag,
-  ChevronDown,
-  Search,
-  Code,
-  PlusSquare,
-  Tv,
-  Trophy,
-} from "lucide-react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import {
+  BookOpen,
+  ChevronDown,
+  CircleHelp,
+  Home,
+  Layers3,
+  Menu,
+  MessageCircle,
+  Phone,
+  RadioTower,
+  Search,
+  ShieldCheck,
+  Sparkles,
+  Tv,
+  X,
+} from "lucide-react";
 import { SearchComponent } from "./SearchComponent";
 import { TV_INSTALLATION_PATH } from "@/lib/tv-installation";
 
-type MenuCategoryId = "football" | "iptv" | "webDev" | "services";
-type MenuItem = { label: string; href: string };
-type CategoryMenu = { id: MenuCategoryId; title: string; icon: typeof Trophy; items: MenuItem[] };
+type MenuId = "services" | "iptv" | "guides";
+type NavItem = { label: string; href: string; description?: string };
+type MenuGroup = { id: MenuId; label: string; icon: typeof Layers3; items: NavItem[] };
 
-const NAV_LINKS = [
+const primaryLinks = [
   { label: "الرئيسية", href: "/", icon: Home },
-  { label: "الخدمات", href: "/products", icon: Layers },
-  { label: "العروض", href: "/offers", icon: Tag },
-  { label: "المدونة", href: "/blog", icon: Blinds },
-  { label: "تواصل", href: "/contact", icon: PhoneCall },
+  { label: "المنتجات", href: "/products", icon: Layers3 },
+  { label: "العروض", href: "/offers", icon: Sparkles },
+  { label: "المدونة", href: "/blog", icon: BookOpen },
 ];
 
-const FOOTBALL_LINKS = [
-  { label: "كأس العالم", href: "/football" },
-  { label: "دوري أبطال أوروبا", href: "/football/champions-league" },
-  { label: "أبطال آسيا", href: "/football/afc-champions-league" },
-  { label: "الدوري الإنجليزي", href: "/football/premier-league" },
-  { label: "الدوري الإسباني", href: "/football/la-liga" },
-  { label: "الدوري الإيطالي", href: "/football/serie-a" },
-  { label: "الدوري الألماني", href: "/football/bundesliga" },
-  { label: "الدوري الكويتي", href: "/football/kuwait-league" },
-  { label: "الدوري السعودي", href: "/football/saudi-league" },
-  { label: "الدوري الإماراتي", href: "/football/uae-league" },
-  { label: "الدوري القطري", href: "/football/qatar-league" },
-];
-
-const IPTV_LINKS = [
-  { label: "اشتراك برلين", href: "/iptv/berlin" },
-  { label: "اشتراك سبايدر", href: "/iptv/spider" },
-  { label: "رسيفر الجني", href: "/iptv/genie" },
-  { label: "فلاش 4K", href: "/iptv/flash-4k" },
-];
-
-const DEV_LINKS = [
-  { label: "تصميم واجهات", href: "/web-design" },
-  { label: "تطبيقات ويب", href: "/web-applications" },
-  { label: "حلول برمجية", href: "/software-solutions" },
-  { label: "صيانة ودعم", href: "/additional-services" },
-];
-
-const SERVICE_LINKS = [
-  { label: "الستلايت", href: "/satellite-service" },
-  { label: "تركيب تلفزيون وستاند", href: TV_INSTALLATION_PATH },
-  { label: "الكاميرات", href: "/camera-service" },
-  { label: "الانتركم", href: "/intercom-service" },
-  { label: "خدمات الإنترنت", href: "/internet-services" },
-  { label: "مقوي اشارة وايفاي", href: "/internet-services/wifi-extender" },
-  { label: "مقوي سيرفيس", href: "/internet-services/maqwi-service" },
-  { label: "افضل انترنت", href: "/internet-services/best-internet" },
-  { label: "من نحن؟", href: "/who-is-alrajaa" },
-  { label: "الأسئلة الشائعة", href: "/faq" },
-];
-
-const CATEGORY_MENU: CategoryMenu[] = [
+const menuGroups: MenuGroup[] = [
   {
-    id: "football",
-    title: "كرة القدم",
-    icon: Trophy,
-    items: FOOTBALL_LINKS,
+    id: "services",
+    label: "الخدمات الفنية",
+    icon: RadioTower,
+    items: [
+      { label: "الستلايت والرسيفر", href: "/satellite-service", description: "تركيب وضبط الإشارة والصيانة" },
+      { label: "تركيب التلفزيون والستاند", href: TV_INSTALLATION_PATH, description: "تجهيز مكان الشاشة وتثبيتها" },
+      { label: "الإنترنت والواي فاي", href: "/internet-services", description: "فحص الشبكة وتحسين التغطية" },
+      { label: "كاميرات المراقبة", href: "/camera-service", description: "تخطيط نقاط الرؤية والتركيب" },
+      { label: "الإنتركم", href: "/intercom-service", description: "تركيب النظام وتشخيص الأعطال" },
+      { label: "خدمات إضافية", href: "/additional-services", description: "طلبات فنية وتقنية أخرى" },
+    ],
   },
   {
     id: "iptv",
-    title: "اشتراكات IPTV",
+    label: "IPTV والأجهزة",
     icon: Tv,
-    items: IPTV_LINKS,
+    items: [
+      { label: "اشتراك سبايدر", href: "/iptv/spider", description: "التفعيل والتجديد والدعم" },
+      { label: "رسيفر الجني", href: "/iptv/genie", description: "الموديل والإعداد والتوافق" },
+      { label: "اشتراك برلين", href: "/iptv/berlin", description: "الباقات وطريقة التشغيل" },
+      { label: "فلاش 4K", href: "/iptv/flash-4k", description: "التوافق والدقة والإعداد" },
+      { label: "كرة القدم والدوريات", href: "/football", description: "صفحات المشاهدة والمنافسات" },
+    ],
   },
   {
-    id: "webDev",
-    title: "خدمات برمجية",
-    icon: Code,
-    items: DEV_LINKS,
-  },
-  {
-    id: "services",
-    title: "خدمات إضافية",
-    icon: PlusSquare,
-    items: SERVICE_LINKS,
+    id: "guides",
+    label: "المزيد",
+    icon: CircleHelp,
+    items: [
+      { label: "من نحن", href: "/who-is-alrajaa", description: "تعرف إلى ستلايت الرجاء" },
+      { label: "الأسئلة الشائعة", href: "/faq", description: "إجابات قبل طلب الخدمة" },
+      { label: "تصميم وتطوير الويب", href: "/web-development-service", description: "خدمات المواقع والحلول الرقمية" },
+      { label: "حلول برمجية", href: "/software-solutions", description: "أنظمة وبرمجيات حسب الاحتياج" },
+    ],
   },
 ];
 
@@ -105,54 +78,44 @@ export function Navbar() {
   const pathname = usePathname();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [desktopMenu, setDesktopMenu] = useState<MenuId | null>(null);
+  const [mobileMenu, setMobileMenu] = useState<MenuId | null>("services");
   const [scrolled, setScrolled] = useState(false);
-  const [activeDropdown, setActiveDropdown] = useState<MenuCategoryId | null>(null);
-  const [expandedMobile, setExpandedMobile] = useState<Record<MenuCategoryId, boolean>>({
-    football: false,
-    iptv: false,
-    webDev: false,
-    services: false,
-  });
-
-  const navRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
   const drawerRef = useRef<HTMLElement>(null);
-  const menuTriggerRef = useRef<HTMLButtonElement>(null);
-  const wasDrawerOpenRef = useRef(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  const isActive = (href: string) => pathname === href || (href !== "/" && pathname.startsWith(href));
+  const groupActive = (group: MenuGroup) => group.items.some((item) => isActive(item.href));
+  const closeDrawer = () => setDrawerOpen(false);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 12);
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 10);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
-    document.body.classList.toggle("drawer-open", drawerOpen);
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setDrawerOpen(false);
-      }
-    };
-    if (drawerOpen) {
-      window.addEventListener("keydown", onKeyDown);
-    }
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [drawerOpen]);
+    setDrawerOpen(false);
+    setSearchOpen(false);
+    setDesktopMenu(null);
+  }, [pathname]);
 
   useEffect(() => {
-    if (!drawerOpen) {
-      if (wasDrawerOpenRef.current) menuTriggerRef.current?.focus();
-      wasDrawerOpenRef.current = false;
-      return;
-    }
+    document.body.classList.toggle("drawer-open", drawerOpen);
+    if (!drawerOpen) return;
 
-    wasDrawerOpenRef.current = true;
     const drawer = drawerRef.current;
-    const focusable = () => drawer?.querySelectorAll<HTMLElement>(
-      'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'
-    );
+    const focusable = () => drawer?.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])');
     window.setTimeout(() => focusable()?.[0]?.focus(), 0);
 
-    const trapFocus = (event: KeyboardEvent) => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        closeDrawer();
+        menuButtonRef.current?.focus();
+        return;
+      }
       if (event.key !== "Tab") return;
       const items = focusable();
       if (!items?.length) return;
@@ -166,245 +129,104 @@ export function Navbar() {
         first.focus();
       }
     };
-    document.addEventListener("keydown", trapFocus);
-    return () => document.removeEventListener("keydown", trapFocus);
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
   }, [drawerOpen]);
 
   useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (navRef.current && !navRef.current.contains(event.target as Node)) {
-        setActiveDropdown(null);
-      }
+    const onPointerDown = (event: MouseEvent) => {
+      if (headerRef.current && !headerRef.current.contains(event.target as Node)) setDesktopMenu(null);
     };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener("mousedown", onPointerDown);
+    return () => document.removeEventListener("mousedown", onPointerDown);
   }, []);
 
-  const isActive = (href: string) => pathname === href || (href !== "/" && pathname.startsWith(href));
-
-  const closeDrawerDeferred = () => window.setTimeout(() => setDrawerOpen(false), 0);
-  const toggleDropdown = (key: MenuCategoryId) => setActiveDropdown((current) => (current === key ? null : key));
-  const toggleMobileSection = (key: MenuCategoryId) => setExpandedMobile((current) => ({ ...current, [key]: !current[key] }));
-
-  const isAdminArea = pathname.startsWith("/admin") && pathname !== "/admin/login";
-  if (isAdminArea) return null;
+  if (pathname.startsWith("/admin")) return null;
 
   return (
-    <>
-      <header className={`w-full z-[9999] transition duration-300 ${scrolled ? "backdrop-blur bg-white/90 shadow-sm border-b border-slate-200" : "bg-transparent"}`}>
-        <div className="container mx-auto flex items-center justify-between gap-3 px-4 py-4">
-          <Link href="/" className="group flex items-center gap-3">
-            <div className="relative flex h-12 w-12 items-center justify-center rounded-3xl border border-slate-200 bg-gradient-to-br from-emerald-600 to-cyan-500 text-white shadow-lg shadow-cyan-500/10 transition-transform duration-300 group-hover:-translate-y-0.5">
-              <Image src="/logo.png" alt="شعار ستلايت الرجاء" width={38} height={38} className="rounded-2xl" priority />
-            </div>
-            <div className="flex flex-col leading-tight">
-              <span className="text-base font-black text-slate-900">ستلايت الرجاء</span>
-              <span className="text-xs text-slate-500">خدمات تقنية وفنية متكاملة</span>
-            </div>
-          </Link>
-
-          <div ref={navRef} className="relative hidden lg:flex flex-1 items-center justify-between gap-4">
-            <nav className="flex items-center gap-2 overflow-x-auto overflow-y-visible pb-1">
-              {NAV_LINKS.slice(0, 3).map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`nav-pill ${isActive(link.href) ? "nav-pill-active" : "nav-pill-inactive"}`}
-                >
-                  <link.icon size={16} className="text-secondary" />
-                  <span>{link.label}</span>
-                </Link>
-              ))}
-
-              {CATEGORY_MENU.map((menu) => (
-                <button
-                  key={menu.id}
-                  type="button"
-                  className={`nav-pill ${activeDropdown === menu.id ? "nav-pill-active" : "nav-pill-inactive"}`}
-                  onClick={(event) => {
-                    event.stopPropagation();
-                    toggleDropdown(menu.id);
-                  }}
-                  aria-expanded={activeDropdown === menu.id}
-                >
-                  <menu.icon size={16} className="text-secondary" />
-                  <span>{menu.title}</span>
-                  <ChevronDown size={14} className={`text-slate-500 transition-transform ${activeDropdown === menu.id ? "rotate-180" : ""}`} />
-                </button>
-              ))}
-            </nav>
-
-            {activeDropdown && (
-              <div className="absolute left-0 top-full right-0 z-[99999] mt-3 px-4">
-                <div className="mx-auto w-full max-w-5xl overflow-hidden rounded-3xl border border-slate-200 bg-white p-4 shadow-2xl">
-                  <div className="grid gap-2 sm:grid-cols-2">
-                    {CATEGORY_MENU.find((menu) => menu.id === activeDropdown)?.items.map((item) => (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        className="rounded-2xl px-3 py-3 text-sm text-slate-700 transition hover:bg-slate-50 hover:text-primary"
-                        onClick={() => setActiveDropdown(null)}
-                      >
-                        {item.label}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            )}
-
-            <div className="flex items-center gap-2">
-              <button
-                onClick={() => setSearchOpen((current) => !current)}
-                className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50"
-                aria-label="فتح البحث"
-              >
-                <Search size={16} />
-                <span>بحث</span>
-              </button>
-              <Link
-                href="/contact"
-                className="hidden xl:inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-600 to-cyan-500 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-cyan-500/20 transition hover:brightness-110"
-              >
-                <PhoneCall size={16} />
-                تواصل الآن
-              </Link>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2 lg:hidden">
-            <button
-              onClick={() => setSearchOpen((current) => !current)}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-slate-200 bg-white text-slate-700 shadow-sm transition hover:bg-slate-50"
-              aria-label="بحث"
-            >
-              <Search size={20} />
-            </button>
-            <button
-              ref={menuTriggerRef}
-              onClick={() => setDrawerOpen(true)}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-slate-200 bg-white text-slate-700 shadow-sm transition hover:bg-slate-50"
-              aria-label="فتح القائمة"
-            >
-              <Menu size={22} />
-            </button>
+    <header ref={headerRef} id="site-header" className={`sticky top-0 z-[1000] border-b transition-all duration-300 ${scrolled ? "border-slate-200/90 bg-white/95 shadow-[0_12px_35px_-24px_rgba(15,23,42,.55)] backdrop-blur-xl" : "border-transparent bg-white/90 backdrop-blur-md"}`}>
+      <div className="hidden border-b border-slate-200/70 bg-[#102b3a] text-white lg:block">
+        <div className="mx-auto flex h-9 max-w-7xl items-center justify-between px-6 text-xs">
+          <p className="flex items-center gap-2 text-slate-200"><ShieldCheck size={14} className="text-amber-300" /> خدمات فنية وتقنية داخل الكويت</p>
+          <div className="flex items-center gap-5">
+            <a href="tel:+96550266068" className="inline-flex items-center gap-2 transition hover:text-amber-300"><Phone size={13} /> <bdi dir="ltr">+965 50266068</bdi></a>
+            <a href="https://wa.me/96550266068" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 transition hover:text-emerald-300"><MessageCircle size={13} /> واتساب</a>
           </div>
         </div>
+      </div>
 
-        {searchOpen && (
-          <div className="border-t border-slate-200 bg-slate-50/95 py-4 px-4 lg:hidden">
-            <div className="flex items-center gap-3 rounded-3xl border border-slate-200 bg-white p-3 shadow-sm">
-              <SearchComponent />
-              <button
-                onClick={() => setSearchOpen(false)}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-slate-100 text-slate-600 transition hover:bg-slate-200"
-                aria-label="إغلاق البحث"
-              >
-                <X size={20} />
-              </button>
+      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-5 px-4 sm:px-6">
+        <Link href="/" className="group flex min-w-0 items-center gap-3" aria-label="ستلايت الرجاء - الرئيسية">
+          <span className="relative grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition group-hover:-translate-y-0.5 group-hover:shadow-md">
+            <Image src="/logo.png" alt="" width={38} height={38} priority className="rounded-xl" />
+          </span>
+          <span className="min-w-0 leading-tight">
+            <span className="block truncate text-[15px] font-black text-[#102b3a] sm:text-base">ستلايت الرجاء</span>
+            <span className="mt-1 block truncate text-[10px] text-slate-500 sm:text-[11px]">خدمات فنية وتقنية في الكويت</span>
+          </span>
+        </Link>
+
+        <div className="hidden min-w-0 flex-1 items-center justify-end gap-1 lg:flex">
+          <nav aria-label="التنقل الرئيسي" className="flex items-center gap-1">
+            {primaryLinks.slice(0, 3).map((link) => <Link key={link.href} href={link.href} className={`header-link ${isActive(link.href) ? "header-link-active" : ""}`}><link.icon size={15} />{link.label}</Link>)}
+            {menuGroups.map((group) => <button key={group.id} type="button" onClick={() => setDesktopMenu((current) => current === group.id ? null : group.id)} className={`header-link ${groupActive(group) || desktopMenu === group.id ? "header-link-active" : ""}`} aria-expanded={desktopMenu === group.id} aria-controls={`desktop-menu-${group.id}`}><group.icon size={15} />{group.label}<ChevronDown size={14} className={`transition ${desktopMenu === group.id ? "rotate-180" : ""}`} /></button>)}
+          </nav>
+          <button type="button" onClick={() => setSearchOpen((current) => !current)} className="header-icon-button" aria-expanded={searchOpen} aria-label={searchOpen ? "إغلاق البحث" : "فتح البحث"}>{searchOpen ? <X size={19} /> : <Search size={19} />}</button>
+          <Link href="/contact" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#102b3a] px-4 text-sm font-bold text-white shadow-sm transition hover:bg-[#174556] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#102b3a]"><MessageCircle size={16} /> تواصل معنا</Link>
+        </div>
+
+        <div className="flex items-center gap-2 lg:hidden">
+          <a href="tel:+96550266068" className="header-icon-button" aria-label="اتصل بنا"><Phone size={19} /></a>
+          <button type="button" onClick={() => setSearchOpen((current) => !current)} className="header-icon-button" aria-expanded={searchOpen} aria-label={searchOpen ? "إغلاق البحث" : "فتح البحث"}>{searchOpen ? <X size={19} /> : <Search size={19} />}</button>
+          <button ref={menuButtonRef} type="button" onClick={() => setDrawerOpen(true)} className="header-icon-button bg-[#102b3a] text-white hover:bg-[#174556]" aria-expanded={drawerOpen} aria-label="فتح القائمة"><Menu size={21} /></button>
+        </div>
+      </div>
+
+      {desktopMenu && <div id={`desktop-menu-${desktopMenu}`} className="absolute inset-x-0 top-full hidden border-t border-slate-200 bg-white/98 shadow-[0_24px_45px_-28px_rgba(15,23,42,.45)] backdrop-blur-xl lg:block">
+        <div className="mx-auto grid max-w-7xl gap-3 px-6 py-5 sm:grid-cols-2 lg:grid-cols-3">
+          {menuGroups.find((group) => group.id === desktopMenu)?.items.map((item) => <Link key={item.href} href={item.href} onClick={() => setDesktopMenu(null)} className={`group rounded-2xl border p-4 transition ${isActive(item.href) ? "border-teal-600 bg-teal-50" : "border-slate-200 bg-white hover:-translate-y-0.5 hover:border-teal-300 hover:shadow-sm"}`}><span className="font-bold text-slate-900 group-hover:text-teal-800">{item.label}</span>{item.description && <span className="mt-1 block text-xs leading-6 text-slate-500">{item.description}</span>}</Link>)}
+        </div>
+      </div>}
+
+      {searchOpen && <div className="border-t border-slate-200 bg-[#f7f9f8]">
+        <div className="mx-auto flex max-w-3xl items-center gap-3 px-4 py-4 sm:px-6"><div className="min-w-0 flex-1 rounded-2xl border border-slate-200 bg-white p-2 shadow-sm"><SearchComponent /></div><button type="button" onClick={() => setSearchOpen(false)} className="header-icon-button shrink-0" aria-label="إغلاق البحث"><X size={19} /></button></div>
+      </div>}
+
+      {drawerOpen && typeof document !== "undefined" && createPortal(<>
+        <button type="button" className="drawer-backdrop" onClick={closeDrawer} aria-label="إغلاق القائمة" />
+        <aside ref={drawerRef} className="drawer-panel" role="dialog" aria-modal="true" aria-label="قائمة الموقع">
+          <div className="border-b border-slate-200 bg-[#102b3a] px-5 pb-5 pt-[max(1.25rem,env(safe-area-inset-top))] text-white">
+            <div className="flex items-center justify-between gap-4">
+              <Link href="/" onClick={closeDrawer} className="flex min-w-0 items-center gap-3"><span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-white"><Image src="/logo.png" alt="" width={36} height={36} className="rounded-xl" /></span><span><span className="block font-black">ستلايت الرجاء</span><span className="mt-1 block text-[11px] text-slate-300">خدمات فنية وتقنية في الكويت</span></span></Link>
+              <button type="button" onClick={closeDrawer} className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-white/15 bg-white/10 transition hover:bg-white/20" aria-label="إغلاق القائمة"><X size={22} /></button>
+            </div>
+            <div className="mt-5 grid grid-cols-2 gap-2" data-contact-placement="mobile-menu">
+              <a href="https://wa.me/96550266068" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-emerald-400 px-3 text-sm font-bold text-slate-950"><MessageCircle size={16} /> واتساب</a>
+              <a href="tel:+96550266068" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-white/20 px-3 text-sm font-bold"><Phone size={16} /> اتصال</a>
             </div>
           </div>
-        )}
-      </header>
 
-      {drawerOpen && !searchOpen && (
-        <>
-          <div className="drawer-backdrop" onClick={() => setDrawerOpen(false)} aria-hidden="true" />
-          <aside ref={drawerRef} className="drawer-panel" role="dialog" aria-modal="true" aria-label="قائمة التنقل">
-            <div className="flex items-center justify-between gap-3 border-b border-slate-200 p-4">
-              <div>
-                <p className="text-base font-black text-slate-900">ستلايت الرجاء</p>
-                <p className="text-sm text-slate-500">قائمة سريعة ومتنقلة</p>
-              </div>
-              <button
-                type="button"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-slate-200 bg-slate-50 text-slate-600 transition hover:bg-slate-100"
-                onClick={() => setDrawerOpen(false)}
-                aria-label="إغلاق القائمة"
-              >
-                <X size={24} />
-              </button>
-            </div>
-
-            <div className="flex-1 overflow-y-auto px-4 py-4 space-y-4">
-              <div className="space-y-3">
-                {NAV_LINKS.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className={`flex items-center gap-3 rounded-3xl border px-4 py-3 text-base font-semibold transition ${
-                      isActive(link.href) ? "border-emerald-500 bg-emerald-50 text-emerald-700" : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50"
-                    }`}
-                    onClick={closeDrawerDeferred}
-                  >
-                    <link.icon size={18} className="text-secondary" />
-                    <span>{link.label}</span>
-                  </Link>
-                ))}
+          <div className="flex-1 overflow-y-auto overscroll-contain px-4 py-5">
+            <nav aria-label="التنقل عبر الهاتف">
+              <div className="grid grid-cols-2 gap-2">
+                {primaryLinks.map((link) => <Link key={link.href} href={link.href} onClick={closeDrawer} className={`flex min-h-12 items-center gap-2 rounded-xl border px-3 text-sm font-bold transition ${isActive(link.href) ? "border-teal-600 bg-teal-50 text-teal-900" : "border-slate-200 bg-white text-slate-700"}`}><link.icon size={17} />{link.label}</Link>)}
               </div>
 
-              <div className="rounded-[2rem] border border-slate-200 bg-gradient-to-br from-slate-950 to-slate-900 px-4 py-4 text-white shadow-xl">
-                <p className="text-sm font-semibold text-slate-200">عروض مميزة الآن</p>
-                <p className="mt-2 text-sm text-slate-400 leading-relaxed">تابع أفضل باقات كأس العالم IPTV والاشتراكات الفنية في الكويت.</p>
-                <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                  <Link
-                    href="/football"
-                    className="rounded-2xl bg-emerald-500 px-4 py-3 text-center text-sm font-semibold text-white transition hover:bg-emerald-400"
-                    onClick={closeDrawerDeferred}
-                  >
-                    العروض الحالية
-                  </Link>
-                  <a
-                    href="https://wa.me/96550266068"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="rounded-2xl bg-white px-4 py-3 text-center text-sm font-semibold text-slate-900 transition hover:bg-slate-100"
-                    onClick={closeDrawerDeferred}
-                  >
-                    واتساب مباشر
-                  </a>
-                </div>
+              <div className="mt-5 space-y-2">
+                {menuGroups.map((group) => <section key={group.id} className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+                  <button type="button" onClick={() => setMobileMenu((current) => current === group.id ? null : group.id)} className="flex min-h-14 w-full items-center justify-between gap-3 px-4 text-right font-bold text-slate-900" aria-expanded={mobileMenu === group.id}><span className="flex items-center gap-3"><span className="grid h-9 w-9 place-items-center rounded-xl bg-slate-100 text-teal-800"><group.icon size={18} /></span>{group.label}</span><ChevronDown size={18} className={`transition ${mobileMenu === group.id ? "rotate-180" : ""}`} /></button>
+                  {mobileMenu === group.id && <div className="border-t border-slate-100 p-2">{group.items.map((item) => <Link key={item.href} href={item.href} onClick={closeDrawer} className={`block rounded-xl px-3 py-3 transition ${isActive(item.href) ? "bg-teal-50 text-teal-900" : "text-slate-700 hover:bg-slate-50"}`}><span className="block text-sm font-bold">{item.label}</span>{item.description && <span className="mt-1 block text-[11px] leading-5 text-slate-500">{item.description}</span>}</Link>)}</div>}
+                </section>)}
               </div>
+            </nav>
+          </div>
 
-              <div className="space-y-3">
-                {CATEGORY_MENU.map((menu) => (
-                  <div key={menu.id} className="rounded-3xl border border-slate-200 bg-white shadow-sm">
-                    <button
-                      type="button"
-                      className="flex w-full items-center justify-between gap-3 px-4 py-4 text-right font-semibold text-slate-900"
-                      onClick={() => toggleMobileSection(menu.id)}
-                      aria-expanded={expandedMobile[menu.id]}
-                    >
-                      <span className="flex items-center gap-3">
-                        <menu.icon size={18} className="text-secondary" />
-                        {menu.title}
-                      </span>
-                      <ChevronDown
-                        size={18}
-                        className={`transition-transform ${expandedMobile[menu.id] ? "rotate-180" : ""}`}
-                      />
-                    </button>
-                    {expandedMobile[menu.id] && (
-                      <div className="space-y-2 border-t border-slate-100 px-4 pb-4">
-                        {menu.items.map((item) => (
-                          <Link
-                            key={item.href}
-                            href={item.href}
-                            className="block rounded-2xl px-4 py-3 text-sm text-slate-700 transition hover:bg-slate-50"
-                            onClick={closeDrawerDeferred}
-                          >
-                            {item.label}
-                          </Link>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </aside>
-        </>
-      )}
-    </>
+          <div className="safe-bottom border-t border-slate-200 bg-slate-50 p-4">
+            <p className="text-center text-xs text-slate-500">تحتاج مساعدة في اختيار الخدمة؟</p>
+            <Link href="/contact" onClick={closeDrawer} className="mt-2 flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#102b3a] px-4 text-sm font-bold text-white"><MessageCircle size={17} /> افتح صفحة التواصل</Link>
+          </div>
+        </aside>
+      </>, document.body)}
+    </header>
   );
 }

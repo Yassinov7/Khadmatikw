@@ -71,6 +71,21 @@ Use the latest validated GSC export before each brief. The current checked-in ba
 7. **Products, offers, and articles** — retain generic Supabase rendering unless GSC evidence and verified content justify a dedicated module or a reviewed migration.
 8. **Football and seasonal routes** — rebuild only if information can remain current; otherwise consolidate, archive, or noindex.
 
+## Delivery status
+
+| Page | Brief | Implementation | Verification |
+| --- | --- | --- | --- |
+| TV installation / stand installation | Complete | Reference implementation complete | Production/GSC follow-up remains part of the deployment workflow |
+| Home `/` and Internet child pages | [Complete](docs/content-briefs/home-and-internet-child-pages.md) | Stable-H1 accessible service carousel; locally authored Wi-Fi coverage, diagnosis and connection-choice pages remain separate from Supabase | Type/source/sitemap checks complete; responsive production review remains |
+| Satellite service `/satellite-service` | [Complete](docs/content-briefs/satellite-service.md) — refreshed with 5 Nov–2 Dec 2026 GSC data | Dedicated local editorial page; no Supabase body merge | Local type/build, responsive and production checks required |
+| Internet/Wi-Fi `/internet-services` | [Complete](docs/content-briefs/internet-services.md) — refreshed with 5 Nov–2 Dec 2026 GSC data | Dedicated local service hub with distinct child-page jobs; no Supabase body merge | Local type/build, responsive and production checks required |
+| Cameras `/camera-service` | [Complete](docs/content-briefs/camera-service.md) — refreshed with 5 Nov–2 Dec 2026 GSC data | Dedicated local editorial page; no Supabase body merge | Local type/build, responsive and production checks required |
+| Intercom `/intercom-service` | [Complete](docs/content-briefs/intercom-service.md) — refreshed with 5 Nov–2 Dec 2026 GSC data | Distinct editorial service layout with page-specific FAQ; no Supabase body merge | Local type/build, responsive and production checks required |
+| IPTV standalone pages | [Complete](docs/content-briefs/iptv-standalone-pages.md) — four separate GSC-backed briefs | Spider, Genie, Berlin and Flash 4K each have an independent rich editorial body; no Supabase merge or cross-page content block | Local type/build, responsive and production checks required; legacy URL disposition remains a separate later decision |
+| Remaining service and digital routes | [Complete](docs/content-briefs/remaining-services-and-digital.md) - GSC sample was insufficient and this is recorded without invented metrics | Five independent local pages: web design, web development, web applications, software solutions and additional services; no Supabase body merge | Type/source/sitemap checks required; responsive production review remains after deployment |
+| Generic products, offers and articles | [Boundary complete](docs/content-briefs/catalog-and-articles-boundary.md) | Retained as Supabase-owned detail bodies; no local SEO copy is merged into records | Representative live record checks remain after deployment |
+| Football and seasonal routes | [Complete](docs/content-briefs/football-seasonal-pages.md) - live GSC evidence recorded | League pages remain independent guidance pages with clearer compatibility and accuracy limits; World Cup 2026 is archived as `noindex` and removed from sitemap | Type, robots, sitemap and production responsive checks required |
+
 GSC figures in `VISITOR_PAGE_SEO_UX_ROADMAP.md` are historical baselines, not keyword-volume estimates or ranking promises. Refresh the query/page/date scope before implementation and compare equal post-release windows.
 
 ## Delivery workflow for each page

@@ -62,7 +62,12 @@ export default function SatelliteServicePage() {
         path="/satellite-service"
         faqs={faqs}
       />
-      <main className="mx-auto max-w-7xl pb-16 text-slate-900">
+      <main data-contact-service="satellite-service" className="mx-auto max-w-7xl pb-16 text-slate-900">
+        <nav aria-label="مسار التنقل" className="flex flex-wrap items-center gap-2 px-5 py-4 text-sm text-slate-600 sm:px-9 lg:px-14">
+          <Link href="/" className="font-semibold text-teal-800 underline-offset-4 hover:underline focus-visible:underline">الرئيسية</Link>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">خدمة الستلايت</span>
+        </nav>
         <section className="relative grid min-h-[520px] items-center gap-8 overflow-hidden border-y border-[#e7ddcc] bg-[#f5f0e6] px-5 py-9 text-[#1d3338] sm:px-9 lg:grid-cols-[1fr_0.9fr] lg:px-14">
           <div className="pointer-events-none absolute -left-20 -top-16 h-72 w-72 rounded-full border border-amber-900/10" />
           <div>
@@ -71,7 +76,7 @@ export default function SatelliteServicePage() {
             <p className="mt-4 max-w-xl text-base leading-8 text-slate-700 sm:text-lg">
               تظهر رسالة «لا توجد إشارة» أو تختفي بعض القنوات؟ أخبرنا بما يظهر على الشاشة ونوع الرسيفر والمنطقة. ولتركيب طبق جديد، اذكر عدد الغرف التي تريد توصيلها.
             </p>
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <div data-contact-placement="service-hero" className="mt-7 flex flex-col gap-3 sm:flex-row">
               <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-14 items-center justify-center gap-2 rounded-2xl bg-emerald-400 px-6 font-bold text-slate-950"><MessageCircle size={19} /> اطلب فني ستلايت عبر واتساب</a>
               <a href="tel:96550266068" className="inline-flex min-h-14 items-center justify-center gap-2 border-b-2 border-[#1d3338] px-5 font-bold text-[#1d3338]"><Phone size={18} /> اتصل 50266068</a>
             </div>
@@ -173,7 +178,7 @@ export default function SatelliteServicePage() {
           <div className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-white/10 text-amber-300"><Check size={24} /></div>
           <h2 className="mt-4 text-2xl font-black sm:text-3xl">جاهز تطلب فني ستلايت؟</h2>
           <p className="mt-3 text-slate-200">أرسل المنطقة ونوع الخدمة، أو اتصل بنا مباشرة.</p>
-          <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+          <div data-contact-placement="service-final-cta" className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
             <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-emerald-400 px-5 font-bold text-slate-950"><MessageCircle size={18} /> واتساب</a>
             <a href="tel:96550266068" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/25 px-5 font-bold text-white"><Phone size={18} /> 50266068</a>
           </div>

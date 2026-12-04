@@ -15,6 +15,7 @@ export const metadata: Metadata = buildPageMetadata({
   title: "خدمات إنترنت وستلايت وكاميرات في الكويت | ستلايت الرجاء",
   description: "اختر خدمة الإنترنت والواي فاي أو الستلايت والشاشات أو الكاميرات والإنتركم في الكويت. تعرّف على الخدمة وتواصل مع ستلايت الرجاء عبر الهاتف أو واتساب.",
   path: "/",
+  ogImage: "/sattech/hero-satellite.png",
 });
 
 const categories = [
@@ -36,7 +37,7 @@ export default async function HomePage() {
   const whatsapp = "https://wa.me/96550266068?text=" + message;
 
   return (
-    <div className="mx-auto min-h-screen max-w-7xl pb-16 text-slate-900">
+    <div className="mx-auto min-h-screen max-w-7xl px-4 pb-16 text-slate-900 sm:px-6 lg:px-8">
       <JsonLd data={[localBusinessJsonLd(), webPageJsonLd({
         name: "ستلايت الرجاء | خدمات تقنية في الكويت",
         description: "خدمات الإنترنت والستلايت والكاميرات والإنتركم في الكويت.",

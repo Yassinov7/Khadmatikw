@@ -3,12 +3,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, Check, MessageCircle, Router, Signal, Wifi, WifiOff } from "lucide-react";
 import { JsonLd } from "@/components/JsonLd";
-import { serviceJsonLd } from "@/lib/seo";
+import { PageSeoSchemas } from "@/components/PageSeoSchemas";
+import { buildPageMetadata, serviceJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
+const description =
+  "تبحث عن فني إنترنت في الكويت أو حل لضعف الواي فاي؟ حدّد مكان المشكلة وتعرّف على فحص الشبكة وتقوية التغطية واختيار الحل المناسب.";
+
+export const metadata: Metadata = buildPageMetadata({
   title: "فني إنترنت وتقوية واي فاي في الكويت | ستلايت الرجاء",
-  description:
-    "تبحث عن فني إنترنت في الكويت أو حل لضعف الواي فاي؟ تعرّف على تركيب مقوي الشبكة وتحسين التغطية واختيار باقة الإنترنت المناسبة.",
+  description,
+  path: "/internet-services",
   keywords: [
     "فني انترنت",
     "فني واي فاي الكويت",
@@ -22,15 +26,8 @@ export const metadata: Metadata = {
     "ضعف الإنترنت في المنزل",
     "تحسين تغطية الإنترنت",
   ],
-  alternates: { canonical: "https://www.satellitealrajaa.com/internet-services" },
-  openGraph: {
-    title: "فني إنترنت وتقوية واي فاي في الكويت",
-    description: "حلول الإنترنت والواي فاي للبيت والمكتب من ستلايت الرجاء.",
-    url: "https://www.satellitealrajaa.com/internet-services",
-    type: "website",
-    images: ["/satellite-service-og.jpg"],
-  },
-};
+  ogImage: "/sattech/internet/internet-illusion1.jpg",
+});
 
 const solutions = [
   {
@@ -87,8 +84,19 @@ export default function InternetServicesPage() {
   );
 
   return (
-    <main className="mx-auto max-w-7xl pb-16 text-slate-900">
+    <main data-contact-service="internet-services" className="mx-auto max-w-7xl pb-16 text-slate-900">
+      <PageSeoSchemas
+        serviceName="خدمات الإنترنت والواي فاي في الكويت"
+        serviceDescription={description}
+        path="/internet-services"
+        faqs={faqs}
+      />
       <JsonLd data={structuredServices} />
+      <nav aria-label="مسار التنقل" className="flex flex-wrap items-center gap-2 px-5 py-4 text-sm text-slate-600 sm:px-9 lg:px-14">
+        <Link href="/" className="font-semibold text-teal-800 underline-offset-4 hover:underline focus-visible:underline">الرئيسية</Link>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">خدمات الإنترنت والواي فاي</span>
+      </nav>
       <section className="grid overflow-hidden rounded-[2rem] bg-[#e6f3f1] lg:min-h-[520px] lg:grid-cols-[1.1fr_0.9fr]">
         <div className="px-6 py-10 sm:px-10 sm:py-14 lg:px-14 lg:py-16">
           <p className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-bold text-teal-900">
@@ -101,7 +109,7 @@ export default function InternetServicesPage() {
           <p className="mt-5 max-w-xl text-base leading-8 text-slate-700 sm:text-lg">
             الواي فاي ضعيف في غرفة معينة؟ لا تعرف أين تضع الراوتر أو هل تحتاج مقوي شبكة؟ صف لنا مساحة المكان ومشكلة الإنترنت، ونبدأ معك بالأسئلة التي تساعد على اختيار حل يناسب استخدامك.
           </p>
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+          <div data-contact-placement="service-hero" className="mt-7 flex flex-col gap-3 sm:flex-row">
             <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-14 items-center justify-center gap-2 rounded-xl bg-teal-800 px-6 font-bold text-white transition hover:bg-teal-900">
               <MessageCircle size={19} /> استفسر عن فني إنترنت
             </a>
@@ -184,7 +192,7 @@ export default function InternetServicesPage() {
         </div>
       </section>
 
-      <section className="flex flex-col justify-between gap-5 bg-[#e6f3f1] p-6 sm:flex-row sm:items-center sm:p-9">
+      <section data-contact-placement="service-final-cta" className="flex flex-col justify-between gap-5 bg-[#e6f3f1] p-6 sm:flex-row sm:items-center sm:p-9">
         <div><h2 className="text-2xl font-black">تحتاج فني إنترنت أو مقوي واي فاي؟</h2><p className="mt-2 text-slate-700">أرسل المنطقة ومكان ضعف الشبكة وسنبدأ معك من هناك.</p></div>
         <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-teal-800 px-5 font-bold text-white"><MessageCircle size={18} /> تواصل عبر واتساب</a>
       </section>
