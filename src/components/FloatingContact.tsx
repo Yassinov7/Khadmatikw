@@ -1,13 +1,26 @@
 "use client";
 import { Phone, MessageCircle, Instagram, Facebook } from "lucide-react";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 
 const btnBase =
   "text-white rounded-full shadow-lg transition-all hover:shadow-xl hover:-translate-y-0.5 flex items-center justify-center";
 
 export function FloatingContact() {
+  // The footer already carries the same contact actions; fade the floating
+  // buttons out while it is on screen so they never overlap its content.
+  const [overFooter, setOverFooter] = useState(false);
+
+  useEffect(() => {
+    const footer = document.querySelector("footer");
+    if (!footer || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(([entry]) => setOverFooter(entry.isIntersecting), { threshold: 0.05 });
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div data-contact-placement="floating" className="fixed bottom-4 right-3 sm:bottom-6 sm:right-6 z-40 flex flex-col gap-2 sm:gap-3 safe-bottom safe-right">
+    <div data-contact-placement="floating" aria-hidden={overFooter} className={`fixed bottom-4 right-3 sm:bottom-6 sm:right-6 z-40 flex flex-col gap-2 sm:gap-3 safe-bottom safe-right transition-all duration-300 ${overFooter ? "pointer-events-none translate-y-4 opacity-0" : "opacity-100"}`}>
       <Link
         href="https://www.instagram.com/q8berlin8k?igsh=cGJwZmxsMGxrM2Zy"
         target="_blank"

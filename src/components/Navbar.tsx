@@ -156,7 +156,7 @@ export function Navbar() {
 
   return (
     <header ref={headerRef} id="site-header" className={`sticky top-0 z-[1000] border-b transition-all duration-300 ${scrolled ? "border-slate-200/90 bg-white/95 shadow-[0_12px_35px_-24px_rgba(15,23,42,.55)] backdrop-blur-xl" : "border-transparent bg-white/90 backdrop-blur-md"}`}>
-      <div className="hidden bg-gradient-to-l from-[#0c2430] via-[#102b3a] to-[#14495a] text-white lg:block">
+      <div className="hidden bg-gradient-to-l from-[#0c2430] via-[#102b3a] to-[#14495a] text-white xl:block">
         <div className="mx-auto flex h-9 max-w-7xl items-center justify-between px-6 text-xs">
           <p className="flex items-center gap-2 text-slate-200"><ShieldCheck size={14} className="text-amber-300" /> خدمات فنية وتقنية داخل الكويت</p>
           <div className="flex items-center gap-5">
@@ -177,7 +177,7 @@ export function Navbar() {
           </span>
         </Link>
 
-        <div className="hidden h-full min-w-0 flex-1 items-center justify-end gap-2 lg:flex">
+        <div className="hidden h-full min-w-0 flex-1 items-center justify-end gap-2 xl:flex">
           <nav aria-label="التنقل الرئيسي" className="flex h-full items-stretch">
             {desktopOrder.map((entry) => {
               if (entry.type === "link") {
@@ -195,14 +195,14 @@ export function Navbar() {
           <Link href="/contact" className="ms-1 inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-xl bg-[#102b3a] px-4 text-sm font-bold text-white shadow-sm ring-1 ring-[#102b3a] transition hover:bg-[#174556] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"><MessageCircle size={16} className="text-amber-300" /> تواصل معنا</Link>
         </div>
 
-        <div className="flex items-center gap-2 lg:hidden">
+        <div className="flex items-center gap-2 xl:hidden">
           <a href="tel:+96550266068" className="header-icon-button" aria-label="اتصل بنا"><Phone size={19} /></a>
           <button type="button" onClick={() => setSearchOpen((current) => !current)} className="header-icon-button" aria-expanded={searchOpen} aria-label={searchOpen ? "إغلاق البحث" : "فتح البحث"}>{searchOpen ? <X size={19} /> : <Search size={19} />}</button>
           <button ref={menuButtonRef} type="button" onClick={() => setDrawerOpen(true)} className="header-icon-button bg-[#102b3a] text-white hover:bg-[#174556]" aria-expanded={drawerOpen} aria-label="فتح القائمة"><Menu size={21} /></button>
         </div>
       </div>
 
-      {desktopMenu && <div id={`desktop-menu-${desktopMenu}`} className="absolute inset-x-0 top-full hidden border-t-2 border-amber-400 bg-white/98 shadow-[0_24px_45px_-28px_rgba(15,23,42,.45)] backdrop-blur-xl lg:block">
+      {desktopMenu && <div id={`desktop-menu-${desktopMenu}`} className="absolute inset-x-0 top-full hidden border-t-2 border-amber-400 bg-white/98 shadow-[0_24px_45px_-28px_rgba(15,23,42,.45)] backdrop-blur-xl xl:block">
         <div className="mx-auto grid max-w-7xl gap-3 px-6 py-5 sm:grid-cols-2 lg:grid-cols-3">
           {menuGroups.find((group) => group.id === desktopMenu)?.items.map((item) => <Link key={item.href} href={item.href} onClick={() => setDesktopMenu(null)} className={`group rounded-2xl border p-4 transition ${isActive(item.href) ? "border-teal-600 bg-teal-50" : "border-slate-200 bg-white hover:-translate-y-0.5 hover:border-teal-300 hover:shadow-sm"}`}><span className="font-bold text-slate-900 group-hover:text-teal-800">{item.label}</span>{item.description && <span className="mt-1 block text-xs leading-6 text-slate-500">{item.description}</span>}</Link>)}
         </div>

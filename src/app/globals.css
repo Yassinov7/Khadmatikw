@@ -58,13 +58,13 @@ body.drawer-open {
 
 /* Mobile nav drawer */
 .drawer-backdrop {
-  @apply fixed inset-0 z-[10000] bg-slate-950/60 backdrop-blur-sm lg:hidden;
+  @apply fixed inset-0 z-[10000] bg-slate-950/60 backdrop-blur-sm xl:hidden;
   animation: fade-in 0.2s ease-out;
 }
 
 .drawer-panel {
   @apply fixed top-0 right-0 bottom-0 z-[10001] w-[min(22rem,92vw)] max-w-full;
-  @apply flex flex-col border-l border-slate-200 bg-[#f8faf9] shadow-2xl lg:hidden;
+  @apply flex flex-col border-l border-slate-200 bg-[#f8faf9] shadow-2xl xl:hidden;
   animation: slide-in-rtl 0.25s ease-out;
   max-height: 100dvh;
   overflow: hidden;
@@ -79,12 +79,12 @@ body.drawer-open {
 }
 
 .header-link {
-  @apply relative inline-flex items-center gap-1 whitespace-nowrap px-2.5 text-[13.5px] font-bold text-slate-600 transition hover:text-[#102b3a] xl:px-3.5 xl:text-sm;
+  @apply relative inline-flex items-center gap-1 whitespace-nowrap px-2.5 text-[13.5px] font-bold text-slate-600 transition hover:text-[#102b3a] min-[1440px]:px-3.5 min-[1440px]:text-sm;
 }
 
 .header-link::after {
   content: "";
-  @apply absolute inset-x-2.5 bottom-0 h-[3px] rounded-t-full bg-transparent transition xl:inset-x-3.5;
+  @apply absolute inset-x-2.5 bottom-0 h-[3px] rounded-t-full bg-transparent transition min-[1440px]:inset-x-3.5;
 }
 
 .header-link:hover::after {
