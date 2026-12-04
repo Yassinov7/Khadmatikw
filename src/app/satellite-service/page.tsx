@@ -27,7 +27,7 @@ const faqs = [
 
 const description = "فني ستلايت في الكويت لتركيب الأطباق وضبط الإشارة وبرمجة الرسيفر. إذا اختفت القنوات أو تقطعت الصورة، أرسل المنطقة ووصف العطل للاستفسار عن الصيانة.";
 export const metadata: Metadata = buildPageMetadata({
-  title: "فني ستلايت في الكويت لتركيب الأطباق وتصليح الإشارة",
+  title: "فني ستلايت في الكويت لتركيب وتصليح الأطباق",
   description,
   path: "/satellite-service",
   ogImage: "/satellite-service-og.jpg",

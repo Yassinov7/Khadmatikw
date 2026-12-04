@@ -529,3 +529,25 @@ export function collectionPageJsonLd(opts: {
     },
   };
 }
+
+/**
+ * Catalog products and articles about a branded IPTV subscription duplicate the
+ * dedicated /iptv/* landing pages. Consolidate them onto those pages so Google
+ * does not split ranking signals between near-identical URLs.
+ */
+export function iptvLandingFor(title: string): string | null {
+  const t = title.toLowerCase();
+  if (/(تركيب|ريسيفر|رسيفر|جهاز|ستاند|كاميرا)/.test(t)) return null;
+  if (!/(اشتراك|تجديد|خدمه|خدمة|برنامج|تفعيل)/.test(t)) return null;
+  if (/(سبايدر|spider)/.test(t)) return "/iptv/spider";
+  if (/(برلين|berlin)/.test(t)) return "/iptv/berlin";
+  if (/(فلاش|flash)/.test(t)) return "/iptv/flash-4k";
+  return null;
+}
+
+/** Keep titles short enough to avoid truncation in results (word boundary). */
+export function trimTitle(title: string, max = 55): string {
+  if (title.length <= max) return title;
+  const cut = title.slice(0, max);
+  return cut.slice(0, Math.max(cut.lastIndexOf(" "), 30)).trim();
+}

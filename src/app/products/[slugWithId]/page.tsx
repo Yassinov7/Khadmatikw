@@ -7,7 +7,7 @@ import TvInstallationService from "@/components/product/TvInstallationService";
 import { TV_INSTALLATION_DESCRIPTION, TV_INSTALLATION_ID, TV_INSTALLATION_IMAGE, TV_INSTALLATION_TITLE } from "@/lib/tv-installation";
 import { supabase } from "@/lib/supabase";
 import { JsonLd } from "@/components/JsonLd";
-import { absoluteUrl, buildPageMetadata, productJsonLd, breadcrumbJsonLd, webPageJsonLd } from "@/lib/seo";
+import { absoluteUrl, buildPageMetadata, iptvLandingFor, trimTitle, productJsonLd, breadcrumbJsonLd, webPageJsonLd } from "@/lib/seo";
 
 // Search Console still reports this retired product URL. Its current Spider
 // subscription replacement is the closest matching destination.
@@ -46,15 +46,15 @@ export async function generateMetadata(
     });
   }
 
-  const description = product.description
-    ? product.description.substring(0, 160)
-    : "خدمة فنية مقدمة من ستلايت الرجاء في الكويت.";
+  const fallback = "خدمة مقدمة من ستلايت الرجاء في الكويت. تواصل معنا على 50266068 لمعرفة التفاصيل والتوفر.";
+  const rawDescription = (product.description ?? "").replace(/\s+/g, " ").trim();
+  const description = (rawDescription.length >= 90 ? rawDescription : `${rawDescription} ${fallback}`.trim()).substring(0, 160);
   const ogImage = product.image_url ? absoluteUrl(product.image_url) : undefined;
 
   return buildPageMetadata({
-    title: `${product.name} | 50266068`,
+    title: `${trimTitle(product.name)} | 50266068`,
     description,
-    path: `/products/${canonicalSlug}`,
+    path: iptvLandingFor(product.name) ?? `/products/${canonicalSlug}`,
     keywords: [product.name, "ستلايت الرجاء", "الكويت", product.category?.name || "خدمة فنية"],
     ogImage,
   });

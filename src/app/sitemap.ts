@@ -6,7 +6,7 @@ import { slugify } from '@/utils/slugify';
 // while the static build is generating route output.
 export const revalidate = 0;
 
-import { SITE_URL } from '@/lib/seo';
+import { SITE_URL, iptvLandingFor } from '@/lib/seo';
 
 const BASE_URL = SITE_URL;
 
@@ -90,7 +90,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
 
     // Products
-    ...products.map(product => ({
+    ...products.filter(product => !iptvLandingFor(product.name)).map(product => ({
       url: `${BASE_URL}/products/${slugify(product.name)}-${product.id}`,
       changeFrequency: 'weekly' as const,
       priority: 0.8
@@ -104,7 +104,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
 
     // Blog posts
-    ...blogPosts.filter(post => post.id !== 40 && post.id !== 44).map(post => ({
+    ...blogPosts.filter(post => post.id !== 40 && post.id !== 44 && !iptvLandingFor(post.title)).map(post => ({
       url: `${BASE_URL}/blog/${slugify(post.title)}-${post.id}`,
       changeFrequency: 'weekly' as const,
       priority: 0.6
