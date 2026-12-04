@@ -35,6 +35,17 @@ const primaryLinks = [
   { label: "المدونة", href: "/blog", icon: BookOpen },
 ];
 
+type DesktopEntry = { type: "link"; href: string } | { type: "menu"; id: MenuId };
+const desktopOrder: DesktopEntry[] = [
+  { type: "link", href: "/" },
+  { type: "menu", id: "services" },
+  { type: "menu", id: "iptv" },
+  { type: "link", href: "/products" },
+  { type: "link", href: "/offers" },
+  { type: "link", href: "/blog" },
+  { type: "menu", id: "guides" },
+];
+
 const menuGroups: MenuGroup[] = [
   {
     id: "services",
@@ -145,7 +156,7 @@ export function Navbar() {
 
   return (
     <header ref={headerRef} id="site-header" className={`sticky top-0 z-[1000] border-b transition-all duration-300 ${scrolled ? "border-slate-200/90 bg-white/95 shadow-[0_12px_35px_-24px_rgba(15,23,42,.55)] backdrop-blur-xl" : "border-transparent bg-white/90 backdrop-blur-md"}`}>
-      <div className="hidden border-b border-slate-200/70 bg-[#102b3a] text-white lg:block">
+      <div className="hidden bg-gradient-to-l from-[#0c2430] via-[#102b3a] to-[#14495a] text-white lg:block">
         <div className="mx-auto flex h-9 max-w-7xl items-center justify-between px-6 text-xs">
           <p className="flex items-center gap-2 text-slate-200"><ShieldCheck size={14} className="text-amber-300" /> خدمات فنية وتقنية داخل الكويت</p>
           <div className="flex items-center gap-5">
@@ -156,23 +167,32 @@ export function Navbar() {
       </div>
 
       <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-5 px-4 sm:px-6">
-        <Link href="/" className="group flex min-w-0 items-center gap-3" aria-label="ستلايت الرجاء - الرئيسية">
+        <Link href="/" className="group flex shrink-0 items-center gap-3" aria-label="ستلايت الرجاء - الرئيسية">
           <span className="relative grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition group-hover:-translate-y-0.5 group-hover:shadow-md">
             <Image src="/logo.png" alt="" width={38} height={38} priority className="rounded-xl" />
           </span>
           <span className="min-w-0 leading-tight">
-            <span className="block truncate text-[15px] font-black text-[#102b3a] sm:text-base">ستلايت الرجاء</span>
-            <span className="mt-1 block truncate text-[10px] text-slate-500 sm:text-[11px]">خدمات فنية وتقنية في الكويت</span>
+            <span className="block whitespace-nowrap text-[15px] font-black text-[#102b3a] sm:text-base">ستلايت الرجاء</span>
+            <span className="mt-1 hidden whitespace-nowrap text-[11px] text-slate-500 sm:block">خدمات فنية وتقنية في الكويت</span>
           </span>
         </Link>
 
-        <div className="hidden min-w-0 flex-1 items-center justify-end gap-1 lg:flex">
-          <nav aria-label="التنقل الرئيسي" className="flex items-center gap-1">
-            {primaryLinks.slice(0, 3).map((link) => <Link key={link.href} href={link.href} className={`header-link ${isActive(link.href) ? "header-link-active" : ""}`}><link.icon size={15} />{link.label}</Link>)}
-            {menuGroups.map((group) => <button key={group.id} type="button" onClick={() => setDesktopMenu((current) => current === group.id ? null : group.id)} className={`header-link ${groupActive(group) || desktopMenu === group.id ? "header-link-active" : ""}`} aria-expanded={desktopMenu === group.id} aria-controls={`desktop-menu-${group.id}`}><group.icon size={15} />{group.label}<ChevronDown size={14} className={`transition ${desktopMenu === group.id ? "rotate-180" : ""}`} /></button>)}
+        <div className="hidden h-full min-w-0 flex-1 items-center justify-end gap-2 lg:flex">
+          <nav aria-label="التنقل الرئيسي" className="flex h-full items-stretch">
+            {desktopOrder.map((entry) => {
+              if (entry.type === "link") {
+                const link = primaryLinks.find((item) => item.href === entry.href)!;
+                if (link.href === "/blog") {
+                  return <span key={link.href} className="flex items-center px-1.5"><Link href={link.href} aria-current={isActive(link.href) ? "page" : undefined} className={`inline-flex min-h-10 items-center gap-1.5 rounded-full border px-3.5 text-sm font-extrabold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600 ${isActive(link.href) ? "border-amber-500 bg-amber-500 text-[#102b3a]" : "border-amber-300 bg-amber-50 text-amber-900 hover:border-amber-400 hover:bg-amber-100"}`}><BookOpen size={15} />{link.label}</Link></span>;
+                }
+                return <Link key={link.href} href={link.href} aria-current={isActive(link.href) ? "page" : undefined} className={`header-link ${isActive(link.href) ? "header-link-active" : ""}`}>{link.label}</Link>;
+              }
+              const group = menuGroups.find((item) => item.id === entry.id)!;
+              return <button key={group.id} type="button" onClick={() => setDesktopMenu((current) => current === group.id ? null : group.id)} className={`header-link ${groupActive(group) || desktopMenu === group.id ? "header-link-active" : ""}`} aria-expanded={desktopMenu === group.id} aria-controls={`desktop-menu-${group.id}`}>{group.label}<ChevronDown size={14} className={`transition ${desktopMenu === group.id ? "rotate-180" : ""}`} /></button>;
+            })}
           </nav>
           <button type="button" onClick={() => setSearchOpen((current) => !current)} className="header-icon-button" aria-expanded={searchOpen} aria-label={searchOpen ? "إغلاق البحث" : "فتح البحث"}>{searchOpen ? <X size={19} /> : <Search size={19} />}</button>
-          <Link href="/contact" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#102b3a] px-4 text-sm font-bold text-white shadow-sm transition hover:bg-[#174556] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#102b3a]"><MessageCircle size={16} /> تواصل معنا</Link>
+          <Link href="/contact" className="ms-1 inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-xl bg-[#102b3a] px-4 text-sm font-bold text-white shadow-sm ring-1 ring-[#102b3a] transition hover:bg-[#174556] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"><MessageCircle size={16} className="text-amber-300" /> تواصل معنا</Link>
         </div>
 
         <div className="flex items-center gap-2 lg:hidden">
@@ -182,7 +202,7 @@ export function Navbar() {
         </div>
       </div>
 
-      {desktopMenu && <div id={`desktop-menu-${desktopMenu}`} className="absolute inset-x-0 top-full hidden border-t border-slate-200 bg-white/98 shadow-[0_24px_45px_-28px_rgba(15,23,42,.45)] backdrop-blur-xl lg:block">
+      {desktopMenu && <div id={`desktop-menu-${desktopMenu}`} className="absolute inset-x-0 top-full hidden border-t-2 border-amber-400 bg-white/98 shadow-[0_24px_45px_-28px_rgba(15,23,42,.45)] backdrop-blur-xl lg:block">
         <div className="mx-auto grid max-w-7xl gap-3 px-6 py-5 sm:grid-cols-2 lg:grid-cols-3">
           {menuGroups.find((group) => group.id === desktopMenu)?.items.map((item) => <Link key={item.href} href={item.href} onClick={() => setDesktopMenu(null)} className={`group rounded-2xl border p-4 transition ${isActive(item.href) ? "border-teal-600 bg-teal-50" : "border-slate-200 bg-white hover:-translate-y-0.5 hover:border-teal-300 hover:shadow-sm"}`}><span className="font-bold text-slate-900 group-hover:text-teal-800">{item.label}</span>{item.description && <span className="mt-1 block text-xs leading-6 text-slate-500">{item.description}</span>}</Link>)}
         </div>
@@ -209,7 +229,7 @@ export function Navbar() {
           <div className="flex-1 overflow-y-auto overscroll-contain px-4 py-5">
             <nav aria-label="التنقل عبر الهاتف">
               <div className="grid grid-cols-2 gap-2">
-                {primaryLinks.map((link) => <Link key={link.href} href={link.href} onClick={closeDrawer} className={`flex min-h-12 items-center gap-2 rounded-xl border px-3 text-sm font-bold transition ${isActive(link.href) ? "border-teal-600 bg-teal-50 text-teal-900" : "border-slate-200 bg-white text-slate-700"}`}><link.icon size={17} />{link.label}</Link>)}
+                {primaryLinks.map((link) => <Link key={link.href} href={link.href} onClick={closeDrawer} className={`flex min-h-12 items-center gap-2 rounded-xl border px-3 text-sm font-bold transition ${isActive(link.href) ? "border-teal-600 bg-teal-50 text-teal-900" : link.href === "/blog" ? "border-amber-300 bg-amber-50 text-amber-900" : "border-slate-200 bg-white text-slate-700"}`}><link.icon size={17} />{link.label}</Link>)}
               </div>
 
               <div className="mt-5 space-y-2">

@@ -79,11 +79,28 @@ body.drawer-open {
 }
 
 .header-link {
-  @apply inline-flex min-h-11 items-center gap-1.5 rounded-xl px-3 text-sm font-bold text-slate-700 transition hover:bg-slate-100 hover:text-[#102b3a];
+  @apply relative inline-flex items-center gap-1 whitespace-nowrap px-2.5 text-[13.5px] font-bold text-slate-600 transition hover:text-[#102b3a] xl:px-3.5 xl:text-sm;
+}
+
+.header-link::after {
+  content: "";
+  @apply absolute inset-x-2.5 bottom-0 h-[3px] rounded-t-full bg-transparent transition xl:inset-x-3.5;
+}
+
+.header-link:hover::after {
+  @apply bg-slate-300;
 }
 
 .header-link-active {
-  @apply bg-[#e8f2f0] text-[#0f5d5a];
+  @apply text-[#0f5d5a];
+}
+
+.header-link-active::after {
+  @apply bg-[#d99733];
+}
+
+.header-link:focus-visible {
+  @apply outline outline-2 -outline-offset-2 outline-teal-700;
 }
 
 .header-icon-button {
