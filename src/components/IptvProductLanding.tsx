@@ -30,6 +30,17 @@ type Product = {
   ctaLabel: string;
 };
 
+const RELATED_LINKS = [
+  { href: "/iptv/spider", label: "اشتراك سبايدر IPTV", note: "التفعيل والتجديد والتوافق" },
+  { href: "/iptv/berlin", label: "اشتراك برلين IPTV", note: "الباقات والإعداد والدعم" },
+  { href: "/iptv/flash-4k", label: "اشتراك فلاش 4K", note: "الشاشة والدقة والتفعيل" },
+  { href: "/iptv/genie", label: "رسيفر الجني", note: "الجهاز والبرمجة" },
+  { href: "/satellite-service", label: "فني ستلايت في الكويت", note: "تركيب الأطباق وضبط الإشارة" },
+  { href: "/blog", label: "مقالات وأدلة", note: "ستلايت ورسيفر وIPTV" },
+  { href: "/offers", label: "العروض", note: "عروض الخدمات الحالية" },
+  { href: "/contact", label: "طرق التواصل", note: "اتصال وواتساب" },
+];
+
 export function IptvProductLanding({ product }: { product: Product }) {
   const dark = product.style === "dark";
   const message = encodeURIComponent(`السلام عليكم، أريد الاستفسار عن ${product.name} والتوافق مع جهازي.`);
@@ -116,6 +127,20 @@ export function IptvProductLanding({ product }: { product: Product }) {
         <div><p className="text-sm font-bold" style={{ color: product.accent }}>أسئلة شائعة</p><h2 className="mt-3 text-3xl font-black">إجابات قبل الطلب</h2><p className={`mt-4 leading-8 ${dark ? "text-slate-300" : "text-slate-600"}`}>إذا بقيت نقطة مرتبطة بجهازك أو الباقة الحالية، أرسلها بوضوح عند الاستفسار حتى تحصل على إجابة تخص حالتك.</p></div>
         <div className={`divide-y ${dark ? "divide-white/10 border-y border-white/10" : "divide-slate-200 border-y border-slate-200"}`}>{product.faqs.map((faq) => <details key={faq.question} className="py-5"><summary className="cursor-pointer list-none font-bold">{faq.question}<span className="float-left" style={{ color: product.accent }}>＋</span></summary><p className={`mt-3 leading-8 ${dark ? "text-slate-300" : "text-slate-600"}`}>{faq.answer}</p></details>)}</div>
       </section>
+
+      <nav aria-label="صفحات ذات صلة" className="mx-auto max-w-7xl px-5 pb-14 md:px-10">
+        <h2 className="text-2xl font-black">صفحات ذات صلة</h2>
+        <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {RELATED_LINKS.filter((link) => link.href !== product.path).map((link) => (
+            <li key={link.href}>
+              <Link href={link.href} className={`block rounded-2xl border p-4 transition hover:-translate-y-0.5 ${dark ? "border-white/10 bg-white/5" : "border-slate-200 bg-white"}`}>
+                <span className="block font-extrabold" style={{ color: product.accent }}>{link.label}</span>
+                <span className={`mt-1 block text-sm ${dark ? "text-slate-400" : "text-slate-500"}`}>{link.note}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
       <section className="mx-auto max-w-7xl px-5 pb-16 md:px-10">
         <div data-contact-placement="iptv-final-cta" className={`flex flex-col justify-between gap-5 rounded-3xl p-7 md:flex-row md:items-center md:p-10 ${dark ? "bg-white/5" : "bg-slate-900 text-white"}`}>
