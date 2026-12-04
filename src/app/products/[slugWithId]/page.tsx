@@ -7,7 +7,8 @@ import TvInstallationService from "@/components/product/TvInstallationService";
 import { TV_INSTALLATION_DESCRIPTION, TV_INSTALLATION_ID, TV_INSTALLATION_IMAGE, TV_INSTALLATION_TITLE } from "@/lib/tv-installation";
 import { supabase } from "@/lib/supabase";
 import { JsonLd } from "@/components/JsonLd";
-import { absoluteUrl, buildPageMetadata, iptvLandingFor, trimTitle, productJsonLd, breadcrumbJsonLd, webPageJsonLd } from "@/lib/seo";
+import { absoluteUrl, buildPageMetadata, iptvLandingFor, trimTitle, productJsonLd, breadcrumbJsonLd, webPageJsonLd, faqPageJsonLd } from "@/lib/seo";
+import { getProductGuide } from "@/lib/product-guides";
 
 // Search Console still reports this retired product URL. Its current Spider
 // subscription replacement is the closest matching destination.
@@ -132,6 +133,7 @@ export default async function ProductPage(props: { params: Promise<{ slugWithId:
             description,
             url: productUrl,
           }),
+          faqPageJsonLd(getProductGuide(product).faqs),
           breadcrumbJsonLd([
             { name: "الرئيسية", path: "/" },
             { name: "الخدمات", path: "/products" },

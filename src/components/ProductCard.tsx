@@ -4,6 +4,7 @@ import Image from "next/image";
 import { Phone, MessageCircle, Wrench, ChevronRight } from "lucide-react";
 import type { Product } from "@/types";
 import { slugify } from "@/utils/slugify";
+import { plainPreview } from "@/lib/product-guides";
 
 export function ProductCard({ product }: { product: Product }) {
   const whatsappLink = product.contact_info?.whatsapp
@@ -18,10 +19,10 @@ export function ProductCard({ product }: { product: Product }) {
     <article data-contact-placement="product-card" data-contact-service={`product:${product.id}`} className="card-modern rounded-[2rem] group overflow-hidden">
       <Link
         href={`/products/${slugify(product.name)}-${product.id}`}
-        className="block relative h-60 bg-slate-100 overflow-hidden"
+        className="block relative aspect-[4/3] bg-gradient-to-br from-[#edf4f3] to-white overflow-hidden"
       >
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/10 via-transparent to-transparent pointer-events-none" />
-        <div className="relative w-full h-full flex items-center justify-center p-4">
+        <div className="relative w-full h-full flex items-center justify-center p-3">
           {product.image_url ? (
             <Image
               src={product.image_url}
@@ -45,7 +46,7 @@ export function ProductCard({ product }: { product: Product }) {
               {product.category.name}
             </span>
           )}
-          <span className="text-xs text-slate-500">خدمة متكاملة</span>
+          
         </div>
 
         <Link href={`/products/${slugify(product.name)}-${product.id}`}>
@@ -56,7 +57,7 @@ export function ProductCard({ product }: { product: Product }) {
 
         {product.description && (
           <p className="text-sm text-slate-600 leading-relaxed line-clamp-3">
-            {product.description}
+            {plainPreview(product.description)}
           </p>
         )}
 
